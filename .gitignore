@@ -19,3 +19,6 @@ ZeroM-RE/tools/.vita_host
 # Mojang's pictures: make them from your own copy of the game (ZeroM/tools/netherite_art.py)
 ZeroM/NetheriteMod/assets/*.png
 ZeroM/NetheriteMod/include/icon_*.h
+
+# Extracted tester archive
+/ZeroM/Workshop-93-Tester/

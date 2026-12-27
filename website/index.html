@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival modpack for PS Vita · ZeroM Workshop 93</title>
+<meta name="description" content="A Minecraft PS Vita Survival modpack. Explore five mods, find recipes, plan your steel mill and learn to fly. EU 1.84, PCSB00560.">
+<meta property="og:image" content="https://psvita.xyz/projects/psvita/workshop/images/First.png">
+<link rel="icon" href="star.png"><link rel="stylesheet" href="site.css"></head><body>
+<nav><a class="brand" href="./"><img src="star.png" alt="">ZeroM <b>Workshop 93</b></a><a href="guide.html">Handbook</a><a href="planner.html#recipes">Recipes</a><a href="planner.html">Planner</a><a href="https://github.com/devingDev/ZeroM-Workshop">GitHub ↗</a></nav>
+<main>
+<header><div><small>PS VITA &nbsp; / &nbsp; BETA 1</small><h1>From stone<br>to <em>star power.</em></h1>
+<p>Build a steel mill, connect your chests, then fuel a rocket to the Moon. Workshop adds five mods and a journal to Minecraft: PlayStation Vita Edition.</p>
+<div class="actions"><a class="btn" href="https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1">Download Beta 1 ↗</a><a href="#install">How to install ↓</a></div>
+<p class="fine">EU 1.84 only · PCSB00560 · taiHEN + ioPlus</p></div>
+<figure><a id="zoom" href="images/First.png"><img id="shot" src="images/First.png" alt="First day projects on the Vita"></a><figcaption aria-live="polite"><b id="num">01 / 08</b><span id="caption">Choose a project from the Ideas menu.</span></figcaption>
+<div class="controls"><button id="prev" aria-label="Previous screenshot">←</button><small>ON THE VITA</small><button id="next" aria-label="Next screenshot">→</button></div></figure></header>
+<section class="tools"><div><small>PLAY ALONG</small><h2>Keep this open next to your Vita.</h2><p>Making four Grids but already own one? Set Want to 4 and Have to 1. Open the crafting table ingredient to see the twelve planks you still need.</p></div>
+<div class="links"><a href="planner.html#recipes">Find a recipe <span>186 items ↗</span></a><a href="planner.html">Plan a Survival run <span>15 steps ↗</span></a><a href="guide.html">Search the handbook <span>15 chapters ↗</span></a><a download href="planner.html">Save the offline planner <span>HTML ↓</span></a></div></section>
+<h2 id="start">Your first project</h2><p>In local Survival, stand somewhere safe and press <kbd>Square</kbd> then <kbd>Triangle</kbd> for Ideas. The world keeps running while you read.</p>
+<div class="starts"><details open><summary>Raise a wall</summary><p>Bring nine cobblestone and two sticks. Pick Raise a wall, press Triangle for the recipe, then Square to spend three cobblestone and both sticks. Hold Circle to return.</p><p>Lay three blocks in a row. Aim the Stone Wand at the middle block and tap L. The second row comes from your bag. Sneak and tap L at the sky to undo.</p></details>
+<details><summary>Fire an oven</summary><p>Dig three clay blocks and smelt all twelve clay balls. Bring twelve cobblestone and three coal. Craft three batches of nine Coke Oven Bricks and build a solid 3 × 3 × 3 cube. The last brick opens a vent. Tap L on any side.</p><a href="guide.html#1--heat-and-steel">Bake coal and make steel →</a></details>
+<details><summary>Grow lunch</summary><p>Break tall grass for seeds. Plant them on wet farmland and tap L to harvest ripe crops. Open the Cookbook with Select + L and look up a salad.</p><a href="guide.html#kitchen-crops-and-cooking">Explore Kitchen →</a></details></div>
+<h2>What will you build next?</h2><section class="cards"><a href="guide.html#1--heat-and-steel"><img src="steel.png" alt=""><h3>Heat and steel ↗</h3><p>Build an oven from 27 bricks and turn three iron ingots into your first steel batch.</p></a><a href="guide.html#2--connect-storage"><img src="disk.png" alt=""><h3>Connected storage ↗</h3><p>Build a Grid and a Controller, then use Pipez to move supplies into your network.</p></a><a href="guide.html#kitchen-crops-and-cooking"><img src="burger.png" alt=""><h3>Crops and cooking ↗</h3><p>Grow 16 crops, pick fruit and try the Kitchen cookbook. Start with a salad.</p></a><a href="guide.html#beyond-the-moon-mars-and-strange-nights"><img src="rocket.png" alt=""><h3>Beyond Earth ↗</h3><p>Fuel a rocket, make a Moon landing and prepare for the journey to Mars.</p></a><a href="guide.html#8--meka-gear-and-flight"><img src="star.png" alt=""><h3>Powered flight ↗</h3><p>Charge a MekaSuit and learn to keep it powered away from your base.</p></a><a href="guide.html#extras-and-world-settings"><strong>☼</strong><h3>World settings ↗</h3><p>Open Select + L and choose Extras. Check which switches affect all worlds before you change them.</p></a></section>
+<h2 id="install">Install Workshop 93</h2>
+<p>Use your own EU copy of Minecraft 1.84 (PCSB00560) on a Vita with taiHEN and ioPlus. Close the game and back up your saves, plugins and <code>ur0:tai/config.txt</code> first.</p>
+<ol><li>Download <strong>Workshop-93-Tester.zip</strong> under Assets on GitHub. Extract it and find the ur0 and ux0 folders.</li>
+<li>Move existing mods to your backup. Copy ZeroM.suprx to <code>ur0:tai/</code> and the five mods to an empty <code>ux0:zerom/</code> folder.</li>
+<li>For a fresh install, add the loader under the game section in <code>ur0:tai/config.txt</code>. Keep only one entry. Skip this step if PluginReload already loads ZeroM.<pre>*PCSB00560
+ur0:tai/ZeroM.suprx</pre></li>
+<li>Restart the Vita and start a disposable local Survival world. Press Select + R to check that the journal opens.</li></ol>
+<details><summary>Can I use my existing world?</summary><p>Start fresh for the beta. Existing terrain keeps its old ores. Modded saves depend on the matching plugins, and older versions cannot read newer storage disks.</p></details>
+<details><summary>How do I uninstall?</summary><p>Close the game. Restore your original configuration, plugins and matching pre-mod saves, then restart. Never load a Workshop world with missing or older plugins.</p></details>
+<details><summary>What has been tested?</summary><p>The six files matched the build after installation on a Vita. All five mods started through PluginReload and the journal registered. A clean direct installation and a complete Survival playthrough of this beta remain unverified. The gallery shows Workshop 93 development captures.</p></details>
+<details><summary>How do I report a bug?</summary><p>Include your region, version, other plugins, the last buttons you pressed and whether it happens in a fresh world. Leave out personal account details, saves and game files.</p></details></main>
+<script>
+const shots=[["First", "First day", "Choose a project from the Ideas menu."], ["WandGuide", "Stone Wand", "Copy a row or a whole wall with L."], ["Assembled", "Coke Oven", "The vent appears when the cube is complete."], ["SteelReady", "First steel", "Collect your ingots from the output slot."], ["VisitMars", "Beyond Earth", "Follow the Moon and Mars route to a Star Core."], ["FlightRecipe", "Powered flight", "Check what you still need for the flight module."], ["Ideas", "Flight checklist", "Track your suit, first flight and wireless power."], ["StarSteps", "Take off", "Read the controls before you leave the ground."]];
+let i=0;
+function move(n){
+ i=(i+n+shots.length)%shots.length;
+ const [file,name,caption]=shots[i],img=document.querySelector('#shot');
+ document.querySelector('#zoom').href=img.src='images/'+file+'.png';
+ img.alt=name+'. '+caption;
+ document.querySelector('#num').textContent='0'+(i+1)+' / 08';
+ document.querySelector('#caption').textContent=caption;
+}
+document.querySelector('#prev').onclick=()=>move(-1);
+document.querySelector('#next').onclick=()=>move(1);
+</script><footer><span>ZeroM by devingDev · Unofficial community project</span><a href="https://github.com/devingDev/ZeroM-Workshop/issues">Report a bug ↗</a><a href="#top">Back to top ↑</a></footer></body></html>
