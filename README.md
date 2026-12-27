@@ -44,7 +44,9 @@ Stand somewhere safe. Press **Square**, then **Triangle**, and choose **Raise a 
 
 Lay three cobblestone in a row and carry three spare. Aim at the middle block and tap **L**. Sneak and tap **L** at the sky to undo. Open the journal with **Select + R**. The world keeps running while you read.
 
-## Beta status and bug reports
+## Community and beta testing
+
+[Join the ZeroM Workshop Discord](https://discord.gg/s3TM6kWaQp) to share builds, ask questions and meet other players.
 
 The six plugins were read back from a Vita and matched the build. Startup through PluginReload registered the journal and all 86 requested hooks. A fresh direct installation and a full in-world playthrough of this tester build remain unverified.
 
