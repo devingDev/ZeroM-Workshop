@@ -5,20 +5,20 @@
 <meta property="og:url" content="https://psvita.xyz/projects/psvita/workshop/guide.html">
 <meta property="og:title" content="Workshop 93 | Player handbook">
 <meta property="og:description" content="Search 15 chapters on crafting, machines, storage and space travel in Minecraft on PS Vita.">
-<meta property="og:image" content="https://psvita.xyz/projects/psvita/workshop/images/trailer.jpg">
+<meta property="og:image" content="https://psvita.xyz/projects/psvita/workshop/images/workshop-93.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Workshop cinematic trailer artwork showing a towering machine and a player in a fiery landscape">
+<meta property="og:image:alt" content="A player in a MekaSuit stands between a rocket and a reactor in Minecraft on PS Vita.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://psvita.xyz/projects/psvita/workshop/images/trailer.jpg">
-<meta name="twitter:image:alt" content="Workshop cinematic trailer artwork showing a towering machine and a player in a fiery landscape">
+<meta name="twitter:image" content="https://psvita.xyz/projects/psvita/workshop/images/workshop-93.jpg">
+<meta name="twitter:image:alt" content="A player in a MekaSuit stands between a rocket and a reactor in Minecraft on PS Vita.">
 <meta name="twitter:title" content="Workshop 93 | Player handbook">
 <meta name="twitter:description" content="Search 15 chapters on crafting, machines, storage and space travel in Minecraft on PS Vita.">
 <meta name="theme-color" content="#98ecd1">
 <meta name="description" content="A Minecraft PS Vita Survival modpack. Explore five mods, find recipes, plan your steel mill and learn to fly. EU 1.84, PCSB00560.">
-<link rel="icon" href="star.png"><link rel="stylesheet" href="site.css"></head><body>
-<nav><a class="brand" href="./"><img src="star.png" alt="">ZeroM <b>Workshop 93</b></a><a href="guide.html">Handbook</a><a href="planner.html#recipes">Recipes</a><a href="planner.html">Planner</a><a href="https://github.com/devingDev/ZeroM-Workshop">GitHub ↗</a><a href="https://discord.gg/s3TM6kWaQp">Discord &#8599;</a></nav><main><small>FIELD GUIDE &nbsp; / &nbsp; 15 CHAPTERS</small><h1>Player handbook</h1>
+<link rel="icon" href="star.png"><link rel="stylesheet" href="site.css"></head><body id="top">
+<nav><a class="brand" href="index.html"><img src="star.png" alt="">ZeroM <b>Workshop 93</b></a><a href="guide.html">Handbook</a><a href="planner.html#recipes">Recipes</a><a href="planner.html">Planner</a><a href="https://github.com/devingDev/ZeroM-Workshop">GitHub ↗</a><a href="https://discord.gg/s3TM6kWaQp">Discord &#8599;</a></nav><main><small>FIELD GUIDE &nbsp; / &nbsp; 15 CHAPTERS</small><h1>Player handbook</h1>
 <label for="query">Find a chapter by topic or ingredient</label><input id="query" type="search" placeholder="Try steel, wireless or Mars">
 <p id="count" aria-live="polite"></p><div class="book"><aside><a href="#first-wall">Your first wall</a><a href="#choose-a-world-and-plan-a-trip">Choose a world and plan a trip</a><a href="#your-journal">Your journal</a><a href="#make-something-with-quick-craft">Make something with Quick Craft</a><a href="#kitchen-crops-and-cooking">Kitchen: crops and cooking</a><a href="#tools-from-the-smeltery">Tools from the smeltery</a><a href="#extras-and-world-settings">Extras and world settings</a><a href="#1--heat-and-steel">1 • Heat and steel</a><a href="#2--connect-storage">2 • Connect storage</a><a href="#3--power-and-double-ores">3 • Power and double ores</a><a href="#4--pipe-controls">4 • Pipe controls</a><a href="#5--crops-chemistry-and-automation">5 • Crops, chemistry and automation</a><a href="#6--build-a-processing-line">6 • Build a processing line</a><a href="#7--fission-and-the-final-kit">7 • Fission and the final kit</a><a href="#8--meka-gear-and-flight">8 • Meka gear and flight</a></aside><div><article><h2 id="first-wall">Your first wall</h2>
 <p><strong>Try building a wall in one tap.</strong> Press <strong>Square</strong>, then <strong>Triangle</strong> in a safe spot. In <strong>Ideas</strong>, choose <strong>Raise a wall</strong>. Press <strong>Cross</strong> for a guide or <strong>Triangle</strong> for the Stone Wand recipe. Spend <strong>3 cobblestone and 2 sticks</strong> with <strong>Square</strong> on the recipe. Hold <strong>Circle</strong> to return to play. If your system swaps Cross and Circle, follow its button icons.</p>
@@ -1438,11 +1438,32 @@
 </article></div></div></main>
 <script>
 const q=document.querySelector('#query'),links=[...document.querySelectorAll('aside a')],chapters=[...document.querySelectorAll('article')];
+const chapterText=chapters.map(c=>c.textContent.toLowerCase());
 function filter(){
 const words=q.value.toLowerCase().trim().split(/\s+/);let n=0;
-chapters.forEach((c,i)=>{let show=words.every(w=>c.textContent.toLowerCase().includes(w));c.hidden=links[i].hidden=!show;if(show)n++});
+chapters.forEach((c,i)=>{let show=words.every(w=>chapterText[i].includes(w));c.hidden=links[i].hidden=!show;if(show)n++});
 document.querySelector('#count').textContent=n?n+' of '+chapters.length+' chapters':'No matching chapters. Try a shorter search.';
 }
 q.oninput=filter;filter();
 document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(a&&document.getElementById(a.hash.slice(1))?.closest('[hidden]')){q.value='';filter()}});
+// Label wide handbook tables on phones while preserving the original table headings.
+for(const table of document.querySelectorAll('.book table')){
+  const labels=[...table.querySelectorAll('thead th')].map(e=>e.textContent.trim());
+  if(labels.length<3)continue;
+  table.classList.add('stack');
+  for(const tr of table.querySelectorAll('tbody tr')){
+    [...tr.cells].forEach((td,i)=>{
+      if(!td.textContent.trim() && !td.children.length) td.setAttribute('data-empty','');
+      const label=document.createElement('span'),content=document.createElement('span');
+      label.className='cell-label';
+      label.setAttribute('aria-hidden','true');
+      label.textContent=labels[i];
+      content.className='cell-text';
+      content.append(...td.childNodes);
+      td.append(label,content);
+    });
+  }
+}
+
+
 </script><footer><span>ZeroM by devingDev · Unofficial community project</span><a href="https://psvita.xyz/">Homepage</a><a href="https://github.com/devingDev/ZeroM-Workshop/issues">Report a bug ↗</a><a href="#top">Back to top ↑</a></footer></body></html>
