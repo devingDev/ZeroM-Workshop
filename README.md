@@ -1,13 +1,6 @@
 # ZeroM Workshop 93 tester source
 
-Based on Workshop 93 (bdc79c0) for Minecraft PS Vita EU 1.84 PCSB00560.
-This standalone snapshot omits the original Git history. Keep it private.
-VitaSDK built all six plugins on 27 December 2026. All 21,477 absolute
-relocations passed. The six files read back from the Vita matched the ZIP.
-Startup through the existing PluginReload setup registered the journal and
-all 86 requested hooks. A fresh direct installation and in-world testing
-remain unverified. Network and account warnings also appeared on prior boots.
-The tester loader omits the remote command processor and input automation.
+Vibecoded ✅
 
 Workshop-93-Tester.zip SHA-256
 `387574b2973b504ab7522ec22f7a083faf6db5a6e89cfdbd5ccf8e906da42119`
