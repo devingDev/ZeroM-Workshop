@@ -8,6 +8,10 @@
 
 ![Workshop’s in-game Ideas menu showing Raise a wall, Fire an oven and Grow lunch](ZeroM/docs/ideas.png)
 
+[Watch the cinematic trailer](https://psvita.xyz/projects/psvita/workshop/#trailer) · [Download MP4](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-93.mp4) · 1 min 12 sec. The trailer uses staged scenes with real Vita screens at the end. The gallery shows in-game captures.
+
+Music by [Scott Buckley](https://www.scottbuckley.com.au/) · “Born of the Sky” (shortened and edited), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The narration is AI-generated.
+
 ## What can I build?
 
 | Mod | Try this |
@@ -72,4 +76,6 @@ Not connected with Mojang, Microsoft, Sony or the authors of the Java mods whose
 
 ## License
 
-**No license has been chosen yet.** Until there is one, the usual copyright rules apply to everything without its own license file.
+The project author's original software in this repository is dedicated to the public domain under [The Unlicense](LICENSE). Use it, change it, port it or build your own modpack with it.
+
+This dedication applies only to software the author owns. Third-party contributions and dependencies retain their own terms, including [Mekanism sounds](ZeroM/MekanismMod/sounds/LICENSE.txt) and [vita-rss-libdl](ZeroM/vita-rss-libdl/LICENSE.md). It does not cover Minecraft or Sony content, trademarks, artwork, screenshots, the cinematic trailer or its soundtrack.
