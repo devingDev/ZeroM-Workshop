@@ -1,0 +1,20 @@
+{
+ "names": ["ZmMekL", "ZmMekP", "ZmMekQ", "ZmMekR", "ZmMekS", "ZmMek5"],
+ "layoutPrefix": "ZmWks",
+ "document": "fourj.documents.FurnaceMenu",
+ "size": [260, 252],
+ "gauges": {"ZmMekL": "EH", "ZmMek5": "HOE", "ZmMekP": "P", "ZmMekQ": "P", "ZmMekR": "P", "ZmMekS": "P"},
+ "gaugeTop": 76,
+ "passive": ["ZmMek5"],
+ "noArrow": ["ZmMekL", "ZmMek5", "ZmMekP", "ZmMekQ", "ZmMekR", "ZmMekS"],
+ "elements": [
+  {"image": "bolt.png", "at": [14, 27]},
+  {"name": "FurnaceFire", "bar": "FJ_FurnaceFlame_Small", "off": "energy_off.png", "on": "energy_on.png", "at": [13, 42]},
+  {"name": "Fuel", "slots": [1, 1], "size": 34, "at": [-400, -400]},
+  {"name": "Ingredient", "slots": [1, 1], "size": 34, "at": [-400, -400]},
+  {"name": "FurnaceArrow", "part": "fourj.ProgressBars.FJ_FurnaceArrow_Small", "at": [182, 51]},
+  {"name": "Result", "slots": [1, 1], "size": 42, "at": [-400, -400]},
+  {"name": "Ingredient_Label", "label": "left", "width": 202, "at": [36, 33]},
+  {"name": "Fuel_Label", "label": "left", "width": 202, "at": [36, 56]}
+ ]
+}

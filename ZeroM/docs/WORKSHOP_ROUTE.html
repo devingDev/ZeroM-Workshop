@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop • Survival route</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c171b;--card:#142329;--text:#edf5ef;--dim:#afc3c5;--a:#85e1bc;--line:#32464c;--gold:#f2c47e}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1160px;margin:auto;padding:28px clamp(16px,4vw,48px) 36px}
+header,.row,.bottom,#titlebox,.brand{display:flex;align-items:center;gap:16px;justify-content:space-between}
+header{margin-bottom:23px}
+.brand{gap:13px}
+img{image-rendering:pixelated;flex-shrink:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.7px}
+small,.index,.key,.stat strong{font-family:Consolas,"Courier New",monospace}
+small,.index{font-size:12px;letter-spacing:1px;font-weight:bold;text-transform:uppercase}
+small{color:var(--a)}
+#meta{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:14px;color:var(--dim)}
+#meta>span{white-space:nowrap}
+.key{font-size:13px;padding:3px 6px;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;color:var(--text)}
+.layout{display:grid;grid-template-columns:284px 1fr;align-items:start;gap:24px}
+button,select{font:inherit;cursor:pointer;color:var(--text);border:1px solid var(--line);background:transparent;border-radius:7px}
+button:focus-visible, select:focus-visible, input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:hover{background:#23363b}
+nav{display:grid;gap:5px}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border-color:transparent;min-height:54px;padding:6px 9px}
+nav button[aria-current=step]{border-color:#5da790;background:#1c3937}
+nav button[aria-current=step] span{color:var(--a)}
+nav button.optional .index{color:var(--gold)}
+nav button img{height:32px;width:32px}
+nav button b{font-size:15px;font-weight:600}
+.index{min-width:22px;color:var(--dim);text-align:center}
+article{border-radius:14px;border:1px solid var(--line);padding:clamp(16px,3vw,32px);background:var(--card);min-width:0}
+#titlebox{justify-content:flex-start}
+h2{font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-.5px}
+#intro{color:var(--dim);margin:16px 0 18px;font-size:17px}
+ol{padding:0;margin:0;list-style:none;counter-reset:task;display:grid;gap:12px}
+li{position:relative;counter-increment:task;padding-left:35px}
+li:before{content:counter(task);position:absolute;left:0;top:1px;color:var(--a);border:1px solid #487669;border-radius:50%;font:bold 13px/23px Consolas,monospace;width:23px;text-align:center}
+#branch{margin-top:16px;padding:8px 14px;color:var(--gold)}
+#save{margin:21px 0 0;border-left:3px solid var(--gold);padding-left:12px;color:#f7d59f}
+.costs{margin:24px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:17px;font-weight:600}
+.row{flex-wrap:wrap;gap:8px}
+.toggle{display:flex}
+.toggle button{font-size:14px;color:var(--dim);border-radius:7px 0 0 7px;padding:5px 10px}
+.toggle button+button{border-radius:0 7px 7px 0}
+.toggle button[aria-pressed=true],.next{color:var(--bg);background:var(--a);border-color:var(--a);font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 12px}
+.stat{background:var(--bg);padding:10px;border-radius:8px}
+.stat strong{font-size:23px;line-height:1.25;display:block}
+.stat span{color:var(--dim);font-size:14px;display:block}
+#subset{font-size:14px;color:var(--a);margin-bottom:7px}
+#also,#help,footer,#quarry{font-size:14px;color:var(--dim)}
+#options{display:flex;gap:6px 17px;flex-wrap:wrap;margin-top:10px;color:var(--dim);font-size:14px}
+#options label{display:flex;align-items:center;gap:5px;cursor:pointer;min-height:30px}
+#options #wirelessOption{color:var(--gold)}
+#wirelessOption img{width:24px;height:24px}
+#wirelessCost{color:var(--gold);font-size:14px;margin-top:9px}
+.project{margin-top:16px;padding:clamp(12px,2vw,20px);background:#0f1d22;border:1px solid #46635f;border-radius:10px}
+.project h3{margin:2px 0 9px;font-size:20px;line-height:1.25}
+.project p,.project li{font-size:15px}
+.project p+p,.project button{margin-top:9px}
+#wirelessGuide details{margin-top:15px}
+#tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 18px}
+#tiers div{display:flex;flex-direction:column;align-items:center;gap:3px;background:#20363c;padding:10px 4px;border-radius:6px;text-align:center;line-height:1.3}
+#tiers div:last-child{background:#214941;color:var(--a)}
+#tiers img{height:36px;width:36px}
+#tiers b{font-size:14px}
+#tiers span{font-size:13px;color:#d2e1e1}
+#samples{display:flex;flex-wrap:wrap;gap:6px 14px;margin:15px 0 0;font-size:14px}
+#samples span{display:flex;align-items:center;gap:5px;color:var(--dim)}
+#samples img{width:28px;height:28px}
+input{accent-color:var(--a);width:17px;height:17px;cursor:pointer}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:15px}
+summary{cursor:pointer;color:var(--a);font-weight:600}
+details p{margin-top:9px}
+.bottom{padding-top:20px}
+.bottom button{padding:8px 14px;font-size:15px}
+.bottom button:disabled{opacity:.38;cursor:auto}
+.bottom .next:hover{background:#a9f2d4}
+#mobile{display:none}
+footer{border-top:1px solid var(--line);margin-top:23px;padding-top:15px}
+footer b{color:var(--text)}
+#layers{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-evenly;margin:18px auto 0}
+#starter{margin:18px auto 0}
+#storageLab{margin-top:25px;display:grid;gap:8px}
+#storageLab h3{margin-bottom:3px}
+#storageLab summary img{width:22px;height:22px;margin:0 9px 0 4px;vertical-align:middle}
+#storageLab summary{line-height:1.8}
+#storageLab p{margin-left:5px}
+#storageLab small{letter-spacing:.6px}
+#storageLab[hidden]{display:none}
+.wire{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:4px;margin:5px auto 9px;max-width:380px}
+.wire span{display:grid;align-content:center;justify-items:center;text-align:center;font-size:14px;font-weight:600;background:#2a4149;border-radius:5px;padding:7px 2px}
+.wire img{width:28px;height:28px;margin-bottom:5px}
+.wire .hub{color:var(--a);background:#23514a}
+.wire .chest{background:#634728;color:#ffe3af}
+.wire .first{grid-column:2}
+.wire .generator{grid-column:1}
+.wire .gridface{background:#1d4462;color:#b3eaff}
+#starter p{color:var(--dim);font-size:14px;text-align:center}
+#starter p:first-child{margin-bottom:9px}
+@media(max-width:410px){#meta{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);gap:9px 18px}.wire span{font-size:12px}.bottom button{font-size:14px;padding:8px 10px}.bottom{gap:7px}}
+.layer{color:var(--dim);font-size:13px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,22px);margin-bottom:5px;gap:2px}
+.grid span{background:#5b7079;color:white;font:bold 14px/22px Consolas,monospace;border-radius:2px}
+.grid .W{background:#3974be}.grid .R{background:#52ac87;color:#081e1a}.grid .P{background:#f2c47e;color:#152129}
+[hidden]{display:none!important}
+@media(max-width:920px){.layout{grid-template-columns:239px 1fr;gap:12px}nav button{padding-left:4px;gap:7px}nav button b{font-size:14px}.stat{padding:8px}.stat span{font-size:13px}}
+@media(max-width:790px){.layout{display:block}nav{display:none}#mobile{display:block;width:100%;padding:11px;background:var(--card);margin-bottom:15px}header{flex-wrap:wrap;gap:12px;margin-bottom:14px}main{max-width:680px;padding-top:18px}#meta{font-size:13px}#intro{font-size:16px}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(3,1fr)}.stat strong{font-size:21px}article{padding:16px}h3{font-size:16px}body{font-size:15px}#titlebox img{width:42px;height:42px}#titlebox{gap:10px}.brand img{width:36px;height:36px}.grid{grid-template-columns:repeat(3,17px)}.grid span{font-size:12px;line-height:17px}#layers{gap:6px}}
+@media(max-width:520px){#tiers{grid-template-columns:repeat(2,minmax(0,1fr))}#options label{min-height:38px}.toggle button{padding:8px 10px}}
+@media(max-width:359px){.stat{padding:8px 5px}.stat span{font-size:12px}.stats{gap:5px}#titlebox h2{font-size:20px}}
+/* Recipe finder */
+header{flex-wrap:wrap}
+#mode{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--a);border-color:#498574;font-size:15px;font-weight:600;padding:9px 14px}
+#filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(164px,25%);gap:10px}
+#filters label,.qty label{display:grid;gap:5px;color:var(--dim);font-size:14px}
+#filters input,#filters select,.qty input{width:100%;min-width:0;margin:0;height:44px;padding:0 12px;background:var(--card);font:16px "Segoe UI",Arial,sans-serif;border:1px solid #536c73;border-radius:7px;color:var(--text)}
+#finder input{cursor:text}
+#filters input::placeholder{color:#9eb3b6}
+#found{margin:15px 0;font-size:14px;color:var(--dim)}
+.lookup{display:grid;grid-template-columns:minmax(260px,30%) minmax(0,1fr);gap:22px;align-items:start}
+#results{display:grid;gap:4px;align-content:start;overflow-y:auto;max-height:clamp(410px,69vh,800px);scrollbar-color:#4b7973 var(--bg);padding:5px}
+#results button,.linkrow{display:flex;align-items:center;text-align:left;font-size:15px;gap:10px;line-height:1.25;min-height:48px;padding:8px 11px}
+#results button{border-color:transparent}
+#results button[aria-current=true]{background:#1a3d39;color:var(--a);border-color:#559d8b}
+#results img,.linkrow img,.chips img{width:28px;height:28px}
+#results button span{display:grid;text-align:left;gap:2px;min-width:0}
+#results button em{font:13px/1.3 "Segoe UI",Arial,sans-serif;color:var(--dim)}
+#results button b{font-weight:600}
+#detail{padding-top:20px;overflow-wrap:anywhere}
+#detail .row{justify-content:flex-start}
+#recipeTitle{display:flex;align-items:center;gap:15px;margin-bottom:17px;line-height:1.3}
+#recipeTitle img{width:54px;height:54px}
+#recipeTitle h2{font-size:clamp(22px,3vw,30px);margin-top:3px}
+#trail,.return{border:0;padding:2px;color:var(--a);font-size:15px;margin-bottom:15px;min-height:34px;line-height:1.25;max-width:100%;text-align:left}
+.return{display:none}
+#trail{margin-right:14px}
+#recipeHelp,.muted{color:var(--dim);font-size:15px}
+#recipeHelp{margin:7px 0 16px}
+.qty{display:grid;grid-template-columns:94px 94px 1fr;gap:12px;align-items:end;border-top:1px solid var(--line);padding-top:14px}
+.qty input{background:var(--bg);height:40px}
+#yield{font-size:15px;font-weight:600;color:var(--a);line-height:1.35;padding-bottom:7px}
+#plan{display:grid;gap:17px;align-items:center;margin-top:18px}
+#plan.withPattern{grid-template-columns:max-content minmax(0,1fr)}
+#matrix{display:grid;grid-template-columns:repeat(3,42px);gap:4px}
+#matrix span,.letter{border-radius:5px;display:grid;place-items:center;color:#091a22;background:var(--tile,#23363b);font:bold 18px/1 Consolas,monospace}
+#matrix span{aspect-ratio:1}
+#matrix.tiny{grid-template-columns:repeat(2,46px)}
+.letter{width:24px;height:24px;font-size:15px;flex-shrink:0}
+[data-letter=A]{--tile:#9ce0fa}
+[data-letter=B]{--tile:#f7cf8f}
+[data-letter=C]{--tile:#83dfb8}
+[data-letter=D]{--tile:#cfbaff}
+[data-letter=E]{--tile:#ffb0ba}
+#requirements{display:grid;gap:6px}
+.linkrow{width:100%;background:#20343b;min-width:0}
+.linkrow b{color:var(--text)}
+.linkrow:hover{background:#284249}
+.linkrow:after{content:"›";margin-left:auto;color:var(--a);font-size:20px}
+#locator,#tipbox{margin-top:16px;font-size:15px}
+#tipbox{border-left:3px solid var(--gold);padding-left:12px;color:#f7d59f}
+#place{margin:13px 0 0}
+#place button{width:auto;color:var(--a)}
+/* Machine layouts show a single batch. The shopping list below scales with Want and Have. */
+#machineView{background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:9px;margin-bottom:14px}
+.machineHead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 12px;margin-bottom:10px}
+.machineHead button{display:flex;align-items:center;gap:8px;text-align:left;min-height:38px;border:0;padding:3px;font-weight:600;color:var(--a);line-height:1.25}
+.machineHead button:after{content:"›";font-size:21px}
+.machineHead button img{width:30px;height:30px}
+.machineHead span{display:flex;align-items:center;gap:5px;color:var(--dim);font-size:13px}
+.machineHead span img{width:11px;height:14px}
+.passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,276px),1fr));gap:10px}
+.passTitle{display:block;margin:2px 0 4px;text-align:center;color:var(--gold)}
+.machineSlots{display:grid;grid-template-columns:1fr 1fr .32fr 1.12fr;gap:3px;max-width:440px;margin:auto}
+.machineSlots.pair{grid-template-columns:1fr .32fr 1fr;max-width:310px}
+.machineCell{display:grid;grid-template-rows:19px 54px auto;justify-items:center;align-items:center;min-width:0;
+  font-size:14px;text-align:center;line-height:1.2;border:1px solid transparent;border-radius:6px;padding:4px 1px 5px}
+.machineCell em,.machineCell.empty{font-size:13px;font-style:normal;color:var(--dim)}
+.machineCell .well{display:grid;place-items:center;position:relative;width:44px;height:44px;background:#304951;
+  border:2px solid;border-color:#081216 #56727a #56727a #081216;border-radius:2px}
+.machineCell.result .well{width:52px;height:52px;background:#214b43;border-color:#081216 #609588 #609588 #081216}
+.machineCell.result{color:var(--a)}
+.machineCell .well img{width:32px;height:32px}
+.machineCell .well b{position:absolute;right:0;bottom:-1px;color:white;text-shadow:1px 2px #111,-1px -1px #111;font:bold 16px/1 Consolas,monospace}
+.machineCell .name{align-self:start;margin-top:3px;min-width:0;max-width:100%}
+.machineCell.empty .well{background:#1b3037}
+.flowArrow{align-self:start;text-align:center;color:var(--a);font-size:22px;line-height:24px;margin-top:39px}
+.meterRows{display:grid;gap:2px;max-width:440px;margin:9px auto 0;padding-top:8px;border-top:1px solid var(--line)}
+.meterRow{display:grid;grid-template-columns:1fr minmax(20px,1fr) 1fr;align-items:center;text-align:left;gap:7px;
+  border:1px solid transparent;border-radius:6px;line-height:1.3;font-size:14px;padding:5px 8px;min-height:34px}
+.meterRow img{width:100%;height:12px;outline:1px solid #56727a}
+.meterRow b{text-align:right;font:600 14px Consolas,monospace;white-space:nowrap}
+.meterRow.in b{color:var(--gold)}
+.meterRow.out b{color:var(--a)}
+.meterRow.idle{color:var(--dim);min-height:25px;font-size:13px}
+.meterRow.idle b{font-weight:400}
+#machineView button:is(.machineCell,.meterRow){border-color:var(--line)}
+#machineView button:is(.machineCell,.meterRow):hover{border-color:var(--a)}
+.machineHint{font-size:13px;line-height:1.4;color:var(--dim);text-align:center;margin-top:8px}
+#guideGoal{font-size:14px;min-height:36px;margin-top:10px;padding:5px 10px;color:var(--a);background:#1a3d39}
+#guideGoal:hover{border-color:var(--a)}
+#detail:has([data-input="1"]:is(:hover,:focus-visible)) [data-input="1"],
+#detail:has([data-input="2"]:is(:hover,:focus-visible)) [data-input="2"],
+#detail:has([data-input="3"]:is(:hover,:focus-visible)) [data-input="3"]{box-shadow:inset 0 0 0 2px var(--tile);background:#233d42}
+@media(max-width:420px){
+  #machineView{padding:9px 7px}
+  .machineCell{font-size:13px}.machineCell em,.machineCell.empty{font-size:12px}
+  .machineSlots{gap:1px}.flowArrow{font-size:18px}
+  .meterRow{grid-template-columns:73px minmax(14px,1fr) 76px;font-size:13px;gap:5px;padding:6px 4px;min-height:38px}
+  .meterRow b{font-size:13px}
+}
+#uses{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+#uses h3{margin-bottom:10px}
+#uses h3:not(:first-child){margin-top:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:flex;align-items:center;gap:6px;min-height:40px;padding:5px 10px;font-size:14px;line-height:1.25;text-align:left}
+.chips img{height:24px;width:24px}
+#nohits{padding:18px 0}
+#clear{color:var(--a);padding:8px 14px;margin-top:12px}
+@media(max-width:960px){.lookup{gap:11px}#matrix{grid-template-columns:repeat(3,34px)}#plan{gap:11px}.linkrow{gap:7px}#detail{padding:18px}}
+@media(max-width:790px){.lookup{display:block}#results{grid-template-columns:repeat(2,minmax(0,1fr));max-height:214px;margin-bottom:15px}#results button{font-size:14px;padding:6px;gap:6px}#results img{width:24px;height:24px}#found{margin:10px 0 5px}.return{display:inline-block}#detail{scroll-margin:8px}}
+@media(max-width:590px){#mode{width:100%}#filters{grid-template-columns:1fr}#filters label:last-child{grid-template-columns:auto 1fr;align-items:center;gap:14px}#results{grid-template-columns:1fr;max-height:166px}#results button{font-size:15px;padding:5px 8px;min-height:46px;gap:10px}#results button span{width:100%;display:flex;justify-content:space-between;align-items:center;gap:5px}#results button em{flex-shrink:0}#recipeTitle img{width:40px;height:40px}#recipeTitle{gap:10px}#plan.withPattern{grid-template-columns:1fr}#matrix{grid-template-columns:repeat(3,38px);justify-content:center}#matrix.tiny{grid-template-columns:repeat(2,42px)}.qty{grid-template-columns:1fr 1fr}#yield{grid-column:1/-1;padding:0}#detail{padding:14px}#recipeTitle small{letter-spacing:.3px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><img id="badge" width="46" height="46" alt=""><div><small>Workshop 93 • PS Vita</small><h1 id="viewTitle">Survival route</h1></div></div>
+<div id="meta"><span><span class="key">Select</span> + <span class="key">R</span> Journal</span>
+<span><span class="key">Select</span> + <span class="key">△</span> Quick Craft</span>
+<span><span class="key">□</span> then <span class="key">△</span> Ideas</span></div>
+<button id="mode" aria-controls="finder route" aria-expanded="false">Find a recipe →</button></header>
+<noscript>Open WORKSHOP.md for the plain text guide. This view needs JavaScript.</noscript>
+<section id="finder" hidden aria-label="Recipe finder">
+<div id="filters">
+<label>Search by item or ingredient
+<input id="search" type="search" placeholder="Try redstone, storage or 16k" autocomplete="off" maxlength="80" aria-controls="results"></label>
+<label>Group<select id="group" aria-controls="results"><option value="">All groups</option></select></label>
+</div>
+<p id="found" role="status"></p>
+<div id="nohits" hidden><p>No match. Try a shorter name or check all groups.</p><button id="clear">Clear search</button></div>
+<div id="lookup" class="lookup">
+<div id="results" role="group" aria-label="Matching items"></div>
+<article id="detail" tabindex="-1" aria-labelledby="recipeName">
+<button class="return" id="returnResults">↑ Results</button>
+<button id="trail" hidden></button>
+<div id="recipeTitle"><span id="product" hidden></span><div><small id="location"></small><h2 id="recipeName" aria-live="polite"></h2></div></div>
+<section id="machineView" hidden aria-label="Machine layout for one batch"></section>
+<p id="recipeHelp"></p>
+<div class="qty" id="quantities">
+<label><span id="wantLabel">Want</span><input id="want" type="number" min="1" max="9999" value="1" inputmode="numeric"></label>
+<label><span id="haveLabel">Have</span><input id="have" type="number" min="0" max="9999" value="0" inputmode="numeric"></label>
+<p id="yield" role="status"></p></div>
+<button id="guideGoal" hidden></button>
+<div id="plan"><div id="matrix" aria-label="Layout for one batch"></div><div id="requirements"></div></div>
+<div id="place"></div>
+<p id="locator" class="muted"></p>
+<p id="tipbox"></p>
+<div id="uses"></div>
+</article></div></section>
+<div id="route" class="layout">
+<nav id="path" aria-label="Milestones"></nav>
+<select id="mobile" aria-label="Choose a milestone"></select>
+<article>
+<div id="titlebox" aria-live="polite"><img id="icon" width="56" height="56" alt="">
+<div><small id="stage"></small><h2 id="heading"></h2></div></div>
+<p id="intro"></p>
+<ol id="tasks"></ol>
+<div id="samples" role="group" aria-label="Items to look for"></div>
+<div id="starter" hidden>
+<p>Starter layout • top view</p>
+<div class="wire">
+<span class="chest first">Chest 1</span>
+<span class="generator"><img id="heat" alt="">Heat<br>Generator</span>
+<span class="hub"><img id="control" alt="">Storage<br>Controller</span>
+<span><img id="infuse" alt="">Metallurgic<br>Infuser</span>
+<span class="gridface"><img id="gridFace" alt="">Grid</span>
+<span><img id="cableFace" alt="">Cable</span>
+<span class="chest">Chest 2</span>
+</div>
+<p>Keep these blocks on one level, touching face to face. Leave the Infuser spot open until Power.</p>
+</div>
+<div id="diagram" hidden><div id="layers" aria-label="Reactor plan"></div>
+<p id="help">C = casing · W = source water · R = reactor · P = Universal Pipe</p></div>
+<p id="save"></p>
+<button id="branch" hidden>+ Explore the optional quarry</button>
+<section class="costs" aria-label="Material estimates">
+<div class="row"><h3>Core materials</h3>
+<div class="toggle"><button id="one" aria-pressed="true">This step</button><button id="total" aria-pressed="false">Through here</button></div></div>
+<div id="options">
+<label id="quarry" hidden><input type="checkbox" id="extra"> Include the quarry</label>
+<label id="wiring" hidden><input type="checkbox" id="pipes" checked> Include the starter pipe kit</label>
+<label id="bases" hidden><input type="checkbox" id="owned"> I have the diamond gear</label>
+<label id="coreOption" hidden><input type="checkbox" id="ownCore"> I already have a Star Core</label>
+<label id="wirelessOption" hidden><input type="checkbox" id="wireless" aria-controls="wirelessGuide wirelessCost"><img id="ultimate" alt=""> Include wireless charging</label>
+</div>
+<div id="numbers" aria-live="polite"><div id="stats" class="stats"></div><p id="subset"></p><p id="also"></p><p id="wirelessCost" hidden></p></div>
+</section>
+<details id="details"><summary>Workshop tip</summary><p id="tip"></p></details>
+<section id="storageLab" aria-labelledby="labTitle" hidden>
+<small>Storage → Projects • Optional</small>
+<h3 id="labTitle">Six ways to use the network</h3>
+<details><summary><img id="driveFace" alt="">Add a Disk Drive</summary>
+<p>Craft a drive with a chest, six iron and two redstone. Connect it to a cable. It holds nine disks. Close the drive screen to resume storage. Remove the disks before moving the drive.</p></details>
+<details><summary><img id="diskFace" alt="">Store stacks on a disk</summary>
+<p>Use iron in the centre for 1k, gold for 4k, diamond for 16k or emerald for 64k. Every tier accepts 512 different kinds. Insert a disk and close the drive. Use the controller to check space. Disks keep their contents when removed.</p></details>
+<details><summary><img id="importFace" alt="">Empty a delivery chest</summary>
+<p>Combine a cable and a hopper. Place the Importer between a cable and a chest outside storage. Drop a stack into that chest and watch it arrive in the Grid. An Importer beside a furnace takes only its output.</p></details>
+<details><summary><img id="exportFace" alt="">Keep a supply chest stocked</summary>
+<p>Combine a cable and a dropper. Set the Exporter between a cable and a separate chest. Leave one iron ingot inside to request more iron. An empty chest requests nothing. Keep Importers away from it.</p></details>
+<details><summary><img id="craftFace" alt="">Craft directly from storage</summary>
+<p>Place your wired Grid on top of a crafting table. Store two iron and one glass. Keep a free inventory slot. Use an Item Pipe on the Grid to make eight more. You keep the sample.</p>
+<p>For a second method, place a dropper under the table. Lay out iron, glass, iron in one row inside the dropper. Use a stick on the Grid to craft from that pattern. Both methods use the network’s materials.</p></details>
+<details><summary><img id="remoteFace" alt="">Open a Wireless Grid</summary>
+<p>Use a spare Grid, six iron, one redstone and one Ender Pearl. Use the handheld Grid on your controller to link it, walk away, then use it in the air. A successful open earns Remote. You can reach storage from another dimension.</p></details>
+</section>
+<section id="cropGuide" class="project" aria-labelledby="cropTitle" hidden>
+<small>Crops → Cloche • Optional</small>
+<h3 id="cropTitle">Keep the Bio-Generator fed</h3>
+<p>Save your first eight Bio Fuel for Substrate. Once you have a spare, make a Bio-Generator. Link it, a Crusher and a Garden Cloche to the same Storage Controller and chest. Universal Pipes carry both items and power.</p>
+<ol>
+<li>Start the Heat Generator on coal. Put a Sink or water source against the Cloche, or supply water through a Fluid Pipe.</li>
+<li>Break tall grass for wheat seeds, or use a carrot, potato, sugar cane, cactus, or beetroot, pumpkin or melon seeds. Leave one in the centre of the Cloche. It stays there. Each harvest takes 30 seconds, 100 mB of water and 4,800 FE.</li>
+<li>Move one of the harvested crop from storage into a Crusher filter. The Crusher pulls the next harvest and sends four Bio Fuel to storage.</li>
+<li>Move one Bio Fuel into a Bio-Generator filter. The generator pulls the other three. Each new crop now supplies 20 seconds of power at 140 FE/t. Made into gas it gives more.</li>
+</ol>
+<p>Once storage holds 64 of the crop or 64 Bio Fuel, the Cloche pauses before starting the next crop. It checks again every 10 seconds.</p>
+<button id="openCloche">Garden Cloche recipe →</button>
+<button id="openWheat">See the slots →</button>
+</section>
+<section id="wirelessGuide" class="project" aria-labelledby="wirelessTitle" hidden>
+<small>Flight → Wireless • Optional</small>
+<h3 id="wirelessTitle">Charge your suit away from home</h3>
+<p>Use up the Basic Cube’s charge before picking it up. Enrich all seven redstone and five diamonds. Spend one Enriched Diamond on four Reinforced Alloys and save the other four for the last upgrade.</p>
+<p>For each upgrade, put the previous cube in the centre, <b>four Advanced Control Circuits</b> on the edges and the materials below in the corners. Press Triangle on Wireless in the journal to see the recipe.</p>
+<div id="tiers" role="group" aria-label="Cube upgrades in order"></div>
+<ol>
+<li>Power the Ultimate Cube and keep its top clear. Use the flight unit on <b>top</b> to link it. Use the top again to unlink, or a <b>side</b> for an instant charge. Each local world can have one linked cube.</li>
+<li>Wear the full MekaSuit and carry the unit. If it’s full, fly a little. The journal checks off Wireless when the cube first sends power.</li>
+<li>Check the <b>radio symbol</b> for the cube’s reserve in kFE. The flight gauge tracks the unit itself. When the cube runs dry, you can still fly on the unit’s remaining charge.</li>
+</ol>
+<details id="wirelessLimits"><summary>Range, charging time and fuel</summary>
+<p>The link works at any distance in the Overworld, Nether and End. An unloaded base can send stored power. Its generators need active chunks to make more. Other machines can draw from the cube too.</p>
+<p>A full Ultimate Cube stores <b>10,240 kFE</b>, enough for 16 full charges. It sends up to 4 kFE every half-second. An empty unit takes 80 seconds to fill while standing. Flight uses 2 kFE per second.</p>
+<p>Five coal supply 640 kFE. Bring a sixth if your controller needs topping up. Allow extra fuel for crafting and smelting. Breaking the cube removes the link and loses its remaining power.</p>
+</details>
+</section>
+<div class="bottom"><button id="prev">← Back</button><button class="next" id="next">Next step →</button></div>
+</article></div>
+<footer id="routeFoot"><b>Workshop 93 • Offline reference</b> &nbsp; Totals include two chests, cables and the Grid with its crafting table. Metal counts are ingots after processing. Enrich coal and redstone when you can. Totals reuse leftover infusion material. Coal includes the oven, steel and any rocket fuel. Bring extra supplies for fuel, tools, spare furnaces, longer pipe runs and optional projects. This planner leaves your save untouched.</footer>
+<footer id="finderFoot" hidden><b>Workshop 93 • Offline reference</b> &nbsp; Counts assume empty machine reserves. Select a part to plan its batches. Back restores your quantities. On Vita, press Square and choose Quick Craft. Press Start on the list to find an item. Use Square in Find or Start on a highlighted ingredient to see what uses it.</footer>
+</main>
+<script>
+// Material counts in order: iron, osmium, redstone, glass, diamonds, iron reserved for steel.
+const chapters = [
+  {
+    "title": "Fire the oven",
+    "icon": "coke_oven",
+    "quest": "01–02",
+    "key": "oven",
+    "tag": "Coal Coke → Steel",
+    "benefit": "Build a working oven from river clay. While it fires, try a Stone Wand or start a garden.",
+    "steps": [
+      "Smelt twelve clay balls into bricks. Keep twelve cobblestone and three coal for the oven, and three coal to bake.",
+      "In your world, press <b>Square</b> then <b>Triangle</b> for Ideas. Pick <b>Fire an oven</b> and tap Triangle for its recipe. Press <b>Square</b> to craft anywhere. Make three batches for 27 Coke Oven Bricks.",
+      "Build three solid layers of nine. The last brick forms an oven facing you. A Stone Wand can copy the bottom layer twice from above. Re-aim at the centre of each layer.",
+      "Open any side with L. Load three regular coal together in the centre. While they bake for 90 seconds, smelt three iron. Move the coke from right to left, then add all three iron in the centre. The batch takes 60 seconds."
+    ],
+    "reserve": "Save all three steel. The Heat Generator takes one, the Infuser takes two.",
+    "tip": "Need a wall? Try Raise a wall in Ideas. Spend 3 extra cobblestone and 2 sticks on the Stone Wand. Aim at the middle block of a row and tap L on top. Sneak and use it in air to undo the last layer. The finished oven stays put.",
+    "extras": "12 brick items · 12 cobblestone · 6 coal",
+    "budget": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "show": [
+      "coke",
+      "steel_ingot"
+    ]
+  },
+  {
+    "title": "Generate heat",
+    "icon": "heat",
+    "quest": "03",
+    "key": "heat",
+    "tag": "First power",
+    "benefit": "A Heat Generator burns coal for your first powered machines.",
+    "steps": [
+      "Mine below Y60 in new terrain. Smelt two osmium ore now and leave one more for the Infuser. Smelt one gold ore for storage.",
+      "In <b>Quick Craft → Workshop</b>, choose Heat Generator. Spend one steel, four iron, two osmium, a furnace and one redstone.",
+      "Leave room for a controller on one side of the generator. Build your storage network before adding coal."
+    ],
+    "reserve": "Keep two steel for the Infuser. Use a spare furnace for smelting.",
+    "tip": "Your first workshop fits on a single level. The next step shows where to put the controller, chests and cables.",
+    "extras": "8 cobblestone · 1 saved steel",
+    "budget": [
+      4,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "show": [
+      "osmium_ingot",
+      "steel_ingot"
+    ]
+  },
+  {
+    "title": "Connect storage",
+    "icon": "controller",
+    "quest": "04–06",
+    "key": "storage",
+    "tag": "Controller → Cable → Grid",
+    "benefit": "Use one screen for both chests and collect the output of every connected machine.",
+    "steps": [
+      "Choose <b>Quick Craft → Storage</b>. Make a Controller. Place it against the generator and put a chest on another face. Use the controller to check the network.",
+      "Make eight Storage Cables. Touch one to the controller. Put a second chest beside the cable and leave a stack of cobblestone inside.",
+      "Make a crafting table for the Storage Grid recipe. Place the finished Grid against the cable. Open it empty-handed and take some cobblestone back. The Grid shows one stack per kind."
+    ],
+    "reserve": "Quick Craft uses your bag first. Stand within eight blocks of the controller to use stored items too. For six more storage projects, press Down in the Storage chapter.",
+    "tip": "Flick the right stick left or right to change sorting, or up and down to scroll. For a search, rename paper at an anvil and use it on the wired Grid. Try iron. Keep named and enchanted gear in a separate chest.",
+    "extras": "1 gold ingot · 20 planks for two chests and the Grid’s crafting table",
+    "budget": [
+      7,
+      0,
+      7,
+      5,
+      0,
+      0
+    ],
+    "show": [
+      "controller",
+      "cable",
+      "storage_grid"
+    ]
+  },
+  {
+    "title": "Power the Infuser",
+    "icon": "mek_machine_yellow",
+    "quest": "07",
+    "key": "power",
+    "tag": "Infusion",
+    "benefit": "Your first power source lets you turn metals into machine parts.",
+    "steps": [
+      "Make the Metallurgic Infuser using your last two steel, another osmium ingot, two iron, two redstone and two furnaces.",
+      "Place it against the controller opposite the Heat Generator. A Storage Cable also works. Put coal in the generator’s fuel slot.",
+      "Open the Infuser. The left slot takes infusion material, the centre takes metal and the right holds output until it moves to storage. The next step pays for your first circuits."
+    ],
+    "reserve": "Check the Grid for finished items. The controller stores the network’s energy and up to 8,000 mB of each gas. Spend them before moving it.",
+    "tip": "Quick Craft spends items in your inventory. Take materials from the Grid before opening a recipe. The separate Craft project in Storage teaches how to spend network items directly.",
+    "extras": "16 cobblestone · 2 saved steel",
+    "budget": [
+      2,
+      1,
+      2,
+      0,
+      0,
+      0
+    ],
+    "show": [
+      "heat",
+      "controller",
+      "mek_machine_yellow",
+      "basic_circuit"
+    ]
+  },
+  {
+    "title": "Double the ore",
+    "icon": "mek_machine_white",
+    "quest": "08–10",
+    "key": "double",
+    "tag": "2× ore",
+    "benefit": "Make basic circuits and double your iron, gold and osmium.",
+    "steps": [
+      "Make four more steel in the oven. For two Basic Control Circuits, put four redstone in the Infuser’s left slot and two osmium ingots in the centre. Check the chest for your circuits.",
+      "Use steel corners, glass edges and osmium in the centre for a Steel Casing. Build the Enrichment Chamber.",
+      "Test with one iron ore. Collect two dust and smelt them into ingots. Enrich coal and redstone before using them in future infusion batches."
+    ],
+    "reserve": "Keep three raw osmium ore in your inventory for chemistry. Remove matching samples from machine filters to stop them pulling ore from storage.",
+    "tip": "The left slot selects an infusion. A change of material resets the current job and keeps your unused carbon, redstone and diamond in separate reserves.",
+    "extras": "4 coal if you use the oven",
+    "budget": [
+      6,
+      3,
+      8,
+      4,
+      0,
+      4
+    ],
+    "show": [
+      "steel_casing",
+      "iron_dust",
+      "enriched_carbon",
+      "enriched_iron",
+      "steel_dust",
+      "enriched_redstone"
+    ]
+  },
+  {
+    "title": "Route your pipes",
+    "icon": "universal_pipe",
+    "quest": "11–13",
+    "key": "pipes",
+    "tag": "Items, RF, fluids and gas",
+    "benefit": "Pull items from a chest, then connect your chemistry machines to power, water and gas.",
+    "steps": [
+      "Make eight Item Pipes and a Configurator in <b>Quick Craft → Pipes</b>. Put one pipe between two separate chests.",
+      "Use the Configurator on the pipe. Pick the face touching the supply chest and set it to pull. Leave the other end set to push. Try moving a few cobblestone.",
+      "Craft four Universal Pipes. They carry all four channels. Set a Sink or water source against a Fluid or Universal Pipe to supply your next machines."
+    ],
+    "reserve": "Save a Universal Pipe for the reactor port. For longer runs, extend the storage network using your spare cables.",
+    "tip": "Use the Configurator on a machine face to cycle its channel. A dedicated RF, gas, fluid or item pipe carries only that channel. An RF Energy Pipe can run directly from a charged Energy Cube. Press Down in Pipes for examples.",
+    "extras": "Use the starter chests for a test, then reconnect them to storage.",
+    "budget": [
+      7,
+      0,
+      1,
+      2,
+      1,
+      0
+    ],
+    "show": [
+      "item_pipe",
+      "configurator",
+      "universal_pipe"
+    ]
+  },
+  {
+    "title": "Make Substrate",
+    "icon": "substrate",
+    "quest": "14–16",
+    "key": "split",
+    "tag": "Crops + Water",
+    "benefit": "Turn a small wheat crop into the material for a quarry or stronger chemistry.",
+    "steps": [
+      "Infuse iron with redstone to make Infused Alloys. Place a basic circuit between two alloys for an Advanced Control Circuit.",
+      "Link the Crusher, Separator and Reaction Chamber to a powered controller with Universal Pipes. Put a Sink or source water beside a Fluid or Universal Pipe or against each machine that needs water. Make a Sink with an empty bucket between two glass blocks and three iron ingots underneath.",
+      "Crush two wheat into eight Bio Fuel. Run four reactions, each using two Bio Fuel, 100 mB of water and 100 mB of hydrogen. Collect four Substrate."
+    ],
+    "reserve": "Decide where to spend the first four. The Builder and Chemical Injection each take four Substrate.",
+    "tip": "For separate lines, run Gas Pipes to a Gas Tank and Fluid Pipes to a Fluid Tank. Connect directly or through the controller. Add RF for power. The Gas Tank appears as Chemical Tank in the world and holds 16,000 mB of each gas. See Crops for the Sink and both tanks.",
+    "extras": "16 cobblestone · 12 planks · 2 wheat",
+    "budget": [
+      24,
+      9,
+      10,
+      18,
+      0,
+      12
+    ],
+    "show": [
+      "infused_alloy",
+      "advanced_circuit",
+      "bio_fuel",
+      "substrate"
+    ]
+  },
+  {
+    "title": "Open a quarry",
+    "icon": "quarry_card",
+    "quest": "Project",
+    "key": "builder",
+    "optional": true,
+    "tag": "Optional project",
+    "benefit": "Let the Builder bring in ore while you improve the base.",
+    "steps": [
+      "Craft the Builder and Quarry Card. Store the card separately until the excavation site is safe. Plan for cobble as well as ore.",
+      "Pick an unused 7 × 7 area. The Builder digs under its centre starting two blocks below it. Connect item storage and power before inserting the card.",
+      "Check that items arrive in storage, then remove the card to pause. At full speed the Builder uses 240 FE per tick. A Heat Generator burning coal supplies 80."
+    ],
+    "reserve": "Make another four Substrate for Injection if you spent the first batch on the Builder.",
+    "tip": "The Builder can dig through parts of a build made of natural blocks. Keep the shaft away from your base and paths.",
+    "extras": "8 cobblestone · 6 planks · 4 Substrate",
+    "budget": [
+      10,
+      4,
+      6,
+      10,
+      0,
+      4
+    ],
+    "show": [
+      "substrate",
+      "quarry_card"
+    ]
+  },
+  {
+    "title": "Purify osmium",
+    "icon": "osmium_clump",
+    "quest": "17",
+    "key": "triple",
+    "tag": "3× ore",
+    "benefit": "Oxygen makes three clumps from each raw ore.",
+    "steps": [
+      "Build a Purification Chamber and connect power and oxygen from the Separator.",
+      "Put one raw osmium ore in the centre and save two of its three clumps. The left slot holds a sample for automatic pulling.",
+      "For ingots, crush the spare clump to dirty dust, enrich it to clean dust, then smelt it."
+    ],
+    "reserve": "Save two osmium clumps and four Substrate for Chemical Injection.",
+    "tip": "The Separator vents newly produced excess hydrogen when a job needs oxygen. Check RF, gas pipe faces and source water. A full hydrogen reserve stays available.",
+    "extras": "1 raw osmium ore",
+    "budget": [
+      12,
+      3,
+      1,
+      6,
+      0,
+      8
+    ],
+    "show": [
+      "osmium_clump",
+      "osmium_dirty_dust",
+      "osmium_dust"
+    ]
+  },
+  {
+    "title": "Inject hydrogen",
+    "icon": "osmium_shard",
+    "quest": "18",
+    "key": "quad",
+    "tag": "4× ore",
+    "benefit": "One raw ore now produces four shards.",
+    "steps": [
+      "Use the two clumps and four Substrate to build Chemical Injection. Connect hydrogen and power.",
+      "Put one raw osmium ore in the centre. Wait for 40 mB of hydrogen to collect and take the four shards.",
+      "Feed spare shards to Purification, then crush, enrich and smelt. Each intermediate converts one for one."
+    ],
+    "reserve": "Keep two osmium shards to build the Dissolution Chamber.",
+    "tip": "With a Gas-Burning Generator connected, the Separator waits for gas requests. Put the ore in first. Check water, RF, gas pipe faces and room for the output if a job stalls.",
+    "extras": "1 raw osmium ore · 2 saved clumps · 4 Substrate",
+    "budget": [
+      8,
+      3,
+      1,
+      4,
+      0,
+      4
+    ],
+    "show": [
+      "osmium_shard",
+      "osmium_clump"
+    ]
+  },
+  {
+    "title": "Grow crystals",
+    "icon": "osmium_crystal",
+    "quest": "19–21",
+    "key": "quint",
+    "tag": "5× ore",
+    "benefit": "Your longest processing line unlocks fission.",
+    "steps": [
+      "Build Dissolution with the saved shards, the Washer with two buckets, and the Crystallizer with two Enriched Diamonds.",
+      "Dissolve one raw osmium ore with hydrogen and oxygen. Wash the slurry with water, then crystallize the clean slurry.",
+      "Keep four of your five osmium crystals. Inject the spare crystal, purify the shard, crush the clump, enrich the dirty dust and smelt."
+    ],
+    "reserve": "Keep two crystals for the reactor and two for the helmet. Connected machines export to storage automatically. Take the four out of storage before setting a crystal filter on Chemical Injection.",
+    "tip": "If output is slow, check power before adding factory lanes. Dissolution alone needs 80 mB hydrogen and 40 mB oxygen per ore.",
+    "extras": "1 raw osmium ore · 2 saved shards",
+    "budget": [
+      42,
+      9,
+      3,
+      12,
+      2,
+      24
+    ],
+    "show": [
+      "osmium_slurry",
+      "osmium_clean_slurry",
+      "osmium_crystal"
+    ]
+  },
+  {
+    "title": "Run the reactor",
+    "icon": "mek_gas_orange",
+    "quest": "22–24",
+    "key": "reactor",
+    "tag": "Fission + Decay",
+    "benefit": "Convert nuclear waste into the cores for your final kit.",
+    "steps": [
+      "Craft the reactor, Waste Barrel and six batches of Reactor Casings. Build four 3 × 3 layers with 33 casings. The diagram faces you at the bottom of each layer.",
+      "Fill both inner cells with water. Connect the bottom port and Waste Barrel to the controller. Start a quarry or attach an empty Advanced Cube before making fuel. The reactor takes Fissile Fuel from storage automatically.",
+      "Enrich one uranium ore for two Fissile Fuel. Each burns for 30 seconds and gives 1,920,000 FE and six Nuclear Waste, so one ore covers all eight cores. A Waste Barrel takes 60 seconds per core. A full network pauses the reactor."
+    ],
+    "reserve": "Save six cores for the gear and two for flight. Keep a quarry running or put fresh iron and osmium through your 5× line. Waiting for eight cores with idle machinery can stall the reactor.",
+    "tip": "The reactor only burns while something takes its power, one waste for every 320,000 FE. An empty Elite Cube holds eight waste worth. On a controller it takes in half the peak output, an Ultimate Cube all of it. Spend the charge before using a cube for gear. If uranium is scarce, two Osmium Dust and one Enriched Diamond make one uranium ore.",
+    "extras": "2 saved crystals · 1 uranium ore for 2 fuel · water and a port",
+    "budget": [
+      49,
+      4,
+      2,
+      28,
+      1,
+      35
+    ],
+    "show": [
+      "fissile_fuel",
+      "nuclear_waste",
+      "core"
+    ]
+  },
+  {
+    "title": "Finish the Meka kit",
+    "icon": "helmet",
+    "quest": "25–26",
+    "key": "gear",
+    "tag": "Suit + Tools",
+    "benefit": "Finish four suit pieces, the Meka Pickaxe and the Meka Blade in any order.",
+    "steps": [
+      "Upgrade each matching diamond piece with one Decay Core and two Reinforced Alloys. Make twelve Reinforced Alloys by infusing twelve Infused Alloys with three Enriched Diamonds.",
+      "Use Basic Energy Cubes for the helmet, leggings and boots. Add two osmium crystals for the visor, two Substrate for the leggings and two feathers for the boots.",
+      "Use Advanced Cubes for the body, pickaxe and sword. In <b>Quick Craft → Meka gear</b>, open a missing diamond piece to make it. Keep a free slot and use plain, undamaged equipment."
+    ],
+    "reserve": "Boots cushion six extra blocks of a fall on their own. Keep two Decay Cores for flight. It also takes a Star Core from the Mars Warden.",
+    "tip": "Place a Basic Cube in the middle, four Infused Alloys in the corners and four Advanced Control Circuits along the edges to make an Advanced Cube. Use its charge before breaking it.",
+    "extras": "6 Decay Cores · 2 saved crystals · 2 Substrate · 2 feathers · 3 sticks",
+    "budget": [
+      84,
+      30,
+      36,
+      24,
+      32,
+      36
+    ],
+    "show": [
+      "helmet",
+      "chest",
+      "legs",
+      "boots",
+      "pick",
+      "blade"
+    ]
+  },
+  {
+    "title": "Win a Star Core",
+    "icon": "b_rocket",
+    "quest": "Beyond",
+    "key": "mars",
+    "tag": "Moon → Mars",
+    "benefit": "Bring a Star Core home for your flight unit. You can make this trip as soon as you have Substrate, or go now with your Meka gear.",
+    "steps": [
+      "In <b>Quick Craft → Beyond</b>, build a Rocket with two steel blocks, two Steel Casings, an Advanced Control Circuit, a furnace and glass. Pack a pickaxe, food and three Rocket Fuel. One fuel takes six Bio Fuel, one Substrate, one Coal Coke and one steel.",
+      "Place the Rocket under open sky. Press L to fly to the <b>Moon</b> for one fuel. Mine at least 8 Titanium and collect 4 Moon Cheese. Save extra Titanium for a Compact Coke Oven or a pair of wings.",
+      "Use the Rocket at your landing site. A trip to <b>Mars</b> costs two fuel and four cheese. The first trip also consumes eight Titanium for a permanent heat shield. Mine the glowing ore for four Ember.",
+      "Follow the <b>blue light</b>. Use four Ember on the altar when ready. Dodge the yellow sparks and watch for alien reinforcements. Beat the Warden for a Star Core. Fly home for free."
+    ],
+    "reserve": "Save the Star Core for your flight unit. The Star Solar Panel needs a separate one. If you already have a core from a wreck or vault, skip this trip in the flight total.",
+    "tip": "The green light leads to a wreck. A Star Map reveals a golden light and a vault. Either might yield a Core. The Warden always drops one and you can challenge it again with four more Ember.",
+    "extras": "8 cobblestone for the furnace · 6 wheat for Bio Fuel and Substrate · 3 coal for coke · collect 4 Moon Cheese, 8 Titanium and 4 Ember on the way",
+    "budget": [
+      31,
+      3,
+      1,
+      9,
+      0,
+      29
+    ],
+    "show": [
+      "b_rocket",
+      "b_rocket_fuel",
+      "b_titanium",
+      "b_ember",
+      "b_star_core"
+    ]
+  },
+  {
+    "title": "Take flight",
+    "icon": "gravity_unit",
+    "quest": "27–28",
+    "key": "flight",
+    "tag": "Flight",
+    "benefit": "Charge a Gravitational Modulating Unit and fly home in Survival.",
+    "steps": [
+      "Make an Elite Cube from one Advanced Cube, four Reinforced Alloys in the corners and four Advanced Circuits along the edges. Keep another Energy Cube placed on the network for charging.",
+      "In <b>Quick Craft → Meka gear</b>, make the unit with the Elite Cube, two more Reinforced Alloys, two Decay Cores, a Star Core and two Substrate. The Mars Warden always drops a Star Core.",
+      "Use the unit on a charged cube. Keep the unit in your inventory, put on all four pieces of the MekaSuit and double-tap Jump. Hold Jump to rise or D-pad Down to descend. Double-tap Jump near the ground to stop."
+    ],
+    "reserve": "A full 640,000 FE charge lasts 5 minutes and 20 seconds. Amber means 30 seconds left and red means 10. Land before reading or saving. Flight starts switched off after a reload.",
+    "tip": "This step includes one extra Basic Cube for charging. It holds 160,000 FE, enough for 80 seconds of flight. Top up four times or use an Advanced Cube to charge in one go.",
+    "extras": "2 Decay Cores · 1 Star Core · 2 Substrate · network power",
+    "budget": [
+      38,
+      14,
+      15,
+      8,
+      2,
+      12
+    ],
+    "show": [
+      "enriched_diamond",
+      "reinforced_alloy",
+      "core",
+      "gravity_unit"
+    ]
+  }
+]
+// BEGIN GENERATED CATALOGUE
+const art = {
+  "advanced_circuit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+klEQVR4nGNgGGjACGPYi6j9J0XjwTe3wHpZYJoPNPoTpfHu3qtgOvkQw3+QISzIEpK57AzbCz+D+QZKbAwX7v0Csz37eeHiyGy4C2AAWZFXKMQmEJgcysCwbbU2WP755J8MyIAFmQOyFQRAmr2WrIeLH1i5nsErdBFDrowcimYUA5SdtcH0N607DAyHIGIu9lpgeltMINxlOF1wd+9VuJ/xAZBFys4MDJPrH2F6Ae6NJxBngzAyANl+4d55wmGwbbU22M/IABaIyLGDYsAFqCBIAUghKMBgUQYTg4GTHxBsJmRBkAZQWgCxYYpAYjPPvUWRRwYUJ+WBBwBC0XbRiTIwjwAAAABJRU5ErkJggg==",
+  "b_big_torch": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA6ElEQVR4nGNgwAMuesr8B2F8aljwadYLFIKwGRj+629/wkiSAXogzdpSEDYeQ1hw2Q5mGDZARRoYGNa/w2oRE06nQ21HdhG28GBiIAaAXIJmIH4DtNEUn4d5BRMwInN6py/FG2UwUJwZzYg1ENevXs4gK6+EV/Pjh/dwuwAEbJx88LriyL4tKHoYcSkMMpb872Gny/Dg4SuGGw9fMqw7+xyrWiYGCgETLolX/MYMn9XiGYRdS8FsXABnUhb7eJaB99YvsBfEPr4k3QXEAqwuAMWEdWgkw2cGBgZhNQYGa7CXlv9HjwGQWgAepUnNYamy3QAAAABJRU5ErkJggg==",
+  "b_ember": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiklEQVR4nGNgoCWIExH4D8Jka/5/OQqMSTYkDqb58xEIxmMIEyHDPudnMVBk+6ckPTDG5QomSm1nQrd94X4vBgYFTI3bYg8TNoAcvzMRo/nwuffEGbDozQfGeMdtRNmM1wXYbF/55DPYAoIGLHrzgTFn0yN0YZwAw0QYgMV5uAwvTtuJAmRnJmIBANTbWoFNEvsEAAAAAElFTkSuQmCC",
+  "b_rocket": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAu0lEQVR4nGNgwAO8JBT+gzA+NSz4NLerqMK4/7e9eMCITR0TEZoZQGxcLmFioDbwklD4//HLdxS888BpMMbmCiZKLWTBJeHtF4nCr62rxqqOCZ/pSvUzwBgfYGKglRdA4F5jBgPZBmzdtBzOPnHmCnFe8CKQbLGpYUKWQE59uAB6qsTqhaycUgyx9zu2YDUQxYDKO7cZQJnGa8eW/1vXSqEo9N7BAJYDZSyCzgSB/0et/n9K0vsPovGpAwC9bVLLsEaxvAAAAABJRU5ErkJggg==",
+  "b_rocket_fuel": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArElEQVR4nGNgoBAwogvomLj9Rxe7cmYXI7I4iI/TRB00A2D8Q8cv/AdhdHkWYgwh2gteQhI4NT5S0mPA5gUWdIXLkpMZfty9j9WQDUeOMmz685PhCiEvPHz0CM42q/nPcKoFd5gx4ZSBaiYEmAiqIGAQEyW24zTADKbZoRSC8RjIhE0QW6DhCkgmotyJB2CNRriNLT1QHu5oxGrA+UePiXYB0UkZGWx79wKuDwDaaT9SIYZUlgAAAABJRU5ErkJggg==",
+  "b_star_core": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtUlEQVR4nGNgwAP+P6r6D8L41DAxUAhY8Enemr6IoAGM2ARvVsr8VwuQQzVswyMG9fYnjAS9cBNZs1YaBDMwMIDEQHJ4XXATphmqCQNcm4XhEhZkeRRn88Sjav6yEKGm/QlcmAUWTfAAw2U7TO7aLIhLM+OwhwFF4P9Jq/9g/HnBfwwAEoPKI+thQeaAAggeDlA/owOQGmTASDAaQeDaLJxpgRGbLaQkJLwAZBC2xEM0oEtuBADl9nWVVRGMmQAAAABJRU5ErkJggg==",
+  "b_titanium": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAe0lEQVR4nGNgGAWM2ILA2ivmP6GgObptCVa9DCDNr778wok3H7vyH9kCJnTN61fNw2nryUu3GM6cv4IixkSJZhBggWk+snUxAz6ATTPcABDYcvwqAy7gY6kNZ+/ZugUlAJkYSADomlFccAaHE2FyIM3YACOMQVHcD20AAFsEVHAHr3A1AAAAAElFTkSuQmCC",
+  "backpack": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2klEQVR4nGNgoBAw4pKIsVD4j8xfcuIBTrUENeMSAwFGZI6VkghWRejg2L03cH2MyJrrYiyI0c/QtOQE3BAWdMkHT97g1fzkzRcUPhMlmuEGWOHw+7+5exiWxPRgNQymhwXEMFESYjhz7x3DkWsvUBQ92H8BTKOLgwBIDwMDw3+UMLDRkkBx7gMoW0GMh0FGhAcufu8Vwiss+PzoMCEDQ+4BkmYMA7ApQAcg1+B0AQMUxLjpYMQI2EtYDGeBJgiUWMCmGR2AAh2kF+wCEAM5KrGFOjqApUSK8wIASUNvG3De5mMAAAAASUVORK5CYII=",
+  "basic_circuit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABBUlEQVR4nGNgGGjACGPwaRr8J0Xjp+sXwHpZYJrt1wcQpfHynmcQxlSG/yBDWJAlrmq/ZlDYCBHiVhFk+HrnPZj9wP8PXByZDXcBDCArksw6BReX3MnA8HyaIlhe+6ooAwMDxGAMA7hVBCEask4xVPcvhYsfWLmeQTJrDQO7uyqyclQDdF2kwPSK5xcZJKFiLvZaYLq1MBruMu2rOAy4vOcZ2M8KqI7CAGCLXKQYDu68jekFmDd+7oQ4G4SRAcj/XzeiOoEFWxiAAgzkZ2QACcT3KLGDYsBXqCBIASi0QQEGizKIGELT38t34GwmZEGQBlBaALFhikBin9afRpFHBhQn5YEHAABFd3l8pISIAAAAAElFTkSuQmCC",
+  "bio_fuel": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4klEQVR4nGNgGN5AXIP3PwiTrfnZz41gjGwIuoGM2DSC6JqJOgy37/5iiHTTYThz9xZDS/4Vhpc3PmOoZ0LXDNJ4/uISMB+mGQTC89QwbAcBFnQBE2U1ho65TVDeLbArrt35xNCcZcWgqswGcsl/ZJcwodu+fNcVsAaQ7cgAJA4yDKQG2SVMMM0btgSBBUC2gGyDaQDxQQBkKIi9cecbFO8wwgzQ9ZJg8HcXgTtZS4UPTsMMAIG3VyCWP3v0EhyojMhekJITZxDWQQQ0SDGID9ME0wgCsHBgxBaF+AC2qBziAACiDXvwjzxwZAAAAABJRU5ErkJggg==",
+  "blade": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0UlEQVR4nGNkIBMISCr/B9FM5GhU/nz+//p9B8F8RlI1C99aA+ff5TVkZCJX81u1EDDNRI7mOU9ESfezMhTvv/7kPywAMYCRS8R/UjUzwRggBciGYHN2oJM9w4fnd1ECnhFZ08f15Qz8gZ0MMDYhzRjON3KJADsVmY3Xz+jpwAiLS+5dPY3XZibkADO0dgSzQZphXlDSNsXpargBApLK/4PTysAC2AxBjx0ULyBrBoG1s7rATkb2DijJ4nQBNs0g9rk9K8A0Ps1wkFw/E29I4wMAzt6Oa528RD0AAAAASUVORK5CYII=",
+  "boots": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcElEQVR4nGNgGAWMyEEgIKn8H5n/4fldRnziIMCEHobr9x0EY2LFWdAFlqzYynD+6H4GYsWZKI1FpgE3gBFbKBOKBWR5FhgHPYQDnexR+LjkWWACKTKv8ToVlzzcAIeeUyjR9BZNIS55isMAr7OJAQAY3zv+zCXP+gAAAABJRU5ErkJggg==",
+  "cable": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzElEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACIo7+eA34+PQ+A7+0IsOb/RvhYizoitj5BHEaIAaVY2XjYJBWUGN4+uQJpgEg8PPTe7wu+P3rB8PTB7fAXmBioBAwjRrAwAJKkrBEAgplUFSBaGIBCyxtg1IYKIpAAEYTZQAyB5TCQIkEFM9EGwDzAihtgwA4hT24RbQBjKDszMzCBk5VIIDMJgYAAFTbSj8YLo1oAAAAAElFTkSuQmCC",
+  "chest": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwklEQVR4nGNgGGjAKCCp/B9d8MPzu4zYFGNTywgSXL/vIFwg0Mker43oallAjCUrtjKcP7ofqyJkANKArpYR5ALhW2vgAm/VQhiUtE3B7HtXT8PZMD66WhYQw6HnFNzUt2iK7yEZiE0tI7aAAQF0m3ABRmQOzDBkzcgAZhByLDGhKwpOK8NqI3LYIAMmnG4jQjNOA5S0TeGuwKcZaxgIowUeeniAxJDDAByNyAA5mvhBNgd2ohpAyAU43YoEcOUVsgAAf2Ve5M6Vn80AAAAASUVORK5CYII=",
+  "coke": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABVklEQVR4nMVTwUrDQBB92TZpG1po1osUbUpvgh492EP9BS/Fg3oQvQh+lXjyB8SD3yF60KYGSpJDSTeFbhOo7GAhCW1AevDBsrOzM2/f7M4C/w1tnbPbsZcr+3PoaH8i6Hbs5f3dDaRcQC4kHh6fCklYPvn2+hKcW5jLOfnOB2cZRYUECqZZg+cFCENBs+cHuLoYbCRhecfo2wVjGuz2Huz2Phr1OhEdHR6sJSnn5au6DcPA13CEarUCEUXY4Rai2Qy9k2MVukzfCUuzqSA60Q+oFKWmxBickUv+KJphowIFFRTHCYSIIKWErutgjKFUYoiThOxWazejoowU3t4/aOaWhXAqwK0mpkJQouf5tKfIChVUKgb1QKNRp1OVGk3T6C4mkxCcNzMEbGUoSc8vr1SnCo7j+HckRGbWTFo7jptprLWdeNrvYTz26EVUQhr5rtz6L2yNH8e4poz3ZRITAAAAAElFTkSuQmCC",
+  "coke_oven": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABWUlEQVR4nGNUkVb8z0ABYAERTRXJDAbGqmCBC2dvE8UGgbqOuQyMIBeADNh/8BrJtu8/fhziApDmt1dvMmQasMIlp1/4jZMPYgtrqyO84GivxSDKeg8sgQxeW/mA6TXT1sM1ggDIoItPLjHshxmwH+yC3wxWIj/BCqTCIsA0zM8MWYFg6tmqFVCDGBiEtfUYGO5BvYBwAQNDSFYg2ECQ/5CBo6Ulg2NYBNg1IDWix7aAXcAEcwGyv9A1I4uB1IAMWfVbCcxngrkA5K/CIn9w1IDAVKG/mIYcvAZWA1Kr/vISwoD9UBfA4vd2NBuDmycnXCPMMJBF/X0bwWpviuthumANNLQZwlXhGkGGwQyFyeN0QQg0tGGGwFzhtgBiGziAjx/H7QIGGNBNRDEIPTYufXqH3QVgp97vYWC4PB9iCEgzzDCoQaAUCzIE5gJ4XiAVwNIK2ACSdSMBAGhRtjiv6k7QAAAAAElFTkSuQmCC",
+  "configurator": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZ0lEQVR4nGNgoBfYfe//fxAmWzMDJTYz4BFnItaQLVe/k++KLVe/o/gfmc1CjOZbV84w3L58Fq7RVYmRkSibtX69+N+38vD/zJoJpDtf69eL/4rHdlCmWWJS+4jRDAIUaQYBijRTAgBTXWcosuOn8QAAAABJRU5ErkJggg==",
+  "controller": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABNElEQVR4nGMMj8/8z0ABYAER79++Jkvzk4f3IAaAgIycIsP5MycZ/v75g6KImYUFQ8zEwprh2qVzYDYTTBCkWX6DDIpCu31HGax3HUQRU9qiwHDmxFFUL4AAyJZ7Pg/gGkHg3Y27KPyjbvZwNRgGwABIMUyjm64ymN51GcKXLqlleNRRz4AMmBhwAJhmGPvluZNY1TFhsx2m2Y0LgkEgNj6K4fubVwxyFY3ggMUwgBlJkBBAjhUmZMFDTtYMQhrKcD/v+gbBILB44TIGThEx4sNg8cJlWNnogAVdABRVoNAG2QbTCGKDALrtGAbsaGJi8Kj7A1cICjB0jTtEmBi8PyAczgjKTKC8AErKyCkMBLAlY5CYoYk5OCl/+vge4QKQABcXJ6Yn2VgxhGD5AO4FUK4iFwAAr92CrkBa44kAAAAASUVORK5CYII=",
+  "core": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR4nGNgwAMEJJX/MxAATPg0B6eVETSECZ/m80f3MxAyhAmf5ntXTxNlCByAFCXXz/xv5BLxH8RW/nweTIP4IHFshjDhsln41hqwOIjG5xImfJrv8BgQNkQAi7NBGBnAxHB6RwCPIYQ0MxIKAxB4qxbCoKRtymBo7ciwdlYXw4fnd+H6KI4FgoaQpJkBiyEka0Y3hCzNyIaQrZlYAAAwKc0ElruP7wAAAABJRU5ErkJggg==",
+  "disk": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeklEQVR4nGNgoBAwwhhyCmr/SdH46MEtsF4WZEEpGTmiND978gjOZkGXPHR4N17NdrauKHwWdAXnzl1mIAUwkaSaFgawoAsU5BcNsAtgIC4hAUzfuHGDQUNDA8xetGABw+ALRCZ0gR27dpBkAEpeICUpY80LyGmcbgAA8Lcfvb3tSQgAAAAASUVORK5CYII=",
+  "disk_16k": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeklEQVR4nGNgoBAwwhhyCmr/SdH46MEtsF4WZEEpGTmiND978gjOZkGXtDi8G6/mE7auKHwWdAWv7j5nIAUwkaSaFgawoAvcS4gbYBfAQFxCApi+ceMGg4aGBpi9aMEChsEXiEzoAiYEEhI6QMkLpCRlrHkBOY3TDQAAz7wfzyzT0zsAAAAASUVORK5CYII=",
+  "disk_4k": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgUlEQVR4nGNgoBAwwhhyCmr/SdH46MEtsF4WZEEpGTmiND978gjOZkGXPL6PHa9mS6efKHwWdAVvzn0kYD8HCo+JgULARKkBLOgCviUcA+wCGIhLSADTN27cYNDQ0ACzFy1YwIAOmBgoBExUN+D4Fpy+wgpQ8gIpSRlrXkBO43QDANW0Hs4urqp5AAAAAElFTkSuQmCC",
+  "disk_64k": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeklEQVR4nGNgoBAwwhhyCmr/SdH46MEtsF4WZEEpGTmiND978gjOZkGX1DnsilfzFdvdKHwWdAVvLj9lIAUwkaSaFgawoAu8yLo2wC6AgbiEBDB948YNBg0NDTB70YIFDIMvEJnQBTQOOJBkAEpeICUpY80LyGmcbgAAVWwfx8R40NcAAAAASUVORK5CYII=",
+  "drive": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmklEQVR4nGNMSMv7z0ABYAERz549I0vzjSuXIAaAwAsSDfn16wfCBTAgIibGgAzevHqFVQwZsCBzrl06B2efmyXH4FGHKuZ0xo3hjQ8eA7T0jODsmCkg8hWK2IukNyiaMQx4g+Y8XGI4DRChZhg4Qf1Ldhi8gPp3mIXBOWjawGkAoTCApQ2sBoDS9rMnjzD8iE0MwwBQriIXAADt1mX/0eHNqAAAAABJRU5ErkJggg==",
+  "energy_upgrade": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4nGNgoBAwwhhCclr/idX07tE1uD4WmOYDBw8y7Dl0gqDmQ4ePMhzaxfAfZggLTAKkuaW2nKABdm5+KHwmQhpOPAxnSDmlgVOeiZDmOS8vMswxu0G6ASeI0IzTgBNQzSAAcr7ALHnSDLCQXwm3ec2F7wwf0h6SZgDMZkKacRqQQqRmlHRw6PBRuCChgMNqAAOWRIINXD13FoVPcV4YeAAA1XtKU91npVUAAAAASUVORK5CYII=",
+  "enriched_carbon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA20lEQVR4nGNgGGjAiE1QgF/sP7rYh4+vsKplxKY5PDKWQVdfm8HYxBQstmDuAoaVyxdjNYgRm+aE5ASGs2dOM1y+eJXh8cNHDF5+ngzbNm1nkJWXAxuEbAgjNptBimEApAkEQAbB+MiGsCC7AGRzc10TikaY5tevX2ELAgYmZA7I2aRoxjBgG9Sf+DRfuXwBhc+CbiLMr/hsxeqCDx9fMR47dhCv5pcvnjF8+vwReyzAYoKPl59BXEKKAV0jCKBrxpmQGBgYGEAGwQBIIwhgS41YkyeyQbg0Dh4AACSHc45bCx81AAAAAElFTkSuQmCC",
+  "enriched_diamond": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA10lEQVR4nGNgGGjAiE2QW8vyP7rY12vHsarFqtns/sX//T9e/L/z/zcYg/ggcWwGY9UM0gQyAMSWXrkezAbRMIOQ9TAia9beOoMhUlKcoWfjcbgCaTMlMP301D04/6p3BtxLLMimLVPQYrBftQVFI0zzz2sPIWxURzMwIXM2/3yLVzM2wITMATmdkOYfy3eg8FnQTYT5FZ+tWF3w9dpxxg+NXXg1/794neHHrUsoaYIJXRG6E2EasWkGAUZ0xbB45lDTQxh66xLclejqcSZP5ARDdDIeEAAA0WaJB7PpM2QAAAAASUVORK5CYII=",
+  "enriched_iron": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR4nGNgGGjASIwiAwWl/8j8Cw/uEaWPAaQRhI9Nb/n/YM+q/z+fXwSzkQ1kxGfjtPIkBilVNQZJbXWw+POrNxme3b4FZmd1zgO7hIVYjSAA0vzwwROGu0/ewvWwIGsmRSOKAQY4NGPTqCwjzLBh71lMFzx88ARuG4yPTeOao2dRYoIFpgDdeTA+Lo0YLrh88wGG/0BiuDSiGHABIomSWG6+eUtUomFE5iAnEKJT29AHAHVuhKKXdv0aAAAAAElFTkSuQmCC",
+  "enriched_redstone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVR4nGNgGGjAiE3QWlDuP7rY0fePsKplwaZ5p70mA7eZAgODqw1Y7GvrEgb3gwz/sRnEhFVzdQxc47X4iWDDZkmKMYDk0F3HiM3ma0vOwhXIqwmD6Ye33sL57gevw13CgmwayGaQjcgaYZqvfvkB4UANwuoFht1H8GvGApiQOSCnE9K87O07/LHwEOpEfLZidcHR948Y056/wqv54s9vDAd+/UGJSiZ0RehOhGnEphkEGNEVw+LZgQ3hO5BGmCvR1WNNnsgG4dI4eAAAPbJvk+JF+owAAAAASUVORK5CYII=",
+  "exporter": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgElEQVR4nGNMSMv7z0ABYAERz549I0vzjSuXIAaAwAsSDfn16weYZkIWjNF4RVAjuhomZM6SG2IokjtSmMAYnxomXDYha0Q3hKABO7BowGUICzZBjzn/UDTB+ES7gBTANMwMiEFLJKDAQw9AkhISNoCuBh6NsLRNKgAbAMpV5AIALnAt8WukfAYAAAAASUVORK5CYII=",
+  "fissile_fuel": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABwSURBVDhPY6AJEJFU/o8NQ6UJA5DiozdvgPGkFRv+p1S0E28ASCFIAzp2DYwjzRCzCB041jSyJ90Lj/43g/GUK1bkGwDSPPAGkB0GMNspMoCiWIBpJtkAkELkVAhLiSQnJLJTIQiAFGPDUGlqAgYGAN8kqfPCnMaTAAAAAElFTkSuQmCC",
+  "gold_clean_slurry": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0UlEQVR4nGNgoBAwYhN0VmD+j01874O/GOpZcJnsNPsUCn9fqhnpLghVYAXzVz/4jdMFOAHIkNf///9v3X32Py4vgQATA4WACZftK+7/YZi15xw8PPC5AqfT//84/v//k3QwxuUVRmw28x23Q1H06cELMH3z+HOG+s3fUQKTCZ9mkEaYZhhA9w4LupPQNYBB5C0GhuVqhANxFjTQMDQj04TCwGn2KQb7TfYoitQnfWa4mcfLcNDvIDhFIocBRsqCGYINoGvGagDMEGziJCVlYgEAO5J1xQQ0cz8AAAAASUVORK5CYII=",
+  "gold_clump": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+klEQVR4nGNgGPKAEZ+kswLzf2T+3gd/8arH0Pz/Sfr//z+Og+mfx2z/oxsIAizommDsbcusGBhEEhh+nStj+PTgBVis0ZeTgWHz9//ILmFB1rznxhEGhjcLGH49ugbR9CCO4ebx5wymkYYM86tOo1uOMMAZSTMyWDvrMYOOLgsDm5wWQ2IbA9hQnePPUVzBBFMMcioIvDm0D6wQZHP6kngG6+7dYHGQIThdAAIQJ0M0Xrn8h2H1g98M2yKvMTA8QoQBSA4dMMIYIG+EKrCC2SBnq1tKomgCGQoCIIORA5ER3URYTMAMgwGQRmxpgRHDTWgGwQBJiWhoAQA5joB7skWgeAAAAABJRU5ErkJggg==",
+  "gold_crystal": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsklEQVR4nGNgoCVwVmD+D8Jka/7/4/j//0/SSTfEGUnzz2O2YIzLECZsmvfcOMLA8GYBiviKNiWwHF4DnHFoxmcIC4aqNwsY3hzax8CnIAHmsslpgfk3jz9nuHL5D2Ev/Hp0Daz504MXYM0gPj7AxEAhYEIXANlMkQGkAkZ0AVAog0IbFoggF8ECcPWD3wx7H/zF0MOAzZAjuTz/Xy9TBeMZDhzkpUaQIWRpRjaEbM3EAgAhyGn6xx23tQAAAABJRU5ErkJggg==",
+  "gold_dirty_dust": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5ElEQVR4nGNgGN5AQlLxPwiTrfnnMVswRjaEoIESUFuP5PL8n+HA8f/1MlUwG5dGJnTNa0JeMzxcKwPmB6fJMtw8/hzMblB/jtV2FnQBdUtJhvlVp6G85wxXLv9h2MJhzzA/7R6DzvHnDCFrFP+/eH6fEcMFElDb1856DNYAsh0ZgMRBhoHUILuECab5ci/EMTq6LAzz4+7BNYD4IAAyFMTuuG2N4h1GmAHSYoJghamC18AKQZpnv9eCi4EAjA8CT1+9ZwB5hRHZCyAaZhCyQpgYiA0DsHBgRI8F9EBFB8gBOEwAAKa6cVToVWSkAAAAAElFTkSuQmCC",
+  "gold_dust": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA30lEQVR4nGNgGN7AWYH5PwiTrfn/j+NgjGwIQQOdobb+PGb7//Uy1f//n6SD2US5xBmqEWQrmIZqhhmGzRAmdAE2OS2GN+viGD49eMHw69E1MH16+XkGETsnhm3LrDC8wIRsO0jBm0P7GG4efw7WgAxA4iDD0A1hgmnecyQFLMCnIMFgXR4N1wDigwDIUBAb5JoVbUpwQ5hgJh3tXAqmQZpgbJAmEF/dUhLMB2m+cvkPw9pZj+EuY0T2QqgCK4OOLgtcEqQYxAfRMLD6wW8wvffBX0YUAxiIiWMkjcMIAAA2jY4kCNMu7AAAAABJRU5ErkJggg==",
+  "gold_shard": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArklEQVR4nGNgGHLAWYH5PwjD+EykaPz/4/j/bcusUMRZiNEIovfcOMLA8GYBw6cHL4g3wFmB+f+eIykMDCIJYM2/Hl0j1sEMcCf/f5IOxj+P2f4/ksuD4n+ivAACbw7tY7h5/DlD/ebvDHsf/GVkQAJMDLicDvUzSc5GdjrIySD8epkqVqcT1PwaSSPRmn8eswUHGCm2siBzQHG8tuo0mL36wW+MACPKFUQ5d1ABAHc8eXNiMGPGAAAAAElFTkSuQmCC",
+  "gold_slurry": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAz0lEQVR4nGNgoBAwYhN0VmD+j01874O/GOpZcJnsNPsUCn9fqhnpLghVYAXzVz/4jdMFOAHIkNf///9v3X32Py4vgQATA4WACZftK+7/YZi15xw8PPC5AqfTfx6z/f96mSoY4/IKIzabGZargfk3jz9nULeUBNMgcOXyH3CAIgcmEzbNMA0wQ2CasXmHCdkFMD9j00h0IN48/hyuCZnW0cWe5hjRwwDkROFWazAfpAnZBW+rj4JTJHIYYKQsmCHYALpmrAbADMEmTlJSJhYAAAT8gaf5xbuRAAAAAElFTkSuQmCC",
+  "gravity_unit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABcUlEQVR4nGNgoBAw4pIQEFP5j8z/8OoOI06FAmiKQfyi/uX/zz16A8YgNjY1IMwIIvadOcHgZGIBl0yqbGY4d+w0w7N718F8KSVNBiMrU4Z57bVwNTA9LCDOkrW7GRZW32aQDXwLliwqbmO4cHATA++B2WD+BYdUuCYQeLxemGHJ2hVgNguIANnGYMXAYL8+Am4DSPMlTQcwWw9kUP1msEYQOPhvBUQPyIAPr+4wXji46T/IueeUToNtNrD3wxpe8a2qYDmQ2lePb4MDlgkWwiABkD9hIHTnCwa96wfAGMSGAZAamGYQnwkWojD/gcIC5AqQE0EaQRjEBomB5GBhAYsVFpjJoIAEKfz/hhUScAc3wWMBZCMIHNiwluG8CMTvMMCIHK8g/xm+sWJg9PvNsGXJIrhGMVlVBp+YOIb/m1gZzoscAxuONWEJiKn8dwgtgica5ESGLocTCOBRQFAzuuKNE/+DMUkakTXD+GQZQiwAAKPq0hkNEuyAAAAAAElFTkSuQmCC",
+  "heat": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4ElEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4g/79cwz4wF89Q4Z/bBxwPhOMwczMjKJwsqEMVja6WiZstoA05J5/gsHGBpiwCYI0wGxFZhNtwGRyXPD3718UF2BjY1PLgi1gcDkZZhiyWhZ8CokBLMjO0jKxBMczPgBOA0heAIcBKG2DnAXCjJzceDFMnY1vEqoLQGkbljwJAZhmuAGgXEUKuHUJkdwBTexTrjPbNSsAAAAASUVORK5CYII=",
+  "helmet": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlElEQVR4nGNgGGjACGMISCr/J0Xjh+d3wXpZkAXX7ztIlOZAJ3s4mwVZYsmKrQznj+6nrxeYkAWFb60hqBFdDQshBYQACzLnrVoIVsPQxfG6ABng0wgDTOg24vMCNnkWZI5DzylwNL7FkiZAcc8f2AlxGTHRKIxmE7p3MFIiTABmGMw1cAPQ1GC4ABngSlTYDKAYAAAVOkCtYryA4QAAAABJRU5ErkJggg==",
+  "importer": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgklEQVR4nGNMSMv7z0ABYAERz549I0vzjSuXIAaAwAsSDfn16weYZkIW5HDjI6gRXQ0TMufHrk8okjrT7MAYnxomBgoB09A3gAWbIHrAwfhXsg4R54IrWBRiE8NpALoGXJoxvMDhxocSz9g0oqvBm5CwAXQ1cBfA0japAGwAKFeRCwA3PDPhXlAmuwAAAABJRU5ErkJggg==",
+  "infused_alloy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABQ0lEQVR4nGNgoBAw4pKwFpT7j8w/+v4RVrUsuDTutNdk4K6OAYt9bV3C4H6Q4T82gxjRNcM17j7C8PXUA4aHt96C5bRijMF894PXUQxhxNBspsBwbclZhrTnr1BcNktSjEFeTRgsb9O9HW4IC7IikM3X4ieCNaM7NY2B4f8sBgYGeVwB9iXA/f//tvT/yIEHYqPzr2qZoKhjQTYI5EfkgDyyqxXMt3Gr/o9NHYoBD6GBlc/LB6Yv/vwGDkgQcGBjYdBn54Jr2nbuKaYBy96+Y4gSFmKY+PkTXBIUmCBw4NcfhgO/IOKzeDgghkMBE4gABRhIEbILQGKgwEQOUJgcSC1MjAnZbyBXeBlJg6MMPfBAYiC5q19+MOBNSA5sLGCvwOIcFmigMAJpBnkRa0JCNgQ94EB+hnkRb1LGZhAM4MpMFAMAj2+tmPq8RTQAAAAASUVORK5CYII=",
+  "iron_clean_slurry": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA00lEQVR4nGNgoBAwYhO0UFH9j038xJ3bGOpZcJnsO30FCn9zZgTpLvDTlQPzN11+hNMFOAHIkNf///9v3X32Py4vgQATA4WACZftm2/fYpi15xw8PPC5AqfT/3+4+///vQNgjMsrjNhs/rFnMYqi13fug+l7d+8z9Gw4ihKYTPg0gzTCNMMAuneY0J0E04SsUTajjgEXYELmwAINGcA04zKEEZkDchrIieo7J6Mosu+ez3CwNJHhpnsuOEUihwFGyoIZgg2ga8ZqAMwQbOIkJWViAQBvcHzaJ7gLVwAAAABJRU5ErkJggg==",
+  "iron_clump": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8ElEQVR4nGNgGPKAEZ+khYrqf2T+iTu38arH0Pz/3oH//z/cBdOPdy/6j24gCDCia4KxV0+vZZAxtWZ4cvoow+s798Fi9+7eZ+jZcBTFJSzImo+f2cHA8O4xw5O7j8CaQBikydzdiWHxtIUM2AATumZksGPXITAtoyzHEJsVz+DhZsdQEmCN4lIWGAPkVJDC8zsPwp1b2VvLwCAkCzYYJAfzCjJggTGQnXzr7mOGTZcfgZ3OAPUOzFCcgWihovrfT1cOzFZTlmVQUlZE0QQyFARABiMHIiO6iTD/wQyDAZBGbGmBETNcUQ2CAZIS0dACAHhjf5PqrglMAAAAAElFTkSuQmCC",
+  "iron_crystal": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtUlEQVR4nGNgoCWwUFH9D8Jka/7/4e7///cOkG6IBZLmx7sXgTEuQ5iwaT5+ZgcDw7vHKOLTimPAcngNsMChGZ8hLBiq3j1mOL/zIIOoiiKYK6MsB+bfu3uf4dbdx4S98OTuI7Dm13fugzWD+PgAEwOFgAldAGQzRQaQChjRBUChDAptWCCCXAQLwE2XHzGcuHObEa8BDFBDSgKsGZSUIYbs2HUIq2acBiAbgstmogBFmYlYAAA8S235BTUH3QAAAABJRU5ErkJggg==",
+  "iron_dirty_dust": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5ElEQVR4nGNgGN5AQlLxPwiTrfnx7kVgjGwIuoGM2DSC6CnR9gy37j5m8HCzY7h39z5DztKDDC+e38dQz4SuGaTx9KJGMB+mGQTyLJQwbAcBFnQBJWVFhsXTFsL5IFcc+87C0ORvx6CmLMuQs5ThP7JLmNBt37HrEFgDyHZkABIHGQZSg+wSRpjmbXUJcOeCXAHSAAIgWxdceQ5mJ+hIgtlWnH8YJp24Bw4TRpgB0mKCYEXBSoJgTSDb1t57DxcDARgfBJ6+eo8wAARgzoIZhKwQJgZiwwAsHBiRFROTaLBF5RAHAI5tcWnnxk9pAAAAAElFTkSuQmCC",
+  "iron_dust": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA6klEQVR4nGNgGN7AQkX1PwiTrfn/h7tgjGwIQQMtoLY+3r3o/7npjf//3zsAZuPSyISuefX0WobjZ3aA+Ybu9gxP7j4Cs6cVx2C1nQVdQEZZjuH88iVw/us79xnu3b3PEJyVwLBaRZEhNLP5/4k7txkxXGABtf38zoNgDSDbkQFIHGQYSA2yS5hgmo/vmg0WEFVRBNsG0wDigwDIUBD75M59KN5hgpm0dtoCuJNhbJAmEF9JGWIISPOtu48Zduw6BHcZI7IX/HTlGNSUZeGSIMUgPoiGgU2XIYEKCwdG9FhAD1R0gByAwwQAAJtCgo2J3uBAAAAAAElFTkSuQmCC",
+  "iron_shard": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAt0lEQVR4nGNgGHLAQkX1PwjD+EykaPz/4e7/1dNrUcRZiNEIoo+f2cHA8O4xw+s794k3wEJF9f/xXbMZGIRkwZqf3H1ErIMZ4E7+f+8AGD/evej/mpIEFP8T5QUQOL/zIMO9u/cZejYcZThx5zYjAxJgYsDldKifCTmbEZfmJ6ePgvmgQMNlO4YBFkiakTWCADbNKGFgoaIKiWNoVOGzFasBDFDnLp62EMzedPkRQc0YAD2ZDg0AAPTae0IKTYoCAAAAAElFTkSuQmCC",
+  "iron_slurry": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1UlEQVR4nGNgoBAwYhO0UFH9j038xJ3bGOpZcJnsO30FCn9zZgTpLvDTlQPzN11+hNMFOAHIkNf///9v3X32Py4vgQATA4WACZftm2/fYpi15xw8PHC5ggWf5jiGqwyv79yHSIACNTPiP3o4MGLT/HhGE5h/7+59BiVlRTANArfuPgYHKLIhTNg0wzTADIFpxuYdJmQXwPyMTSPRgXjv7n24JmRaTVkWqwGM6GEAciLjtDIwH6QJ2QX/s7rAKRI5DDBSFswQbABdM1YDYIZgEycpKRMLAFrkfm6VWLBbAAAAAElFTkSuQmCC",
+  "item_pipe": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACCWlpeA14cPcWg4KyGsOCWbPgYizoigSERXAaYACVY2XjYJBWUGN4+uQJpgEg8OHtG7wu+P3rB8PTB7fAXmBioBAwjRrAwAJKkrBEAgplUFSBaGIBCyxtg1IYKIpAAEYTZQAyB5TCQIkEFM9EGwDzAihtgwA4hT0g3guMoOzMzMIGTlUggMwmBgAAiJdJ+8xqTj8AAAAASUVORK5CYII=",
+  "k_board_top": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABG0lEQVR4nGNcUOL0/9aDVwxqCmIMMBoE0MVANAigyzNWhej8Z6AAsGAznRTABNPo5WYGNwjmRGQaBrYcucWwat0lVANA4M6tB2BD0AHIcBU1Bbjmb69+MIQF6cENZkG3ARY4yIHFYlbEsOVIBlwzzGCwAQxomtH5WmEdDCdOnGD4JmbFYCBzDUMNE8w2mInI3oBpvnfnFoMB2zWUQIaxmWA2wUzetusUxGlmRVg1IxsCsowJXRDERtcMcxW680GAEZQSkQWQNYepvUFRDIoNUGyhqGdAMhndz2hqUVwAj4VbSOlf4cM6hmV3vkBtRk3z6LbDxMGxgOw8kGZYwsGWGmFsWLjAwwBZAmYTNj+jA3hSRteMHnjYwgJkKQBty8Ozfp6acwAAAABJRU5ErkJggg==",
+  "k_forge_side": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiklEQVR4nGOcNmfZfwYKAMutW3co0c/ARJFukAuuXblEmQFGfA8Ynrz6xHDl0SeSNOrI8THIiPFR7gUmdIGeeVvgGF2cKANKknxQaJJdAAK3luUwEAuYiFGU5qIANhREk2XArD0PUGiCBszCohAXYCJWIS5DKU4HjDFOapTlRlByBCVlEE0KgOkBAPHFLy1NOYGvAAAAAElFTkSuQmCC",
+  "k_pot_side": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR4nGPMKar5f+/OLQYlFTUGGA0C6GIgGhtgAhEwTeiaYQDGRxaDARaYAhhAV4hNE1YXKKEphBmKy+koBuCzjZALWNCdD+PjCg90wLhk1Zb/DBQAJgYKAcuJEycwAgpXmoCxMVyghCXaYIbg04ziBSVoVGJLE+gBi2LAPSQNuOIcXywwIWvEl6BwGoArjSNrxmcIo46eycCmAwCWP2DDYmvyhwAAAABJRU5ErkJggg==",
+  "k_smelter_lit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABXElEQVR4nKVTPUsDQRB9F85GSM5CQopgofGKlMchqYIWokRbWysrK0t/gr/AHxD8DdZpPCxERCSFH01IEQ+FnAEJWETe6JzjeQQhD5ad3Zn3dmZ3x9nd3Jm8jUZYqlbR6/dlHiYJuDeIB6iUKygVi7ImaC94nsTSX9BNknRmMG2FrlVIY4mCBuhQQYW18+D4y/4EM8BdC0JJiXXVgsa/SI/Xl3IHzM6loWXUAuBoeCLrVlTHxVmI5LQtducgxtx6C3vHMcZJ8pNBaUqNJM/XF4EIeO++AN02gG3xKc+9f3pICeHGFrzDfXx0zoVEshBRFr+I9QDLKfgrq/LWHHrqFwmSspC+ofuM5d2JAKY8lRWzQgQvPhXIQoMtidmwvOyBrq1HYesWUnT1y285TrPRlI/EHuA/uLu9+SOYxfj1WZ6dHIfNZJV5qQr92po2/dpcaQl5wZaUB9szM/fCJ8qOpsQNyuKDAAAAAElFTkSuQmCC",
+  "k_stove_front": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7UlEQVR4nGNssDP4z4ADXHvxjkFLQogBnzwTA4WAiVIDWEDOQAZiPnFg+tWWRWD2GyQ2TBwZMC4IcQCHgYqKAsOkdfsYvPSUwOw7dx6AaWSALg92AQMUwASQ2chiyABZnAVZ4ouGBcOqX3g8rCEGlg9je4UwYNuleygKLh3YhscEBgY9By8GZD1MoHiGYRC40qQCp5HZyDSyeia81iFpwgVY0AX4Q4IYrjCsA9Mg8HHNOlSxfVfwpAMBTBtgBiEDZD0syGn9FB5NyGLIejC84J2F6kRCAMUAnhsnwCkNFwBFH3ruZAxTk8OZnYkBAEO7YG4cD1akAAAAAElFTkSuQmCC",
+  "legs": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjUlEQVR4nGNgoBAwwhgCksr/SdH44fldsF4WZMH1+w4SpTnQyR7OZkGWSJF5TYojMA14qxaCIqmkbQqm7109TZwB65G8AHImskZ0OawGLFmxleH80f0YAQUKYHQ5GGBioBAwjRrAgJKUhW+tgQcJKE0gxwIuOZRodOg5BY+qt2ihi0sOb2ZCdgEuOYoBAGPEQcoFkqt7AAAAAElFTkSuQmCC",
+  "mars_steel": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiUlEQVR4nGNgGPKAEZ+kNY/If2T+0S9vGIkywBqqcbJDAIp47oENGIawEKMRBqKFFUHUf2RDWIjReOLyRTjbhFsYxRAWkGZiNILAzR+fMNSwwBRa6Opj1YSu8czXtyjhwEKsbSCNIIAeiIwgAuQNqN8wAC6NKAagGwLThE8jVmDNI/IfPfGMAAAAQhpLEN4bEkMAAAAASUVORK5CYII=",
+  "mars_steel_boots": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAb0lEQVR4nGNgGAWMsCCw5hH5jxwcR7+8gcvhk2dCFpzsEMAQLayIM1hBcibcwihiTJRGAhOlBrDA/AdyPjFAnYMPxvwPCgcWZM0nLl8k2RAmGAum+eaPT6R7YeHpw0QpxmY4I4gglAZggFh1QwwAAAfKKU/cdFwaAAAAAElFTkSuQmCC",
+  "mars_steel_chestplate": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArklEQVR4nGNgoBAwwhjWPCL/YeyjX97AxZEBNjUsMInJDgFgiROXL4Ko/+iGgNRECyuC2Td/fIKrYcGimQGqEG4bkhgYqHPwwZj/wS5A1oxNAz7AhC6w9O19BgtdfayKQU4HyWMYcAJqO9RvJAFG9NCFAVC4oHsLZMGZr2/hfHAgMqBFGyxQ0TUjA2T1TAwUAqbBacAJLP7HFUPwhESMYlAMoCdxgpkGGeDKZBQBALGfWiPl74FXAAAAAElFTkSuQmCC",
+  "mars_steel_helmet": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeklEQVR4nGNgGPKAEV3AmkfkPz4NR7+8QdHDgq55skMAnH/i8kUUzTd/fAJR/5ENYcGmGV0jDKhz8MGYcEOY0BXh0owLMDFQCFhwSSx9ex+FHy2sSLwBS9/exwhtkL+xGcJEif8xDECKKqwAnxwDCICiEl9CIiQ/RAEAcpwxobcookIAAAAASUVORK5CYII=",
+  "mars_steel_leggings": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbklEQVR4nGNgoBAwInOseUT+E6Pp6Jc3cH0syJonOwSgKDxx+SKG5ps/PoGo/zBDWNAVYNOEDzCRpJpUA5a+vQ/G+AALPs1IgfU/WliRdBcQA5iIUjW8DWBB5oASETSlYQBc4jjzAnJ6JyQ3sAAAjI4tVz4IVAkAAAAASUVORK5CYII=",
+  "mek_gas_black": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4g/Y/XYbpCX0M2EDmgiKG/9+/Mvxj44CLMcEYzMzMGIphNIyNTS0TVqsYGMCugGnE5SK8BmQiaUZ3AVEGEKMZxYC/f/8S7QVktUyEAhGbK5DVsuByGrKt+AKRBdlZWiaWDIy/fjBkXSjDqpjRgAWSBtC9AErbIGeBMCMnN14MU2fjm4TqAlDahiVPQgCmGW4AKFeRAm5dOgdnAwAvplmMWbUrEQAAAABJRU5ErkJggg==",
+  "mek_gas_blue": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4w3MubQZ8QOf7V4Z/bBxwPhOMwczMjKHYongCGKMDZLVMuGxC1ojNEIIGnOgtwMpGByw4ZQhoxHDB379/cfodnY+slgVbwMBshmlCdwmyWhZKvcCC7CwtE0sGnV8/8GoApwEkL4DDAJS2Qc4CYUZObrwYps7GNwnVBaC0DUuehABMM9wAUK4iBdy6dA7OBgDpj0z/QGqatgAAAABJRU5ErkJggg==",
+  "mek_gas_brown": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4w0stEQZ8QOf7V4Z/bBxwPhOMwczMjKHYemonGKMDZLVMuGwCaTyaXQ7G2AzBa4A1VDMM4DOECZsgugZ0A5EBC3Ig4jIEXTOyWiZ8gYgLIKtlwacQl7NxekHLxJJB59cPvBrAaQDdC6C0DXIWCDNycuPFMHU2vkmoLgClbVjyJARgmuEGgHIVKeDWpXNwNgBK8VJX/Tsg3AAAAABJRU5ErkJggg==",
+  "mek_gas_cyan": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4g5HgAwZ84Nd3Q4Z/bBxwPhOMwczMjFPThHoLMMamlgmvdVDNIFDQeAKrPBMxmvEBJmI047IdxYC/f/+iSMA0YdOMrJYJW8AQ8jfBQCzA42R0wILsLC0TS4ZfvwzxagCnAXQvgNI2yFkgzMjJjRfD1Nn4JqG6AJS2YcmTEIBphhsAylWkgFuXzsHZABTWSWAl2SV5AAAAAElFTkSuQmCC",
+  "mek_gas_gray": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA70lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNzGkctcTZcDso40MOtZ+CBe8gNo8+2sjw+WTR/Bq1jW3AdNHNs9DGAACf//+Zbh25jiDwi89Bnzg//evDP/YOOB8JhiDmZkZq4aJ0b1gjAyQ1TLhsw2mMX9pMU41TIQ0o7OJNiAfyVaiXPD371+sLsCmGVktE75AxGUzUYGYj8fZyIAF2VlaJpYMTL9+4NUATgNIXgAbAErbb15tYlB7YkSUrbdkzjHY+CYx3Lp0DuECUNqGJU9CwMY6CdUFoFxFCgDZDAMAiARTnBsJ/t4AAAAASUVORK5CYII=",
+  "mek_gas_green": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4A5vOfQZkkDnZnGF67kk4//93Q4Z/bBxwPhOMwczMjKIJBmCakcWQ1TKhWIekCVkDuiuQAQtWUTRDcGnG6QJSABNyICIDmLPRvYOulglXICI7G90QogIRBgiFAwuMAXKWloklA9MvQxQFe/MZGNSYguB8cBpA9wIobYOcBcKMnNx4MUydjW8SqgtAaRuWPAkBmGa4AaBcRQq4dekcnA0ApO5a0KPR6WYAAAAASUVORK5CYII=",
+  "mek_gas_light_blue": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3UlEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4g4T8XQZ84P93Q4Z/bBxwPhOMwczMjFNT2xQTMMamlgmvdVDN+AATsZqrcs6QZkAbEZpRDPj79y9WBdg0I6tlwRYwINvx2UowEKvwaEYHLMjO0jKxZGD6ZYhXAzgNIHkB7AJQ2gY5C4QZObnxYpg6G98kVBeA0jYseRICMM1wA0C5ihRw69I5OBsA5KtGrhCCPT0AAAAASUVORK5CYII=",
+  "mek_gas_lime": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8UlEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNzG03DlNlAE1r14w6Fj7IVzwAmpzjYopw+WTR/Bq1jW3AdNHNs9DGAACf//+Zbh25jiD3tO7DPjAv++GDP/YOOB8JhiDmZkZq4YpVqZgjAyQ1TLhsw2mMecY7rBhIqQZnU20ATlIthLlgr9//2J1ATbNyGqZ8AUiLpuJCsQcPM5GBizIztIysWT4p2eIVwM4DSB5AWwAKG2/ebWJwebwFqJsPWLrw2Djm8Rw69I5hAtAaXvLuzdEGWADzQdwF4ByFSkAZDMMAAA3W1O633gIjAAAAABJRU5ErkJggg==",
+  "mek_gas_magenta": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhElEQVR4nGO09Yv4z0ABYAERVl4hZGneumAyxAAQePviKUmaP755hXABCESHBzOQAqZNnY5qAAgEOtkzEAPW7zsIZzOhS4bsuUGQjQyYGCgETMPQgGm3DBleTePEy0YGLOgCYlnfCbJxGrAeKX6JBXADlq5cS7JmFANgaZssA0C5ilwAACYvLI/SFoycAAAAAElFTkSuQmCC",
+  "mek_gas_orange": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAk0lEQVR4nGM0MLf+z0ABYAEReqaWZGk+smc7xAAQ+Pj+HUmav3z6iHABCIiomDOQAr6c24VqAAisndXFQAwITiuDs5nQJe8+m8ew4qAVXjYyYEIXOH17DkE2XgNIBUxD3wAWdIEI+2ME2TgNCEaKX5Jd8ObOSTA9K+Q6Xg1pazSxGwBL21HzpAjYCVGHYgAoV5ELAC9tNPDdaRHlAAAAAElFTkSuQmCC",
+  "mek_gas_pink": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNzGcSy8iygCjmX0MOtZ+CBe8gNoMkrh88ghezbrmNmD6yOZ5CANA4O/fvwzXzhxnuKOswYAP6Hz/yvCPjQPOZ4IxmJmZsWpQnzMZjJEBslomfLbBNN5MycWphomQZnQ20QbcRLKVKBf8/fsXqwuwaUZWy4QvEHHZTFQg3sTjbGTAguwsLRNLBp1fP/BqAKcBJC+ADQCl7TevNjHsVdEkylbnO9cZbHyTGG5dOodwAShtf4AmT0JAxzcJ1QWgXEUKANkMAwD0bVJ4qaYNuQAAAABJRU5ErkJggg==",
+  "mek_gas_purple": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4gySDJgM+8P/7V4Z/bBxwPguMwczMjKKwPWUSCr9yTh4DNrVMuGxC1oDMRgdMDBQCJlwSIC+AbAZhdO9gNeDv378ommE0MhubWiZsAYPNz7gCkQWX0/AFHDJgQXaWloklA9OvH3g1gNMAuhdAaRvkLBBm5OTGi2HqbHyTUF0AStuw5EkIwDTDDQDlKlLArUvn4GwAszFNnvaHJMgAAAAASUVORK5CYII=",
+  "mek_gas_red": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4wwMuPQbd4l4GbOBybzGDzvevDP/YOOBiLDAGMzMzhmJkgGwoslomBgoBE6UGsOCSwBUOOF3w9+9fom1FVsuEKxDxAaoGIguys7RMLBl0fv1gYNhYhlWxvAozJA2gewGUtkHOAmFGTm68GKbOxjcJ1QWgtA1LnoQATDPcAFCuIgXcunQOzgYAueo/4pkzenoAAAAASUVORK5CYII=",
+  "mek_gas_silver": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA30lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4wxsZLQZ84P/3rwz/2DjgfCYYg5mZGUOxQ/9EMEYHyGqZcNkE0nigMB+MsRmC1wAHqGYYwGcIEwOFgAU5EPHZiOwiZLVMuAIR3QvIAFktCz7noWsk6AUtE0sGpl8/8GoApwF0L4DSNshZIMzIyY0Xw9TZ+CahugCUtmHJkxCAaYYbAMpVpIBbl87B2QDRXFBLvixC3gAAAABJRU5ErkJggg==",
+  "mek_gas_white": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4ElEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4w4dfugz4wP/vXxn+sXHA+UwwBjMzM1YNrtF9GGLIapnw2YZNMzpgIqR599IivAYxEdJMyDVMyIGIyzBkg9DVMmELGJgGmK3ohiCrZcHuM1Tn4wMsyM7SMrFkYPr1A68GcBpA9wIobYOcBcKMnNx4MUydjW8SqgtAaRuWPAkBmGa4AaBcRQq4dekcnA0A+tZOeHyYFDwAAAAASUVORK5CYII=",
+  "mek_gas_yellow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA80lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNzF8LfhAlAFvJrxg0LH2Q7jgBdRm7gkCDJdPHsGrWdfcBkwf2TwPYQAI/P37l+HameMMb9XfMeAD/79/ZfjHxgHnM8EYzMzMWDU4z/ADY2SArJYJn20wjXszNuFUw0RIMzqbaAP2ItlKlAv+/v2L1QXYNCOrZcIXiLhsJioQ9+JxNjJgQXaWloklA9OvH3g1gNMAkhfABoDS9ptXmxhuaJ0jylaNa0YMNr5JDLcunUO4AJS2P2x+Q5QBOr6IaAUbAMpVpACQzTAAAAOrVUGfh+oaAAAAAElFTkSuQmCC",
+  "mek_machine_black": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5ElEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4wwNxTQZ8QOf7V4Z/bBxwPhOMwczMjKFYt2MSVkOQ1TJhUwDTeLkiD87GZRgTXvdCDcEHmPBJ4rIVqwF///4l2nZktSzYAgbZ79gMQ1bLQq7fMQz4+/cvg5aJJYPOrx94NYDTAJIXwGEAStsgZ4EwIyc3XgxTZ+ObhOoCUNqGJU9CAKYZbgAoV5ECbl06B2cDAASaSVB9MEd4AAAAAElFTkSuQmCC",
+  "mek_machine_blue": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+ElEQVR4nGMsq2n5z0ABYAERCmZeYM4RrR6iNNlcKwHT81pzIAaAwJWjmxievHhClAFX7m5i0LH2Q7jgxe1TYI7OXSeGyyeP4NWsa24Dce3meQgDQODv378M184cZ9B6cZ0BH/j/3ZDhHxsHnM8EYzAzM2MonmGvhdUQZLVM+GzLOHgNpyFEGTDDXgtsCFkGzIDaDKLxuYIJORDRNWMzEF0tC65ARHc6sgEEAzEDi79xhQULsrO0TCwZmH4ZYlUIA+A0gO4FCVUzhjevNjFcUd6HVzMMgFKsjW8Sw61L5xAuAKXtD1q3iDNAApIP4C4A5SpSwC0GhHoAp2JTmfG0P7wAAAAASUVORK5CYII=",
+  "mek_machine_brown": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+UlEQVR4nGMsq2n5z0ABYAERCmZeYI5RWRRRms51LQPT81pzIAaAwJWjmxi+fflClAH3jm5i0LH2Q7jgxe1TEInoFIbLJ4/g1axrbgOmj2yehzAABP7+/ctw7cxxBq0X1xnwgf/fDRn+sXHA+UwwBjMzM4biGfZaWA1BVsuEz7aMg9dwGkKUATPstcCGkGXADKjNIBqfK5iQAxFdMzYD0dWy4ApEdKcjG0AwEDOw+BtXWLAgO0vLxJKB6ZchVoUwAE4D6F6QUDVjePNqE4PS0jl4NcMAKMXa+CYx3Lp0DuECUNo22riCKAO4oPkABBhB2Xnf7m1EacQGAIM2VW/suyaoAAAAAElFTkSuQmCC",
+  "mek_machine_cyan": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+ElEQVR4nGMsq2n5z0ABYAERCmZeYI5RWRRRms51LQPT81pzIAaAwJWjmxi+fflClAH3jm5i0LH2Q7jgxe1TEInoFIbLJ4/g1axrbgOmj2yehzAABP7+/ctw7cxxBjXm6wz4wP/vhgz/2DjgfCYYg5mZGS44M1MLjHHxkdUy4bIpffo1rGx0wERIMyFDWHCZjOxkfAYwIQciLg3ompHVMmELGEIAWS0LPoX4Ag/DgL9//zJomVgyMP0yxKsBnAaQvAA2QELVjOHNq00MSkvnELQRBEAp1sY3ieHWpXMIF4DSttHGFUQZwAXNByDACMrO+3ZvI0ojNgAAoOBWAI5dzQEAAAAASUVORK5CYII=",
+  "mek_machine_gray": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+0lEQVR4nGMsq2n5z0ABYAERCmZeYM4kMTCXIMh79QdMz2vNgRgAAleObmL4IipMlAFXXr9l0LH2Q7jgxe1TYI7f67cMl08ewatZ19wGTB/ZPA9hAAj8/fuX4dqZ4wxfpD4x4AP/v39l+MfGAeczwRjMzMwYin27Q8AYHSCrZcJlE0jj5tI1YIzNEIIGEAtYcEkg2wxiE3TB379/4YLIGmGakb2BrJYJXyDiAgQDcTMWJ+PyBguys7RMLBmYfv3Aazs4DSB5AWyAhKoZw5tXmxg2EZmUQSnWxjeJ4dalcwgXgNL2PiIzkw40M8FdAMpVIMBDlHYGBkgugAAAhotYY26P3ssAAAAASUVORK5CYII=",
+  "mek_machine_green": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+UlEQVR4nGMsq2n5z0ABYAERCmZeYM4kMTCXIMh79QdMz2vNgRgAAleObmL4IipMlAFXXr9l0LH2Q7jgxe1TYI7f67cMl08ewatZ19wGTB/ZPA9hAAj8/fuX4dqZ4wxaL64z4AP/vxsy/GPjgPOZYAxmZmYMxTPstbAagqyWCZ9tGQev4TSEKANm2GuBDSHLgBlQm0E0PlcwIQciumZsBqKrZcEViOhORzaAYCBmYPE3rrBgQXaWloklA9MvQ6wKYQCcBtC9IKFqxvDm1SaGTUQmZVCKtfFNYrh16RzCBaC0vY/IzKQDzUxwF4ByFQjwEKWdgQGSCyAAAIakUvG2xmcIAAAAAElFTkSuQmCC",
+  "mek_machine_lime": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+UlEQVR4nGMsq2n5z0ABYAERCmZeYM4RrR6iNNlcKwHT81pzIAaAwJWjmxievHhClAFX7m5i0LH2Q7jgxe1TYI7OXSeGyyeP4NWsa24Dce3meQgDQODv378M184cZ/gi9YkBH/j//SvDPzYOOJ8JxmBmZsZQ7NsdAsboAFktEy6bQBo3l64BY2yGEDSAWMCCSwLZZhCboAv+/v0LF0TWCNOM7A1ktUz4AhEXIBiIm7E4GZc3WJCdpWViycD06wde28FpAMkLYAMkVM0Y3rzaxHBFeR9RXgClWBvfJIZbl84hXABK2x+0bhFngAQkH8BdAMpVpIBbDAj1AKdJWQsvygKTAAAAAElFTkSuQmCC",
+  "mek_machine_magenta": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4g9aL6wz4wP/vhgz/2DjgfCYYg5mZGUPxDHstrIYgq2XCZ1vGwWs4DSHKgBn2WmBDyDJgBtRmEI3PFUzIgYiuGZuB6GpZcAUiutORDSAYiBlY/I0rLFiQnaVlYsnA9MsQq0IYAKcBJC+AXQBK2yBngTAjJzdeDFNn45uE6gJQ2oYlT0IAphluAChXkQJuXToHZwMAX+hKOXc3rjsAAAAASUVORK5CYII=",
+  "mek_machine_orange": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA30lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4gxrzdQZ84P93Q4Z/bBxwPhOMwczMDBecmakFxrj4yGqZcNmUPv0aVjY6YCKkmZAhLLhMRnYyPgOYkAMRlwZ0zchqmbAFDCGArJYFn0J8gYdhwN+/fxm0TCwZmH4Z4tUATgPoXgClbZCzQJiRkxsvhqmz8U1CdQEobcOSJyEA0ww3AJSrSAG3Lp2DswF9kkrKmdwSFQAAAABJRU5ErkJggg==",
+  "mek_machine_pink": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+0lEQVR4nGMsq2n5z0ABYAERCmZeYI5RWRRRms51LQPT81pzIAaAwJWjmxi+fflClAH3jm5i0LH2Q7jgxe1TEInoFIbLJ4/g1axrbgOmj2yehzAABP7+/ctw7cxxhi9Snxjwgf/fvzL8Y+OA85lgDGZmZgzFvt0hYIwOkNUy4bIJpHFz6RowxmYIQQOIBSy4JJBtBrEJuuDv379wQWSNMM3I3kBWy4QvEHEBgoG4GYuTcXmDBdlZWiaWDEy/fuC1HZwGkLwANkBC1YzhzatNDEpL5xDlBVCKtfFNYrh16RzCBaC0bbRxBVEGcEHzAQgwgrLzvt3biNKIDQAAgx1a4ULeoT4AAAAASUVORK5CYII=",
+  "mek_machine_purple": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA90lEQVR4nGMsq2n5z0ABYAERCmZeYM4kMTCXIMh79QdMz2vNgRgAAleObmL4IipMlAFXXr9l0LH2Q7jgxe1TYI7f67cMl08ewatZ19wGTB/ZPA9hAAj8/fuX4dqZ4wxqzNcZ8IH/3w0Z/rFxwPlMMAYzMzNccGamFhjj4iOrZcJlU/r0a1jZ6ICJkGZChrDgMhnZyfgMYEIORFwa0DUjq2XCFjCEALJaFnwK8QUehgF///5l0DKxZGD6ZYhXAzgNIHkBbICEqhnDm1ebGDYRmZRBKdbGN4nh1qVzCBeA0vY+IjOTDjQzwV0AylUgwEOUdgYGSC6AAACkTlOClfoeoAAAAABJRU5ErkJggg==",
+  "mek_machine_red": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3UlEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4w0+p2wz4wP/vhgz/2DjgfCYYg5mZGaemkG5DMMamlgmvdVDN+AATsZrXlJ4nzYAQIjSjGPD371+sCrBpRlbLgi1gQLbjs5VgIK7BoxkdsCA7S8vEkoHpF/5QB6cBJC+AXQBK2yBngTAjJzdeDFNn45uE6gJQ2oYlT0IAphluAChXkQJuXToHZwMAOs1HSqfXCSwAAAAASUVORK5CYII=",
+  "mek_machine_silver": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA90lEQVR4nGMsq2n5z0ABYAERCmZeYM4RrR6iNNlcKwHT81pzIAaAwJWjmxievHhClAFX7m5i0LH2Q7jgxe1TYI7OXSeGyyeP4NWsa24Dce3meQgDQODv378M184cZ1Bjvs6AD/z/bsjwj40DzmeCMZiZmeGCMzO1wBgXH1ktEy6b0qdfw8pGB0yENBMyhAWXychOxmcAE3Ig4tKArhlZLRO2gCEEkNWy4FOIL/AwDPj79y+DloklA9MvQ7wawGkAyQtgAyRUzRjevNrEcEV5H0EbQQCUYm18kxhuXTqHcAEobX/QukWcARKQfAB3AShXkQJuMSDUAwDFDFQqjritjgAAAABJRU5ErkJggg==",
+  "mek_machine_white": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA40lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4wxepTwz4wP/vXxn+sXHA+UwwBjMzM4Zi3+4QMEYHyGqZcNkE0ri5dA0YYzOEoAHEAhZcEsg2g9gEXfD371+4ILJGmGZkbyCrZcIXiLgAwUDcjMXJuLzBguwsLRNLBqZfP/DaDk4D6F4ApW2Qs0CYkZMbL4aps/FNQnUBKG3DkichANMMNwCUq0gBty6dg7MBX89Pq6KCKPIAAAAASUVORK5CYII=",
+  "mek_machine_yellow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4g5bUbQZ84P93Q4Z/bBxwPhOMwczMDBec0W0Ixrj4yGqZcNmUUXoeKxsdMOHSjO4CXIaw4HMBzBCiXPD3718GYgGyWiZsAQNzNjY2uloWXLbgczYyYEF2lpaJJQPTL1Tb0AE4DaB7AZS2Qc4CYUZObrwYps7GNwnVBaC0DUuehABMM9wAUK4iBdy6dA7OBgCY7E4VMz+20AAAAABJRU5ErkJggg==",
+  "mek_ore_blue": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB1ElEQVR4nK1T22oUQRA93V3d6z8Ign8gRJB9ElZIVEQfxCdf8nu+iI/BC7KgCUbwI7zkYbPZmdmZjWa6u1qqOtkP0DQU0z116XNOVZuXL/YLEcEYi8KMlBM8eRhj8GH+Djt37gIwMAYIYYIYI5gzgp/g6Otn0Ko5gxQYxxGlFE2Uc7fuIEu+UrCgIF/+c87hR/Nd99R2Law1erDWoRQGcwEgBgybXguLWWvBzBA4RF795tbN2zXyHxc9ms2QUlL7eHiIeztT5eiIlK/QEZ/wPzr+hGcPHysd0UsQ08+TX8qp69da8axZapJokXNWyOJvTyrnxXKhVMQv/2k432i1Kx7CWZKEswQ468Cl3lb9A0ZB5hxSztegwf3pFJMQqsqmQhvjqDTezuc6B5NwQ4NjitrSzFlRH3/7UtvovVehhLPshcKqbTSpttnq/qqNYv1QNaN1vwZfDlDtN8NT2EI8/73RKU0pbguoNq5qYv5bg+dPnurUyWS9evMaew92Qc4jxhHGGnBmhBCQmXHw/gB7s11FIhr9ubgASV/lAfXDoBUXp4vt2NY3IPULmm6l/qZr9UKhIppR0zZ1YAprQD/0yPIifdgGOWe157KWq1O9QObgWjT4C+OTIlIlAr7WAAAAAElFTkSuQmCC",
+  "mek_ore_light_blue": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADBSURBVDhPnZIxEsIwDAR5UGoKeh5AR0XFI+gp0jN5BGUewwv4iJkTc5rLxbEZihvZF3ktydkdT5dyvY2h3np6HVZ+ADRBP9J/l3tqfx7SfzznL6CWoIIPOOTfE1BLwC3Yu1hlVLCVQEBvHRWA9G9svgKH2spZvAKIiD5U+jyk+QlQtabuWrQAog6TYgU8xNayAgJ6a28NfgBAQgRZ9x69tazAybUK2I4KfgKUzEOE4CaFqV/9E5n0i1av4Le0/bl8ALCgR05khOuTAAAAAElFTkSuQmCC",
+  "mek_ore_lime": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB70lEQVR4nKVSO2sUYRQ937x3drO7JlndiI1dGrWKWprW2Kv/0E4RBCGxUNBCi1hI0M5GRJJN9jHvme8bOXcfkxBEwQszfNzHueeee1Vl6hr/YQ5/Bx+OQBzbstAKPBRlhTjJ0Ql9VNrA9xyMxjHaLU/iWhvEaY7990ewCEDn63dfkGSFFJelliLbtqTImBrDzS4810FZabw4OITvuQ0D21J4sncXbz99+yfaew9uI82KBmA0iaULbefWTVhKCXVtDFzHRlVpiXU7LVy/2sf3HyeIklx8Fn8KCp5rY8mG9MPARRh4ogVHKUqNk7NIcuq6xtag1zDorbXOEVRzwUIf0ygVEKXUQmS1AABOJ3HDoKz0ykEhaZNZAstSWGsHEqfyfC/z+92wYRAnOQZXOvgKyBaYyF6OYwtdarLeayPLSylifDxLGgDfczCJ0jklpUQ4qkwhCcCOBKOf9vN4jK1BvxnBc53VFjjvaBzJKPyWu+cmlifLYuasAHyvAai0lk6B78pYszibi2hqedOOT2cXD+nXaIrhZg9Pt+9dOpobw/VLPm7tbHpOg41+B89efcTjhzuYRhnSvBAWXJdSc9FoLOL75ZvPeLR7pxnBGIPd+9tyKBQtWNDjGvOiEg14edc2ujIGiy+c8vP9wz9c/d/tN+qb+by2f0NKAAAAAElFTkSuQmCC",
+  "mek_ore_magenta": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVklEQVR4nGM0MLf+z0ABYAEReqaWZGk+smc7xAAQ+Pj+HUmav3z6CKaZGCgELDDGv3//KDOAiYk8xzCRpWtQGcAy9AORBcYYMC/ADYClbbIMAOUqcgEAiYYYW89gonIAAAAASUVORK5CYII=",
+  "mek_ore_orange": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABz0lEQVR4nKVTO4/TQBD+9uVHQpIL6REFokBCoqXlN9PSQodo4JoT0ukamrtz/F57H2jGiR2EEEiMtKv17Ow333wzFu+/dhH/YZq225tviDFCSgmTZPBugO07pPkKwXtok6ApCyRZjiTN2Gdth+vPnyYAcgohUZePDOKd40dSKmht+HuzP8CPI5/HwcKYZGEghOD14+77P9F+9uIVBtsvAE1VIsbAjucvXzNYCJ6XUgbeO77L8hXWmx3K4gG2a9knJwaA0oYdQkooY2CSFEmaw/YtpFLwbkRTHTmG9NruDwuDfL2Z6QkAbXVEkq3Qt/WkDwTCSeTJItq6Whj4C3SqjfraNRULm2Y5vB8RvUeWrzmGhDwn1bRRy55sr9jh3DgFUllKMxgBUe2kPhmBdm2zMNAmmR0koNJ6bheJRaBUAvnJjo/3yFfrSwCDGMIMUJcFBttxOec5CNSJ08zu9gc0dbkAKG3mNnpPrdM8kVRW3zUMSgnoTEYJiPWsQVU8YHt1wJu3734bmrM2l0YCticGDEBBZXGPiAjbNhiG/sQqcvaz+vSIztROEnIuIYTAgfTDEAgNEV8KCTcOPIkk5mb3lMtw3v06yl8+fvjT2P/VfgKRtfdYzwpYpAAAAABJRU5ErkJggg==",
+  "mek_ore_pink": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB40lEQVR4nK1TPW8TQRB9+2U7ASokGiQshIhoUtDQRUKImo4fkJqGhjRRlApBAS2ipeU3QEFLQUVjJQUxCY5iI9ux93y+u91Fb+5iUUNetXszN/Pem1n1/slWWnMWxHxZ4mrbYVFWSAl4972P5/dvIqYEozS0AlrGAAooqoC3345hf80yGK2goZBXAcYrWK1x5hdS9Gye13Gl5J4VFdZbFj/Gc7nbUZYjpYQQE5RSCDHCaI0L9KeeDdG2RnKsVpjkhbAi1Obtbn36R9jtjRtwWmMZAj4cDLG/dQdkS8rszDM9Yvedzz0827yFjrUoQ5SYHcwWQmswrzWfTL3QpR8Ei9PUoc/lPphlIOVOk2OpJ8mnRvPEY90ZlCGJedTKbjyLqT5HSFGmdDkevHl8D76opCpVt4wWbdS89+UQuw+6DRMI5SoyD+g4i1dfj2B7w6lQpG5qdUZLkcPRuXQ4+D1bSalCxJWWQxkjTs6zmsHPiZfZM0CwCH/gsvxtGrsapTDOi5Ufl+PB0+51dIzBMkR8PBrh5cO7onXNGUkoQsS1thMJLz718PrRxmpmlC5vgTMlVYI7zr2gsSzCPeiPPU6bOL2hTxwjldjxogBXPzRluUh0nKCZ3JFlVZtM8HGR1cW0/tuDP338B16C4eZcAAAAAElFTkSuQmCC",
+  "mek_ore_white": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACQUlEQVR4nD2Ty27TUBCGJyd2bnbuToyCSjdskLoAlQ1CPACCRXeVeAOeIE8DSzYU8QSwoKtI7JDYVK0iIqdpqtxvtnND34hwJOv4zHj+/59/jhPNZnOfy+UknU5LGIayWCwkm80KK5VKacy2bY2tVitJJpP/Y+RNuVzWj+fzuSYSiYTurH6/rwWj0Uh2u53mhsOhvgNAztpsNloMA896vdYzScCJOY4j2+1W/OdnUljMJbq5lCAIpFgsirEsSwDhoyev38ujl+fiuq7k83ltB9bpdCqz2UwsOyXh9Q/5dW9rnJiJ41g8z1PJQftK8sWKtMOKFqHAGKOKYLttXWjhiReL7/tKaiENmZ1OR8ztZ1nWanJkz8VxXDVtv99LoVCQbrerBagtlUq6L5dLsSaTiURRpGxMgwQTwYtMJqMGQgAQZDzkqKnX62JIUnBwH+nssLEDDBOe4BcAGExbgBgKMQ0ljIgzC6Da0zfin57pyAAkBxkggKHYgAIDl4Jeq9Wq9o65uB60LiTY+joRXEcxALSqU3D+GUNfSOOSIBv5QeuLno/sezUOpTCjttFoqDKLYoIYxkImMdSoRGNUDUUQPHxxLvU4kvblJz0bmJFSf/ZWjl+902LaIjYYDHQKtIdsjHMLJbn7+VX+xJ62rv8CChrHj8WYpPweZpQRiRjGGo/HCsKFu/72QVU+kK6qs2BD6s33j8pw4rkSRRV9p+9er6e3EJDDjWVCtIgqQx84TAHI7FwaeiZOSyjiO1o6EB5+/7//iHRd6/tFCgAAAABJRU5ErkJggg==",
+  "mek_ore_yellow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACJ0lEQVR4nKVSTWsTURQ98+YzM9M0aWsgGYP+BzciuBPciIpdWBBRiv4qN0JFFKsopRAQf4BbF66UbqyazCSZZD7ifLw38m40oxSK4F08Zs6797xzz73K+w9HFf4jNHkcHAwgqgqqqsK2bWRZhiSO4K41UZYlLNNEEPhwHBe24xCWxDEGh6/BJIEED9/sI00SKi7yHKZpQVNVuI4DLgS6PQ+GadLdy+dPYFlWrUBlDHfvP8S7t4N/kn391m2kaVITBEEAIQQBFy9dhsIYeFmi5ByGrqMoCrpbb62j3/fw+dMR4mhOGJOHoigwDGMJqCrJk144joM4jqBpGvI8hz/yKUf61fO8WkGr3V7JU6Qi34frupjNZuSPfEAqlCZTVBXGwbhWkOc5xkFAQJKmMgNhOAVjDM3mGvKiAOclms0m5cj/9sZGrSCJI3Q6HXyUl1m2TFQU6LouHyOizc0tLBYLKpKk02lYE5imhTBcAowp0A2DRirnXQlBJuqaRriM4y/H8M56dQumaUIIvvRAYQj8EZIkIRKafZGjKEvqXYYsDvzgDwLLWo2xLAuS3rBtaiuaz4hUcI75fDm60XBINasWvn/7il7Pw4Xd3RNLc+58/wTWarUxmUxqgq0zHew9foQ79x5gFoZI05T2oqoEvf7bfVkkv1+9eIqb2zt1C5xzXLl6Df5oiKqq0Gg0fhmqIst+kIlRFKHb7VIbN7Z3/l7l/Wd7p63+qfETvd77KeNROoEAAAAASUVORK5CYII=",
+  "mob_card": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR4nGNgoBAwInOi7LX+E6Np2cFrcH0syJrruyqJs7as/T/MEBZ0uY0Ll+LV6x8fjcJnwaZow4EvWDUHOPBgiDHhsumoAR9WNtEGEAuYcElYX/iElY0OWHBJ1FYFoPCb2zYQb0CAAw/D5WN7MMSIMsAfLZoIARZ0gXebZoBptugFYFrjfTqYTpaeBqYbX56mbiywoAsI+WVAGJ9PgKknLIlYbYYBijMTxQAAbBIxQC//JUEAAAAASUVORK5CYII=",
+  "muffling_upgrade": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmElEQVR4nGNgoBAwwhhCclr/idX07tE1uD4WmOYDBw8y7Dl0gqDmQ4ePMhzaxfAfZggLTAKkuaW2nKABdm5+KHwmfIrv7bpK0EAmSjTjNODerqsMxze8A2MQWJp1mHQXIIPoabY4DWFiIAKANIMMIdoAJTdtDBfgAky4JPBpwmrAocNHyTKEBZmDnkiwgavnzqLwKc4LAw8Aqmw3iPGSkB0AAAAASUVORK5CYII=",
+  "nuclear_waste": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAB0SURBVDhPY6AJEJFU/o8NQ6XxA5DCozdvwPGkFRvAOKWinbAhIAUghbiwa2AcfkNAkppG9v//r1XCwAtC5MByRBsAYoMwjE1/A2AaYWyyXIBM098AdEy0AbD4xoWJcgEs9SFjkMEEXQACIAX4MFTZoAEMDAAh4+7re/KI3gAAAABJRU5ErkJggg==",
+  "osmium_clean_slurry": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0klEQVR4nGNgoBAwYhMUVXf8j0389c39GOpZcJlcMKUHhT8hp4R0FwjJaoH57x5fw+kCnABkyOv///+37j77H5eXQICJgULAhMv2azf2Mczacw4eHvhcgdPpD77+/7/p+mcwxuUVRqw2r7+KoujmrUdg+sGtKwzXj25HCUwmfJpBGmGaYQDdO0zoToJpQtbYW+7JgAswIXNggYYMYJpxGcKIzAE5DeTEncv3oihaO7eUITi5m8E90hmcIpHDACNlwQzBBtA1YzUAZgg2cZKSMrEAAPjxfODXjor3AAAAAElFTkSuQmCC",
+  "osmium_clump": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA9klEQVR4nGNgGPKAEZ+kqLrjf2T+65v78arH0Lzp+uf/D77+B9Ot6678RzcQBFjQNcHYBe2TGfTkeBiW7rzKcPPWI7CYprUniPqP7BIWZM2nz+1juPToC8Pl6w/BmupuPWJ4cOsKg7uPF8OiadPRLUcYIIqkGRmc3LOVQVxOnkFXU54hLisTbOiDW/IormCBKQY5FaRwzcbDYD7I5u7JHWBvgAwGycG8gjUMbt56BLXhCsPLRw8Z3j2+xnDZx4vh8nWIHMxQdMCIHAZCslpgNsjZCmo6KJpAhoIAyGDkQGRENxEWEzDDYACkEVtaYMQatJQmoqEFAGX5gyyr1gt/AAAAAElFTkSuQmCC",
+  "osmium_crystal": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuUlEQVR4nGNgoCUQVXf8D8Jka37w9f//Tdc/k26IKJLm1nVXwBiXIUzYNJ8+t4/h0qMvKOKeiaVgObwGiOLQjM8QFnRFIM1rNh5mUFeTA/N1NeXB/Ae3rjC8fPSQsBcuX38I1nzz1iOwZhAfH2BioBAwoQuAbKbIAFIBI7oAKJRBoQ0LRJCLYAH47vE1htc39zPiNYABaoimtSeDgpoOmH9yz1asmkEAIxpBAKoQHN+4bCYKUJSZiAUAfWNwR4ljZN0AAAAASUVORK5CYII=",
+  "osmium_dirty_dust": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5klEQVR4nGNgGN5AQlLxPwiTrbl13RUwRjYE3UBGbBpBtJpnJsPLRw8ZzF28GR7cusJwa/t0hhfP72OoZ0LXDNKYO3UzmA/TDAL82l4YtoMAC7qAgpoOw6Jp0+F8kCtUWe4wKLjkMzyQk2dg2D79P7JLmNBtP7lnK1gDyHZkABIHGQZSg+wSRphmt/ypcOeCXAHSAALicvIMfM/2gtmfpJzB7Nt/VBg+Xt0GDhNGmAHSYoJgRV9ELcGaQLbxvD4OFwMBGB8Enr56jzAABGDOghmErBAmBmLDACwcGJEVE5NosEXlEAcAj/xu0UAC2QoAAAAASUVORK5CYII=",
+  "osmium_dust": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA6ElEQVR4nGNgGN5AVN3xPwiTrfnB1/9gjGwIQQNFoba2rrvyP65j2/9N1z+D2bg0MqFrLmifzHD63D4wP8TfluHy9YdgtmdiKVbbWdAFdDXlGeomb4fzb956xPDg1hWGktJMBnU1OYYJlbn/X9/cz4jhAlGo7Ws2HgZrANmODEDiIMNAapBdwgTTPHfDJrAAyBaQbTANID4IgAwFsXdu2YbiHUaYAZrWngzuPl5wJyuo6cBpmAEg8PIRJEzePb7GAPIKI7IXhGS1GMTl5OHOBikG8WGaYBpBABYOjOixgCWmUAByAA4TAAD5doKNwAh2SwAAAABJRU5ErkJggg==",
+  "osmium_ingot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtklEQVR4nGNgGGjASIwiUXXH/8j81zf3E6WPAaQRhFvXXfm/6frn/w++/gezkQ1kxGdjQftkBl1NeQY9OR6w+KVHXxguX38IZk+ozAW7hIVYjSAA0nzz1iOGB7euwPWwIGsmRSOKAaI4NGPTqKCmw3Byz1ZMF9y89QhqG4KPTeP1o9tRYoIFpgDdeTA+Lo0YLnj5CBK6yAAkhksjigGvIZIoieXd42t4NcIAIzIHOYEQndqGPgAACGaEdgAyWZoAAAAASUVORK5CYII=",
+  "osmium_shard": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsUlEQVR4nGNgGHJAVN3xPwjD+EykaHzw9f//gvbJKOIsxGgE0afP7WO49OgLw81bj4g3QFTd8f/cDZsY9OR4wJovX3+IoYYRn2aYrSAA0rxzyzaG60e3M7y+uZ+RaC+AwJqNhxke3LqCoRlnIIoi2Y7N2Xi9IArVvHTnVTAfFGi4bMcwQBRJM7JGEMCmGSUMRNUdwXEMiyp8tmI1gAHq3EXTpoPZ7x5fI6gZA6An06EBAEller0NqsltAAAAAElFTkSuQmCC",
+  "osmium_slurry": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAz0lEQVR4nGNgoBAwYhMUVXf8j0389c39GOpZcJlcMKUHhT8hp4R0FwjJaoH57x5fw+kCnABkyOv///+37j77H5eXQICJgULAhMv2azf2Mczacw4eHrhcwYhX82d2hpu3HoHF1Y3FwQGJHg6M2DQXd24H8x/cusKgoKYDpkHg5aOH4ABFNoQJm2aYBpghMM3YvMOE7AKYn7FpJDoQH9y6AteETIvLyeM34PXN/YygQHKPdMaqCcSPK0/CCEissYCejGGAYCwgG4JNnKSkTCwAAGb7f3zX8yUhAAAAAElFTkSuQmCC",
+  "pick": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlElEQVR4nGNgoBAwogsofz7/H5fiu7yGGOqZSLENm+GM6AICksoYitbvOwhnp8i8RnEJEykuwOYSFnTJD8/vMhJyEcwQkEsY8dkE0hycVgbnr53VBaaFb61hIOgFASyaYa57qxaC3wABPJrRARMlmjEMECBRM4oBAmRoBgFGSjSDXUCJZrABlGiGg+T6mf9xpThCAADED1moggR+JAAAAABJRU5ErkJggg==",
+  "pipe_black": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABGElEQVR4nKVTsWrDMBC9GE1ZbER/IJAP6NAplC7ZTEmyxIOn9s86ecgUiskXmEwZ+gGF/EAQ1h5IeKpPVa4WCemD446T3tPdSRoslu8n6pBmGYeUpiltnx5dPNl9kbXWr9m29bGKkZkocxDCXhZJYuQs+6kAhliCOeoiGZCB/Hvv15BrW+v2hO0kMTKwGY+chSLhXmDwMp37Id4DpbV2/UCVT2BfPWjny4NxHi2wRxsYpJKKIINYvD5T0eWORLSqGyoDEV8BCTBZfXxeVFC8zaiqG8qvCUghF9eNr0YioX9CxRZQNk7m+HirQNkR0fOfIR4M/f6CiACmjGmTGGLfDTgBYwzB+jDs/DrWp3xIgHzKQPgnuAp+SGcxHHs8JQUNHwAAAABJRU5ErkJggg==",
+  "pipe_gray": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyElEQVR4nGO8/ez5fxlRIQZywLlbDxlYQJqfvH5HlgEvXr5hYNl2+CwDJYAR5IVX7z+T7wIZPP53T+8F0ztnFuM0gImgExUM8Moz4bNdPy2fQc/NHu4Sog1wh2r20BUG8/kdg3EawoRL8zIPMYYdl9+ieAWbIUy4nLbo6V8GYgALNsFLuw4yMDDYg9kPbj/BawDj998//6OnRJBT0UP//4MLGNF56cZ97AbADEEG2NIC2ACKUyJIM4hBDrhx7zEDy4Hj58nSDAMAcYxk7+Eg0RIAAAAASUVORK5CYII=",
+  "pipe_light_blue": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACrJE9eA1guX+JgVVRj+H38hKEGAMaYBOUwGkAXI6Ng0FaQY3h6ZMnmAaAwK/3L7Aa8PX+JQZukAt+/WB4+uAW2AtMDBQCplEDGFhASRKWSEDxDIoqUGgTC1hgaRuUwkCJBARAUUW0AcgccApj4wDHM9EGwLwAStsgAE5hD24RbQAjKDszs7CBUxUIILOJAQDPGkf17xuT1wAAAABJRU5ErkJggg==",
+  "pipe_magenta": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1klEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAAC/X9f4TXg2r+vDFp/fzIUMovBxVjQFYmxseI0QExIAEyzMnMwSCuoMTx98gTTABB49es3dhd8+cqgxcPN8Jv5B8PTB7fAXmBioBAwjRrAwAJKkrBEAopnUFSBQptYwAJL26AUBkokIACKKqINQOaAUhgokYDimWgDYF4ApW0QAKewB7eINoARlJ2ZWdjAqQoEkNnEAAD6ykpRiXR5ZwAAAABJRU5ErkJggg==",
+  "pipe_orange": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACG5ye4TXg/JNvDIYyXxkC9knBxVjQFUnxseI0QEoLYjsrGweDtIIaw9MnTzANAIFnn37jcQEXw+9fPxiePrgF9gITA4WAadQABhZQkoQlElAog6IKRBMLWGBpG5TCQIkEBEBRRbQByBxQCgMlElA8E20AzAugtA0C4BT24BbRBjCCsjMzCxs4VYEAMpsYAADamUsdSpJOngAAAABJRU5ErkJggg==",
+  "pipe_pink": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACW3QC8Bpw7uV9BiNxRQafKxvgYizoiqR5BHEaAJNjZeNgkFZQY3j65AmmASDw9Mt7vC74/esHw9MHt8BeYGKgEDCNGsDAAkqSsEQCCmVQVIFoYgELLG2DUhgoikAARhNlADIHlMJAiQQUz0QbAPMCKG2DADiFPbhFtAGMoOzMzMIGTlUggMwmBgAAB4FJufy85EwAAAAASUVORK5CYII=",
+  "pipe_yellow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzElEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACbYYdeA248eIyg4aELkPV+Qq4GAu6IlEeCZwGiKpA5FjZOBikFdQYnj55gmkACLz+8gKvC37/+sHw9MEtsBeYGCgETKMGMLCAkiQskYBCGRRVIJpYwAJL26AUBooiEIDRRBmAzAGlMFAiAcUz0QbAvABK2yAATmEPbhFtACMoOzOzsIFTFQggs4kBAGPaSdwXY/j/AAAAAElFTkSuQmCC",
+  "quarry_card": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAB9SURBVDhPY6AaEJFU/k8MhirHBCDJozdv4MSTVmz4r2lkj9sQkARMETacUtEOpokyYOa3/yiYKEOQDVDZ/QeOYZpJMgDEBmkG0TA+WQbA2GQZgI0m2gBcmCgD8GGCBrgGxqHYiI5h8jgNAEnCQh8bDTMIpwGkYKi2AQcMDAC05R7RG/1lAgAAAABJRU5ErkJggg==",
+  "reinforced_alloy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJUlEQVR4nGNgoBAw4pLg1rL8j8z/eu04TrUYGkHY7P7F/3f+/wZjEBsmzoAPcCNp7P/xAsyWXrkejGF8nIZwQzWDFII0wGyEYZAYTB6rIdxalmCbYZqxycMMwZDnRrIdWRLd3zBDkNWxIBu0/PlLuEIQffHqITBfX9vuPzZ1KAY8PXUPTHOGhoPp/xevM2z++RbM5lDTY2DU14RrurdgP6YBP5bvYOCI9GD4vnolXLJn43GI3K1LDAwgzMDAwF5fBjYcBphgiQSsCMkFILEPjV0MIAxLRDA5kFqYGBOy30CuUEpwZBCoL0NJiSA2SAwk9/PaQ5QIYESPDZB/QV6RNlNiiJQUhwcaKIxAmkFeRE7WGOkbZjNywIH8DPMiep6gfmYiFQAAFaTV+3TKGVIAAAAASUVORK5CYII=",
+  "speed_upgrade": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR4nGNgoBAwwhhCclr/idX07tE1uD4WmOYDBw8y7Dl0gqDmQ4ePMhzaxfAfZggLTAKkuaW2nKABdm5+KHwmfIrf9gcTNJCJkOZHurJ4DWDBpfnrvFMMx59+gRsid/kx8QZ8nXcKRcMjaR7SvCAH1QzzBi7bcRowMGFw6PBRuKBw4VpUVe/eE+cCO7REgg1cPXcWhU9xXhh4AABF60ishUObaAAAAABJRU5ErkJggg==",
+  "steel_casing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABS0lEQVR4nKVTPUrGQBB9O5tN4gmsLDyANxDBzgN4FitLz2LjCWzUUhC0UBBU/JDPxhskm91ZmckfSjQRB7I/YefNe/Njjo5PEv5hmSzv6zcYY4AEhNAgpaT3zDmEpoFzDnVVIS9K1HWl9xACVq/PIAFovNeHzBHMrM5EBKSWHHNCXhSQCM7l8N4ryMDAALBZhp39w0W0b89PFXQAIGuVgdjN9RU2t7bxsV7p/ft5d+8Ad8YgBK//SBZrLTjGSYeps8gsy40RIMaoCRObc+4D9kZTGn9joU5EWo0hB8yMxLxYgpjLixHAWgv6gwTpAanaIIElujTSQgkp8VC1rE+ifEslWJtpt36VQG0+pc5zJp3aB2yFdM10f3GGh0ujXdYrMoZ0PiSIaNcESr66BxrWEIHjqKsfJtl9NzzCUHYBEva2Y6wMXp4eZ2n/ZJ/z98oxS0gGOAAAAABJRU5ErkJggg==",
+  "steel_dust": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA40lEQVR4nGNgGN5AWELpPwiTrfnwpXtgjGwIuoGM2DSC6LT8MoYH9x8yOLs4MNy9e59h1sQuhrcv7mGoZ0LXDNK4YdceMB+mGQTc/MIxbAcBFnQBZWVFhmlTZsP5IFc8ffSAIS4pgUFBUR7kkv/ILmFCt33vngNgDSDbkQFIHGQYSA2yS5hgmjsnTQcLgGwB2QbTAOKDAMhQEPvowYMo3mGEGaBtYM5gbW8Pd7K0nAKchhkAAq+fPwLTr14+BwcqI7IXxMQlGUQl5eDOBikG8WGaYBpBABYOjNiiEB/AFpVDHAAAdHN7CJu4hGoAAAAASUVORK5CYII=",
+  "steel_ingot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR4nGNgGGjASIwiYQml/8j8ty/uMRJlgDBUY1p+GYOysiKDuoYqw7atuxhmTeyCG8JIrEYQuHnjNsPdu/fBbJghLMRqBAGQ5gf3HzI8ffQArocFWTMpGlEMEMahGZtGaTkFhgsnD2G64MH9h3DbYHxsGq9eOAnmwwKRBaYA3XkwPi6NGC54/fwRhv9AYrg0ohjwFiKJklhevXyOVyMMMCJzkFMcIY3DCAAA0jB+lGMvKPEAAAAASUVORK5CYII=",
+  "storage_grid": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZ0lEQVR4nGNMSMv7z0ABYAERz549I0vzjSuXIAaAwAsSDfn16wfCBTDAN20NA8M5CPvTnBC8/DfTfMA0EwMygEoSzccwgAzACIoFUCCSEwbfvnwZDYMvwysMHj24R7JmeBiAchW5AABnBl/VfxK+KQAAAABJRU5ErkJggg==",
+  "substrate": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3ElEQVR4nGNgGGjAiE1Q0UjmP7rY/XNPsKrFqnnZFdf/l97W/H//9wgYg/ggcWwGY9UM0gQyAMRuWKEPZoNomEHIehiRNbcu0mTQkTRnWLd7M1yBmo4YmL515RWcXx13He4lFmTTPDXrGSauzkbRCNN89cYvKA9iEAwwIXMef9hBQDMmYELmgJxOSPOWJW9Q+CzoJsL8is9WrC64f+4J48Kut3g13z/zieHtM0aUNMGIrAAUE8JS/xkUTfgwNIIAumYMAxiQUiHIIBgAaYS5El09zuSJnGCITsYDAgCCM4NMoa5inQAAAABJRU5ErkJggg==",
+  "titanium_boots": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdUlEQVR4nGNgGAWMsCDQcWv4jxwcV3Y1wOXwyTMhC17eWc+wYkEVzmAFycVlJKGIMVEaCUyUGsAC8x/I+cQALwsJBgaGJIZFDAz/QeHAgqz56vPfJBvCBBOEad524gXpXuhe/5goxdgMZwQRhNIADBCrbogBAF5VMmY/1fdLAAAAAElFTkSuQmCC",
+  "titanium_chestplate": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR4nGNgoBAwwhg6bg3/Yewruxrg4sgApxodt4b/MHDl2a//yAqR1YDkQLhr3SO4GkYQ4/LOerCiq89/wzVEJLShGLBiQRUKf9uJFwyLZsxjYIEJIGvGpgEXYEIXANmsLcmKVTHIVnSXMSHbDlJAKmAEEdgCDRQu6N6C+Rs5JlhgDJggLFDRNSMDZPVMDBQCpsFpwFUs/scVQ/CERIxiUAyg5xOCmQYZ4MpkFAEAJ1Np+KOLfSMAAAAASUVORK5CYII=",
+  "titanium_helmet": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAh0lEQVR4nGNgGPKAEV1Ax63hPz4NV3Y1YOhB0YwMrjz7hYK71j36j24BC7Lmyzvrweyrz38zYANeFhIMDAxJDIsYGP7DXMKErgiXZlyAiYFCwIJLIiKhDYW/YkEV8QZEJLRhhHZEAsN/bIYwUeJ/DANAYNuJFwy4AD45BhAARSW+hERIfogCAJ4BTPS8i2DLAAAAAElFTkSuQmCC",
+  "titanium_leggings": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAc0lEQVR4nGNgoBAwInN03Br+E6Ppyq4GuD4WZM2Xd9ajKLz6/DeG5m0nXjAsYmD4DzOEBV0BNk34ABNJqkk1ICKhDYzxARZ8mmH+jEhg+L9iQRXpLiAGMBGlangbwILMASUiUErDBnCJ48wLyOmdkNzAAgBGxyxm+2Lf3gAAAABJRU5ErkJggg==",
+  "universal_pipe": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1klEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACfztS8Rrw9+othr/aagzMFbPhYizoiljFRXAawA+VY2bjYJBWUGN4+uQJpgEg8PvlG+xeuHqLgUtbjeHfrx8MTx/cAnuBiYFCwDRqAAMLKEmCQ/jzR3A8g6IKFNrEAhZY2galMFAiAbOhNFEGIHNAKQyUSEDxTLQBMC+A0jYIgFPYA+K9wAjKzswsbOBUBXYFEpsYAACuJUr5eIxOrAAAAABJRU5ErkJggg==",
+  "wand": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAs0lEQVR4nGNgoBAwkqLYQE7kP4x94dEbkvQygDTv+//jv9+1S2AMM4yJWM3rmiQYJly/BRf7lNMEFmcixRUTTkWB6StbjsDFmIix/fyREIaguhcomvmm1BEOBwM5kf//H2X8v7dAB0yD+CA2cmDiBTANMM0wTLTmJSVOBG1lxKW5JEyP4cy1ZwwHrrwBi+HyLyMhzYQCiokSzRg2/3+UAQ8wojUiayYpitANIFszsiHk6AMAp6uDEg96utoAAAAASUVORK5CYII=",
+  "wand_stone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR4nGNgoBAwEqtQW0XpPzL/6p17ROtlAGm+/eAaCoYZyEiM5g17tjDs2H0QLubhag/mz+jsZmBiIAOUV3fA2UzEaADZtv/AcRQxGJ+RkPNPLQ1mMItey6BuboMid/PkEfwBqa2i9P/rydL/a/PNwDSID8IO7h7wAMTpAm0Vpf/1kVoMzJ9eMXhE2YNdQHTUaaso/V9V6/M/w1kdxWZc6hmx2bzv2G2Gww9/E2UrEyWa4S7QhoY2CJDkXwYGBhYYY8eygwx1W9+QpBkFEAosmgEAR5B7kel9eIkAAAAASUVORK5CYII=",
+  "wireless_grid": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAq0lEQVR4nGNgIBE8Cwj4j8xnItWADT4hDBQZgA6YGCgEjMgcGTkVFP+hg6q6BoaslBhGvAb8+PENpwEcHFwMTx7dYSToBbdNZxg0tAwYjBrWgemoY23Ee+HHj29gTejgxrULxLuAK6wOTBvNCQPTch1z6OwCIzSbYS4i2gW4ADYXsKArwuZ8GHhw7xaGGFYv9Pz5BKajYqJQaGwAwwsKSmp4XUDQC9iciQ8AALR0R5T+9dY7AAAAAElFTkSuQmCC",
+  "workshop_blue": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlklEQVR4nGP0EpH4X+emwkAOaNp1h4HxRJTNfw0DPRSJqK51DMvKggiK3bhwiYEFxtm05giGDYTE1FT4GJhI1ewXYoMixsRAAgBpRjeYBUSsuPcKQzG6GMj/oHBABnUqfBADiAkwsgPRD83ZJAWiHx7NBAPRD0uAYQMsxAYYNnXUD0Q/IvyMNxBJ0QwDJKVEbICR0uwMANNBcs9dsK3XAAAAAElFTkSuQmCC",
+  "workshop_brown": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAl0lEQVR4nGPksfH6b2RkxEAOOHfuHAMLSLNdUw6KxASfJIaCLfMIijHUTWFggbEXLduHYQMhMQUGBgYmUjXHRTmhiDExkABAmtENZgER75YtwVCMLgbyPygckIGCkRHEAGICDJvYIWICMQ7N2SQFYhwezQQDMQ5LgGEDLMQGGDZ11A/EOCL8jDcQSdEMAySlRGyAkdLsDABbvGwFnp4UEAAAAABJRU5ErkJggg==",
+  "workshop_cyan": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA90lEQVR4nGN8sMHrPwMFgAVErNrUhCI4e1MxQ6pfL0GxML86iAEgcODUFgzTCYmF+TEwMOFTmGc3BUPMwcwHRYyJgQBANgSkGd0yFhBx+8V+rBrdM5wZds7YC5YH+R8UDqiAG2IAtgCDAZAhkxn2MjAweDCk+u1AMwBLIIJsnhwG0cig1go1BKpohgeYmnQoB3sg5kH9C9aMBkBeQdaMEgYwgJCEGYTQnLtKm0FVwpEBHbBgC8RLP3aAwwHkd2TXYAY2nkCEiHmAbQcZyMCAmRJBgcgEY8LCATmeYV5CFgOxYRgEUAIRXSFquGBPsQRTIiHASGl2BgCH7IDLnPDwxAAAAABJRU5ErkJggg==",
+  "workshop_green": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkUlEQVR4nGPUCer6f2xJEQM5wCqmj4Hx07c//898YEaRyMvpZpg0pZSgmInAXwYWGGfJoacYNhASM/GTYGAiVXOMnTSKGBMDCQCkGd1gRlAYgAKDEAD5HxQOyAAU+Iw0D8QYNGeTFIgxeDQTDMQYLAGGDTBiC0RsAYYNUD8QY4jwM95AJEUzDJCUErEBRkqzMwBkjIGxCpfMfgAAAABJRU5ErkJggg==",
+  "workshop_lime": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABCklEQVR4nGN08PD7z0ABYAERdq5eZGnesHwBxAAQePPqBcOyRYuJ0hgVF8vw4d0bhAtAAKY5tL6KAR9Y3dgGVuvl44lqAAhImJsyRLjbgtnZhXVg+vpSLwbN6G0oal6cPA3ns8BZDAwMU/ub4BpB4HztbxTN2AATMgdZMwg8OX4XbMj1DkG4a/AaAAMwhb57NMCG4HMNE7oAusJT2poMmhXv4a4haMATLAqT0n+juAavAVM4pOAK3X0+gel5M1nBbJBr8Brw4uRphp1b+OAKQWwYgLGRoxAjGhkYGBgKeR4yfJkLoiF8dDY6gBsASp6gFFa+9xWmKjSANSmDBGDJkxCAaYYbAMpV5AIAZ1l3hy5ut54AAAAASUVORK5CYII=",
+  "workshop_pink": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAxklEQVR4nGN08PD7z0ABYAERdq5eZGnesHwBxAAQePPqBcOyRYuJ0hgVF8vw4d0bMJsJJgjSLM3MyVDf1QumYRgbH9kiJly2KPoLgDGMjQsw4dJMjBgIsGAT3PyeD0z7Cn5C4eswfCDOBbgANlewYFMIsxkXn2wXkGTAhf13wBjGBoH7Gz8Q5wUQMHBUwcomygX3sdiETQwEGEGZCZQXQEk5+0sATpuQwVSeDeCkfOX8GYQXQAKtDHOIMoDhHYIJNgCUq8gFAFY2Rrev2FFhAAAAAElFTkSuQmCC",
+  "workshop_purple": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR4nGP0Co75z0ABYAERlZUVZGlub++AGHDi9HmSNF6wd2UwOLgbzGYEeeHmZYgB5yewg2nDgp9E8dV1DRmYYKaSqhnGZwS5wNHFnaww2L9nJyQMQAxyAePhM1f+gwLx3JlTcMHQsFCG/fsPMFSWFjCcOHMBzi4uq4arycpMBwc+CzZTLUwMwHR79wSwRhgbG2DCJghSDDLE0dEBhU20AY5oGmFsrGEQmZyLkZR7u1pR/A5jv3n9mrhAZEAyaOmqjVjlYIGI1QukgIE3AAB+oXX1wDxD3AAAAABJRU5ErkJggg==",
+  "workshop_red": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACjElEQVR4nKWTyW9NURzHP/e8++7wBqVaFeNCxM5GUokUCyJFYtaYIiQsbIiNP8CWjY0gEha0KAmiUSJNEySKGGMmSERSaatD3p3PvXJO671Yu4vzO/c3nW++v+/PaD99IuM/PlMdR4+doW3DCiwrj+f5ZBmUyyWu37qvk9asWozn+zi2TZwk2nZcu8uC+TMwFIK3Hz4h01Qnl4tFrnc90Pe+HTmiJGXplXGQrSub9SNBGOI6Do+fvUCoQJZlpGmKlKkuPrnMp3erAXUW1rxm+vbZ3NmYcb7jBkIYJHGC53m6qVCH67pMKpXovf+Sni0wpWDSPxYRDgYw8BLygsmlPPd2TuXUuU4MYWCaZo2DVEr+MllsdJkOFKwcg14MIyF2nU0QSmZMsnSOQmsYRg1BkqZ03XlE3y4TRiOGA8lYKBnxJb/9RCXg5AXFeofvR+bSca0bKWUNgZjoFseSSpQy5MWU7RyzJltY9Q40H4RvfVAZgp9vdO4/CIIgZHnLQlouZ/pFFSo3OFhLdkPrcaifA18f8uX1U+ae+MGe7eswzVwNgevahFGsHUma0ViywEvgzWV41s6PAZ/3v3xGg6TKQU5YNQSVik+SSNavbWHlxUEGKjEjlZhkJGJgOKR/LCaSKYd7Avbv3oxtWWiYVQ5yQo9RqW3bplZWX+rWwe+HZtHQ4LLobL/+P7C3TYvIyucJw6iGoFhw8YNQz1Ypbeb02Tzf3wSuCUHC1U112qdkLIQgjCJtqw0MDLIs1YFUjktaTQN1NwXTSnnti6KoWqzQVhtc6OwmkZJSoYBtTSSrYmFoFE3lccIcx0YYQkv+5u3xfdEcqK169/HzP2saJhlankaVL548f1WNqxpl/wAUtCBp50g2gwAAAABJRU5ErkJggg==",
+  "workshop_silver": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjElEQVR4nGNct/PQfwYKAAuIWHiWD0Xw8NxyBtvkToJi8cafIAaAwJUjezBMJyhmbMbARKpmHRsXFDEmBhIASDO6wSwg4v3N3RiK0cVA/geFAyowgxhATIBhE2NgICIQ0Z1NUiDq4NNMKBB1sAQYNsBCfIBhC2xqByIxfsYbiCRphgKSUiI2wEhpdgYAVyVtUNaTc4EAAAAASUVORK5CYII=",
+  "workshop_white": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB+UlEQVR4nJVTTWgTQRT+drPVWFoFqxc9SKUeQ8mlRQi9FKMEVHoQpBR6Tm/iXdCbhx68mIsXL0VQqUhY0kaMP5Fa25rW/omFag0NJlvz083uVsNOyrw1u5s2LPjBzrw3875573szK7wv1etwIS1PwwuhSLjJl/jwdXENzGRIy8/QnYlDEkUUNANv8yqGL3TBJwoQBcFiRMJY+bQExkx8TL60DjC0KsxajfZzuxp8omhn+FnRwKlHJR9MVkc/xas4fvKUU8Hca9kmzBYNRGOTZPceKD8WHcINAJn0K0dCWp5G33oCf0wTjzcUIt+5ebml/ntPprA6OoBBSULNZEidC4Fqzak6VgplTzIH32NjD7BZ2oWiG44ERd/D/+BXVUfj7iTSXfpLTp8HKXflBM2PAMzs6GQHGgfcHeiBWWdQWhDOJCqHDrsVPAt/m4Q4YPXge1FFXvWW0Xb7vEvCHj5sFcgW+bBd0ZBXDTsz/9yEg9hx9UziQzJbJSfqod2N5Lbm9CAUCSMU+UELy7MZylwb32wq3e1zPPxsxXMI/GfaWP6GaqWMuZSMi+HrTW9BSQZx+lKGbP6QAv1BfJlZwLGOTqReTFgS1HIR7Z1WqVv3RymwgdhvTvxnR4co+xG/H4wxpwfzbxI2IRu4hqz8vGXzAldHaH4Xf2qv7QOwpdNWyJLEIAAAAABJRU5ErkJggg=="
+}
+const machineArt = {
+  "C": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAMCAYAAACURRhjAAAAh0lEQVR4nO3XvwqAIBAG8Ct6iaBNegbff/MdGg1aWhwS06Hoj9Bow3EO32/yQLiDDxUbrfVBUAVjDHXXwu+t9CzwugNRSuUaagjEWis9B3wDcc7lGoTh8agMAqnxykopSc8B30BijMRpmSfqhxE9SgMJIRA39CjzfAy9J27o8eeEbGvhdiBmJxGTNNx1ArwsAAAAAElFTkSuQmCC",
+  "R": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAMCAYAAACURRhjAAAAkElEQVR4nO3YMQ6EIBAF0O/qTdh4Bdo9qWex5AwmVpyAhhAo1ozRRDstCFP8V0EzM+EnJNBZa/8gFZxzGGQxoW89Cx32QIwx5540BOK9bz0HAfiegYQQeCBKfFoPQHcMRJn9yiqltJ6DroHknFHTvC74mZE9ngaSUkJNUp09XgQSY0RNUp09nunk60Se7AQVNiKNOppnojrzAAAAAElFTkSuQmCC",
+  "D": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAMCAYAAACURRhjAAAAk0lEQVR4nO3YMQqEMBAF0FH2BF7AIrBXSOvNPIQXssw1JCdIMwyJoCTuwm6nRZgU/1WZaj58CCSdtfYgaIJzjl75sC+zdhb4KIUYY74ztFCI9147B2TD+yokhFBm0NdrB4B/KKQx5cpKKWnngN9CYoxU07auNE4TdtwtRESoKhHseFIIM1NVzNhxU5e/TvKTHagJJ7pTQeWNdJYTAAAAAElFTkSuQmCC",
+  "W": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAMCAYAAACURRhjAAAAlElEQVR4nO3YMQrEIBAF0DHsHZZUKXIImy28bm6R0nukCFsKyzBosYsmgaTLFjIW/1VONR8+CGqstV+CJnjv6ZEPn9eknQV2pZBxHI4ZWihkWVbtHFD0WyEhhG0GZT112hHgCoU0plxZKSXtHHAuJMZINb3nmZ7OYcfdQkSEqhLBjn8KYWaqihk7bjL56yQ/2YGa8AOxkUGq+KlfKQAAAABJRU5ErkJggg==",
+  "H": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAMCAYAAACURRhjAAAAkUlEQVR4nO3YIQ7EIBAF0OlmTVXteg6B5YK1e55K7kFSj2EnINhA22TXUUEG8Z9i1PzkJyQwaa0zwRCstfQsh319S2eBUy1EKXXNMEIhzjnpHFC8lqMQ732dQd5DOgD8QyGDqVdWSkk6B/wWEmOknj7bRrMx2NFaCDNTV8zYcaeQHAJ1FQJ2NJrK10l5sgMN4Qvq7kHz6rpr2gAAAABJRU5ErkJggg==",
+  "O": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAMCAYAAACURRhjAAAAl0lEQVR4nO3YMQqEMBAF0O+i3bIX2NIDWKb1fJ5KsEm7Z/AEWoSQFMoEF8RKizAp/qsyzczAh0BSGWM2UBGstajlMA1v7V3okAJp2vZfUwmBYJ619yDxPQJZlyXVpOsD4KW8A10wkMKkKyvGqL0HnQMJISCncfyh7zvOuBuI9x45SXvOeBCIcw45SXvOuKeSrxN5shOKsAOC5UAhNKuvQAAAAABJRU5ErkJggg==",
+  "E": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAMCAYAAACURRhjAAAAj0lEQVR4nO3YMQrEIBAF0Mmyt0i3HmELu+DdcrGQynt4Apth0CJBMbDpsoWMxX+VU82HD4JO1tqDYAjee3qXw7x+tbNAUwsxxlwzjFBICEE7BxSfVkiMsc6g76UdAO5QyGDqlZVz1s4Bv4WklKinfdtocQ47nhYiItSVCHb8UwgzU1fM2PHQVL5OypMdaAgnVJNAkpFyiWEAAAAASUVORK5CYII=",
+  "off": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAMCAYAAACURRhjAAAAgklEQVR4nO3UoQ6AIBDG8dPZqBaLr0HlrS0GbLwRgQEOJps2Chxz3y9B4W77b0xSykgwBGMMLemwbjv3LvDIQYQQ5Q4jBLHWcu8B7yDOuXIHZjP3AvCFICN+WSEE7j2gZxCtNSmlMKM2iPeeWkrvY8ZAQWKHIPEnM3KQ6zyaDgGqdgMX30UYrqB//gAAAABJRU5ErkJggg==",
+  "bolt": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAaElEQVR4nGNkwAOiuLj+w9jLvn1jZMGnsElEBCHw5s1/nArvyMnBMbINRCtkwmd13Zs3KAYx4nQjEgBpAnmQiViFDAwMDODQAHPeIHyLSyP1Q4EBClBCA5s78ZqK02p0k/GaiG46ITUAxtJYRTVs604AAAAASUVORK5CYII="
+}
+const catalogue = [
+{"name":"Coke Oven Bricks","icon":"mek_ore_pink","group":"Workshop","row":1,"station":"Structures / Table / Down 7","cells":"ABABCBABA","note":"3 batches. Stack 3 layers of 9.","amount":9,"parts":[["Brick",4,1],["Cobblestone",4,1],["Coal",1,1]]},
+{"name":"Heat Generator","icon":"heat","group":"Workshop","row":2,"station":"Structures / Table / Down 10","cells":"ABACDCAEA","amount":1,"parts":[["Iron Ingot",4,1],["Steel Ingot",1,1],["Osmium Ingot",2,1],["Furnace",1,1],["Redstone",1,1]]},
+{"name":"Metallurgic Infuser","icon":"mek_machine_yellow","group":"Workshop","row":3,"station":"Structures / Table / Down 8","cells":"ABACDCEBE","amount":1,"parts":[["Steel Ingot",2,1],["Furnace",2,1],["Redstone",2,1],["Osmium Ingot",1,1],["Iron Ingot",2,1]]},
+{"name":"Enrichment Chamber","icon":"mek_machine_white","group":"Workshop","row":4,"station":"Structures / Table / Down 11","cells":"ABACDCABA","amount":1,"parts":[["Redstone",4,1],["Basic Control Circuit",2,1],["Iron Ingot",2,1],["Steel Casing",1,1]]},
+{"name":"Crusher","icon":"mek_machine_orange","group":"Workshop","row":5,"station":"Structures / Table / Down 12","cells":"ABACDCABA","amount":1,"parts":[["Redstone",4,1],["Basic Control Circuit",2,1],["Piston",2,1],["Steel Casing",1,1]]},
+{"name":"Energized Smelter","icon":"mek_machine_magenta","group":"Workshop","row":6,"station":"Structures / Table / Down 13","cells":"ABACDCABA","amount":1,"parts":[["Redstone",4,1],["Basic Control Circuit",2,1],["Glass",2,1],["Steel Casing",1,1]]},
+{"name":"Waystone","icon":"pipe_black","group":"Workshop","row":7,"station":"Armor / Column 12 / Down 1","cells":"ABACDCAEA","note":"Place both, then use one to travel.","amount":2,"parts":[["Cobblestone",4,1],["Glass",1,1],["Osmium Ingot",2,1],["Redstone",1,1],["Steel Ingot",1,1]]},
+{"name":"Backpack","icon":"backpack","group":"Workshop","row":8,"station":"Armor / Column 12 / Down 2","cells":"ABABCBBBB","note":"Use it in hand. Contents stay inside.","amount":1,"parts":[["String",2,1],["Leather",6,1],["Chest",1,1]]},
+{"name":"Builder's Wand","icon":"wand","group":"Workshop","row":9,"station":"Armor / Column 12 / Down 3","cells":".AB.CAC..","note":"Use it on a block to copy that side.","amount":1,"parts":[["Gold Ingot",2,1],["Ender Pearl",1,1],["Stick",2,1]]},
+{"name":"Mob Farm","icon":"workshop_pink","group":"Workshop","row":10,"station":"Armor / Column 12 / Down 4","cells":"AAABCBDED","note":"Needs a Mob Card, fuel and RF.","amount":1,"parts":[["Glass",3,1],["Infused Alloy",2,1],["Steel Casing",1,1],["Steel Ingot",2,1],["Advanced Control Circuit",1,1]]},
+{"name":"Mob Card","icon":"mob_card","group":"Workshop","row":11,"station":"Armor / Column 12 / Down 5","cells":".A.BCB.A.","note":"Carry it and kill a mob to fill it.","amount":1,"parts":[["String",2,1],["Leather",2,1],["Basic Control Circuit",1,1]]},
+{"name":"Stone Wand","hint":"Copies a 3x3 patch at most. Aim at the middle. Sneak and use in air to undo.","icon":"wand_stone","group":"Workshop","row":12,"station":"Armor / Column 12 / Down 9","cells":".AA.BAB..","note":"Copies up to 3x3 from your bag.","amount":1,"parts":[["Cobblestone",3,1],["Stick",2,1]]},
+{"name":"Steel Casing","icon":"steel_casing","group":"Parts","row":1,"station":"Structures / Table / Down 5","cells":"ABABCBABA","amount":1,"parts":[["Steel Ingot",4,1],["Glass",4,1],["Osmium Ingot",1,1]]},
+{"name":"Advanced Control Circuit","icon":"advanced_circuit","group":"Parts","row":2,"station":"Structures / Table / Down 6","cells":"ABA......","amount":1,"parts":[["Infused Alloy",2,1],["Basic Control Circuit",1,1]]},
+{"name":"Speed Upgrade","icon":"speed_upgrade","group":"Parts","row":3,"station":"Structures / Table / Up 23","cells":".A.BCB.A.","amount":1,"parts":[["Glass",2,1],["Infused Alloy",2,1],["Osmium Dust",1,1]]},
+{"name":"Energy Upgrade","icon":"energy_upgrade","group":"Parts","row":4,"station":"Structures / Table / Up 22","cells":".A.BCB.A.","amount":1,"parts":[["Glass",2,1],["Infused Alloy",2,1],["Gold Dust",1,1]]},
+{"name":"Muffling Upgrade","icon":"muffling_upgrade","group":"Parts","row":5,"station":"Structures / Table / Up 21","cells":".A.BCB.A.","note":"Four of these silence a machine.","amount":1,"parts":[["Glass",2,1],["Infused Alloy",2,1],["Steel Dust",1,1]]},
+{"name":"Block of Osmium","icon":"mek_ore_orange","group":"Parts","row":6,"station":"Decorations / Column 2 / Up 2","cells":"AAAAAAAAA","amount":1,"parts":[["Osmium Ingot",9,1]]},
+{"name":"Osmium Ingot","hint":"Smelt osmium ore or dust. Look below Y60 in newly generated terrain.","source":"Furnace","icon":"osmium_ingot","group":"Parts","row":7,"station":"Decorations / Column 12 / Up 2","cells":"A........","note":"Unpack a block. For ingots, smelt ore.","amount":9,"parts":[["Block of Osmium",1,1]]},
+{"name":"Block of Steel","icon":"mek_ore_yellow","group":"Parts","row":8,"station":"Decorations / Column 2 / Up 3","cells":"AAAAAAAAA","note":"It unpacks into nine again.","amount":1,"parts":[["Steel Ingot",9,1]]},
+{"name":"Item Pipe","icon":"item_pipe","group":"Pipes","row":1,"station":"Transport / Column 8","cells":"ABA......","amount":8,"parts":[["Iron Ingot",2,1],["Glass",1,1]]},
+{"name":"Extracting Pipe","icon":"pipe_orange","group":"Pipes","row":2,"station":"Transport / Column 9","cells":"ABC......","shapeless":true,"amount":1,"parts":[["Item Pipe",1,1],["Redstone",1,1],["Iron Ingot",1,1]]},
+{"name":"Filtered Extracting Pipe","icon":"pipe_pink","group":"Pipes","row":3,"station":"Transport / Column 8 / Down 1","cells":"AB.......","amount":1,"parts":[["Extracting Pipe",1,1],["Redstone",1,1]]},
+{"name":"RF Energy Pipe","icon":"pipe_magenta","group":"Pipes","row":4,"station":"Transport / Column 8 / Down 2","cells":"ABA.C....","amount":4,"parts":[["Iron Ingot",2,1],["Glass",1,1],["Redstone",1,1]]},
+{"name":"Fluid Pipe","icon":"pipe_light_blue","group":"Pipes","row":5,"station":"Transport / Column 8 / Down 3","cells":"ABA.C....","amount":4,"parts":[["Iron Ingot",2,1],["Glass",1,1],["Bucket",1,1]]},
+{"name":"Gas Pipe","icon":"pipe_yellow","group":"Pipes","row":6,"station":"Transport / Column 8 / Up 3","cells":"ABA.C....","amount":4,"parts":[["Iron Ingot",2,1],["Glass",1,1],["Gold Ingot",1,1]]},
+{"name":"Universal Pipe","icon":"universal_pipe","group":"Pipes","row":7,"station":"Transport / Column 8 / Up 2","cells":"ABA.C....","amount":4,"parts":[["Iron Ingot",2,1],["Glass",1,1],["Diamond",1,1]]},
+{"name":"Configurator","icon":"configurator","group":"Pipes","row":8,"station":"Structures / Table / Up 2","cells":"A.A.B..A.","amount":1,"parts":[["Iron Ingot",3,1],["Redstone",1,1]]},
+{"name":"Storage Controller","icon":"controller","group":"Storage","row":1,"station":"Transport / Column 10","cells":"ABABCBABA","note":"Stores up to 8,000 mB of each gas.","amount":1,"parts":[["Iron Ingot",4,1],["Redstone",4,1],["Gold Ingot",1,1]]},
+{"name":"Storage Cable","icon":"cable","group":"Storage","row":2,"station":"Transport / Column 11","cells":"ABA......","amount":8,"parts":[["Glass",2,1],["Redstone",1,1]]},
+{"name":"Storage Grid","icon":"storage_grid","group":"Storage","row":3,"station":"Transport / Column 12","cells":"AAABCBDDD","amount":1,"parts":[["Glass",3,1],["Redstone",2,1],["Crafting Table",1,1],["Iron Ingot",3,1]]},
+{"name":"Storage Importer","icon":"importer","group":"Storage","row":4,"station":"Inventory / Transport / Column 7","cells":"AB.......","shapeless":true,"amount":1,"parts":[["Storage Cable",1,1],["Hopper",1,1]]},
+{"name":"Storage Exporter","icon":"exporter","group":"Storage","row":5,"station":"Inventory / Transport / Column 8","cells":"AB.......","shapeless":true,"amount":1,"parts":[["Storage Cable",1,1],["Dropper",1,1]]},
+{"name":"Disk Drive","icon":"drive","group":"Storage","row":6,"station":"Armor / Column 6","cells":"ABAACAABA","amount":1,"parts":[["Iron Ingot",6,1],["Redstone",2,1],["Chest",1,1]]},
+{"name":"1k Storage Disk","icon":"disk","group":"Storage","row":7,"station":"Armor / Column 7","cells":"ABABCBCCC","amount":1,"parts":[["Glass",2,1],["Redstone",3,1],["Iron Ingot",4,1]]},
+{"name":"4k Storage Disk","icon":"disk_4k","group":"Storage","row":8,"station":"Armor / Column 8","cells":"ABABCBDDD","amount":1,"parts":[["Glass",2,1],["Redstone",3,1],["Gold Ingot",1,1],["Iron Ingot",3,1]]},
+{"name":"16k Storage Disk","icon":"disk_16k","group":"Storage","row":9,"station":"Armor / Column 9","cells":"ABABCBDDD","amount":1,"parts":[["Glass",2,1],["Redstone",3,1],["Diamond",1,1],["Iron Ingot",3,1]]},
+{"name":"64k Storage Disk","icon":"disk_64k","group":"Storage","row":10,"station":"Armor / Column 10","cells":"ABABCBDDD","amount":1,"parts":[["Glass",2,1],["Redstone",3,1],["Emerald",1,1],["Iron Ingot",3,1]]},
+{"name":"Wireless Grid","icon":"wireless_grid","group":"Storage","row":11,"station":"Armor / Column 11","cells":"ABAACAADA","amount":1,"parts":[["Iron Ingot",6,1],["Ender Pearl",1,1],["Storage Grid",1,1],["Redstone",1,1]]},
+{"name":"Bio-Generator","icon":"mek_machine_red","group":"Power","row":1,"station":"Structures / Table / Down 9","cells":"ABACDCCEC","amount":1,"parts":[["Redstone",2,1],["Bio Fuel",1,1],["Iron Ingot",4,1],["Furnace",1,1],["Basic Control Circuit",1,1]]},
+{"name":"Gas-Burning Generator","icon":"mek_gas_white","group":"Power","row":2,"station":"Structures / Table / Down 15","cells":"ABACDCABA","amount":1,"parts":[["Infused Alloy",4,1],["Advanced Control Circuit",2,1],["Glass",2,1],["Heat Generator",1,1]]},
+{"name":"Solar Panel","icon":"workshop_silver","group":"Power","row":3,"station":"Armor / Column 12 / Down 6","cells":"AAABCBDED","note":"8 FE/t by day. Needs open sky.","amount":1,"parts":[["Glass",3,1],["Redstone",2,1],["Basic Control Circuit",1,1],["Iron Ingot",2,1],["Steel Ingot",1,1]]},
+{"name":"Advanced Solar Panel","icon":"workshop_blue","group":"Power","row":4,"station":"Armor / Column 12 / Down 7","cells":"ABA......","note":"32 FE/t by day. Needs open sky.","amount":1,"parts":[["Solar Panel",2,1],["Steel Casing",1,1]]},
+{"name":"Elite Solar Panel","icon":"workshop_brown","group":"Power","row":5,"station":"Armor / Column 12 / Down 8","cells":"ABA......","note":"128 FE/t by day. Needs open sky.","amount":1,"parts":[["Advanced Solar Panel",2,1],["Advanced Control Circuit",1,1]]},
+{"name":"Titanium Solar Panel","icon":"workshop_green","group":"Power","row":6,"station":"Armor / Column 12 / Down 10","cells":"ABA......","note":"512 FE/t by day. Needs open sky.","amount":1,"parts":[["Elite Solar Panel",2,1],["Block of Titanium",1,1]]},
+{"name":"Star Solar Panel","icon":"workshop_cyan","group":"Power","row":7,"station":"Armor / Column 12 / Down 11","cells":".A..B....","note":"1,024 FE/t, day and night.","amount":1,"parts":[["Star Core",1,1],["Titanium Solar Panel",1,1]]},
+{"name":"Basic Energy Cube","icon":"mek_gas_yellow","group":"Power","row":8,"station":"Structures / Table / Up 14","cells":"ABACDCABA","amount":1,"parts":[["Redstone",4,1],["Basic Control Circuit",2,1],["Steel Ingot",2,1],["Steel Casing",1,1]]},
+{"name":"Advanced Energy Cube","icon":"mek_gas_lime","group":"Power","row":9,"station":"Structures / Table / Up 13","cells":"ABABCBABA","amount":1,"parts":[["Infused Alloy",4,1],["Advanced Control Circuit",4,1],["Basic Energy Cube",1,1]]},
+{"name":"Elite Energy Cube","icon":"mek_gas_pink","group":"Power","row":10,"station":"Structures / Table / Up 12","cells":"ABABCBABA","amount":1,"parts":[["Reinforced Alloy",4,1],["Advanced Control Circuit",4,1],["Advanced Energy Cube",1,1]]},
+{"name":"Ultimate Energy Cube","icon":"mek_gas_gray","group":"Power","row":11,"station":"Structures / Table / Up 11","cells":"ABABCBABA","amount":1,"parts":[["Enriched Diamond",4,1],["Advanced Control Circuit",4,1],["Elite Energy Cube",1,1]]},
+{"name":"Electrolytic Separator","icon":"mek_machine_black","group":"Chemistry","row":1,"station":"Structures / Table / Down 14","cells":"ABACDCABA","note":"Needs RF, water and a gas connection.","amount":1,"parts":[["Iron Ingot",4,1],["Basic Control Circuit",2,1],["Glass",2,1],["Steel Casing",1,1]]},
+{"name":"Pressurized Reaction Chamber","icon":"mek_gas_green","group":"Chemistry","row":2,"station":"Structures / Table / Up 5","cells":"ABACDCABA","amount":1,"parts":[["Glass",4,1],["Advanced Control Circuit",2,1],["Piston",2,1],["Steel Casing",1,1]]},
+{"name":"Fluid Tank","icon":"mek_gas_red","group":"Chemistry","row":3,"station":"Structures / Table / Up 4","cells":"ABAB.BABA","note":"Run Fluid Pipes straight to the tank.","amount":1,"parts":[["Iron Ingot",4,1],["Glass",4,1]]},
+{"name":"Gas Tank","hint":"The Chemical Tank stores 16,000 mB each of hydrogen, oxygen and ethylene.","icon":"mek_gas_black","group":"Chemistry","row":4,"station":"Structures / Table / Up 3","cells":"ABABCBABA","note":"Called Chemical Tank in the world.","amount":1,"parts":[["Steel Ingot",4,1],["Glass",4,1],["Basic Control Circuit",1,1]]},
+{"name":"Sink","hint":"An endless water source. Place it beside a machine or use a Fluid or Universal Pipe.","icon":"pipe_gray","group":"Chemistry","row":5,"station":"Transport / Column 8 / Up 1","cells":"ABACCC...","note":"Supplies water by touch or Fluid Pipe.","amount":1,"parts":[["Glass",2,1],["Bucket",1,1],["Iron Ingot",3,1]]},
+{"name":"Garden Cloche","icon":"workshop_lime","group":"Chemistry","row":6,"station":"Armor / Column 12","cells":"AAAABACDC","note":"Add a plant, water and 8 FE/t.","amount":1,"parts":[["Glass",5,1],["Basic Control Circuit",1,1],["Steel Ingot",2,1],["Bucket",1,1]]},
+{"name":"Purification Chamber","icon":"mek_gas_silver","group":"Chemistry","row":7,"station":"Structures / Table / Up 10","cells":"ABACDCABA","amount":1,"parts":[["Steel Ingot",4,1],["Advanced Control Circuit",2,1],["Glass",2,1],["Steel Casing",1,1]]},
+{"name":"Chemical Injection","icon":"mek_gas_cyan","group":"Chemistry","row":8,"station":"Structures / Table / Up 6","cells":"ABACDCABA","amount":1,"parts":[["Substrate",4,1],["Advanced Control Circuit",2,1],["Osmium Clump",2,1],["Steel Casing",1,1]]},
+{"name":"Dissolution Chamber","icon":"mek_gas_purple","group":"Chemistry","row":9,"station":"Structures / Table / Up 9","cells":"ABACDCABA","amount":1,"parts":[["Steel Ingot",4,1],["Advanced Control Circuit",2,1],["Osmium Shard",2,1],["Steel Casing",1,1]]},
+{"name":"Chemical Washer","icon":"mek_gas_blue","group":"Chemistry","row":10,"station":"Structures / Table / Up 8","cells":"ABACDCABA","amount":1,"parts":[["Steel Ingot",4,1],["Advanced Control Circuit",2,1],["Bucket",2,1],["Steel Casing",1,1]]},
+{"name":"Crystallizer","icon":"mek_gas_brown","group":"Chemistry","row":11,"station":"Structures / Table / Up 7","cells":"ABACDCABA","amount":1,"parts":[["Steel Ingot",4,1],["Advanced Control Circuit",2,1],["Enriched Diamond",2,1],["Steel Casing",1,1]]},
+{"name":"Basic Enriching Factory","icon":"mek_machine_lime","group":"Factories","row":1,"station":"Structures / Table / Down 16","cells":"ABACDCABA","amount":1,"parts":[["Redstone",4,1],["Basic Control Circuit",2,1],["Osmium Ingot",2,1],["Enrichment Chamber",1,1]]},
+{"name":"Advanced Enriching Factory","icon":"mek_machine_pink","group":"Factories","row":2,"station":"Structures / Table / Down 17","cells":"ABABCBABA","amount":1,"parts":[["Infused Alloy",4,1],["Advanced Control Circuit",4,1],["Basic Enriching Factory",1,1]]},
+{"name":"Elite Enriching Factory","icon":"mek_machine_gray","group":"Factories","row":3,"station":"Structures / Table / Down 18","cells":"ABABCBABA","amount":1,"parts":[["Reinforced Alloy",4,1],["Advanced Control Circuit",4,1],["Advanced Enriching Factory",1,1]]},
+{"name":"Basic Crushing Factory","icon":"mek_machine_silver","group":"Factories","row":4,"station":"Structures / Table / Down 19","cells":"ABACDCABA","amount":1,"parts":[["Redstone",4,1],["Basic Control Circuit",2,1],["Osmium Ingot",2,1],["Crusher",1,1]]},
+{"name":"Advanced Crushing Factory","icon":"mek_machine_cyan","group":"Factories","row":5,"station":"Structures / Table / Down 20","cells":"ABABCBABA","amount":1,"parts":[["Infused Alloy",4,1],["Advanced Control Circuit",4,1],["Basic Crushing Factory",1,1]]},
+{"name":"Elite Crushing Factory","icon":"mek_machine_purple","group":"Factories","row":6,"station":"Structures / Table / Down 21","cells":"ABABCBABA","amount":1,"parts":[["Reinforced Alloy",4,1],["Advanced Control Circuit",4,1],["Advanced Crushing Factory",1,1]]},
+{"name":"Basic Smelting Factory","icon":"mek_machine_blue","group":"Factories","row":7,"station":"Structures / Table / Down 22","cells":"ABACDCABA","amount":1,"parts":[["Redstone",4,1],["Basic Control Circuit",2,1],["Osmium Ingot",2,1],["Energized Smelter",1,1]]},
+{"name":"Advanced Smelting Factory","icon":"mek_machine_brown","group":"Factories","row":8,"station":"Structures / Table / Down 23","cells":"ABABCBABA","amount":1,"parts":[["Infused Alloy",4,1],["Advanced Control Circuit",4,1],["Basic Smelting Factory",1,1]]},
+{"name":"Elite Smelting Factory","icon":"mek_machine_green","group":"Factories","row":9,"station":"Structures / Table / Up 24","cells":"ABABCBABA","amount":1,"parts":[["Reinforced Alloy",4,1],["Advanced Control Circuit",4,1],["Advanced Smelting Factory",1,1]]},
+{"name":"Builder","icon":"mek_gas_magenta","group":"Industry","row":1,"station":"Structures / Table / Up 17","cells":"ABACDCABA","amount":1,"parts":[["Substrate",4,1],["Advanced Control Circuit",2,1],["Piston",2,1],["Steel Casing",1,1]]},
+{"name":"Quarry Card","icon":"quarry_card","group":"Industry","row":2,"station":"Structures / Table / Up 15","cells":"AAABCBAAA","amount":1,"parts":[["Glass",6,1],["Redstone",2,1],["Basic Control Circuit",1,1]]},
+{"name":"Fission Reactor","icon":"mek_gas_orange","group":"Industry","row":3,"station":"Structures / Table / Up 18","cells":"ABACDCABA","amount":1,"parts":[["Reinforced Alloy",4,1],["Advanced Control Circuit",2,1],["Osmium Crystal",2,1],["Steel Casing",1,1]]},
+{"name":"Reactor Casing","icon":"mek_ore_magenta","group":"Industry","row":4,"station":"Structures / Table / Up 19","cells":"ABABCBABA","amount":6,"parts":[["Steel Ingot",4,1],["Glass",4,1],["Iron Ingot",1,1]]},
+{"name":"Uranium Ore","hint":"Look below Y40 in new terrain. Enrich one ore for two Fissile Fuel.","icon":"mek_ore_light_blue","group":"Industry","row":5,"station":"Structures / Table / Up 20","cells":"ABA......","amount":1,"parts":[["Osmium Dust",2,1],["Enriched Diamond",1,1]]},
+{"name":"Waste Barrel","icon":"mek_gas_light_blue","group":"Industry","row":6,"station":"Structures / Table / Up 16","cells":"AAAA.AABA","amount":1,"parts":[["Steel Ingot",7,1],["Basic Control Circuit",1,1]]},
+{"name":"MekaSuit Helmet","icon":"helmet","group":"Meka gear","row":1,"station":"Armor / Helmet","cells":"ABACDC.E.","amount":1,"parts":[["Reinforced Alloy",2,1],["Decay Core",1,1],["Osmium Crystal",2,1],["Diamond Helmet",1,1],["Basic Energy Cube",1,1]]},
+{"name":"MekaSuit Bodyarmor","icon":"chest","group":"Meka gear","row":2,"station":"Armor / Chestplate","cells":"ABA.C..D.","amount":1,"parts":[["Reinforced Alloy",2,1],["Decay Core",1,1],["Diamond Chestplate",1,1],["Advanced Energy Cube",1,1]]},
+{"name":"MekaSuit Leggings","icon":"legs","group":"Meka gear","row":3,"station":"Armor / Leggings","cells":"ABACDC.E.","amount":1,"parts":[["Reinforced Alloy",2,1],["Decay Core",1,1],["Substrate",2,1],["Diamond Leggings",1,1],["Basic Energy Cube",1,1]]},
+{"name":"MekaSuit Boots","icon":"boots","group":"Meka gear","row":4,"station":"Armor / Boots","cells":"ABACDC.E.","amount":1,"parts":[["Reinforced Alloy",2,1],["Decay Core",1,1],["Feather",2,1],["Diamond Boots",1,1],["Basic Energy Cube",1,1]]},
+{"name":"Meka Pickaxe","icon":"pick","group":"Meka gear","row":5,"station":"Tools and Weapons / Pickaxe","cells":"ABA.C..D.","amount":1,"parts":[["Reinforced Alloy",2,1],["Decay Core",1,1],["Diamond Pickaxe",1,1],["Advanced Energy Cube",1,1]]},
+{"name":"Meka Blade","icon":"blade","group":"Meka gear","row":6,"station":"Tools and Weapons / Sword","cells":"ABA.C..D.","amount":1,"parts":[["Reinforced Alloy",2,1],["Decay Core",1,1],["Diamond Sword",1,1],["Advanced Energy Cube",1,1]]},
+{"name":"Gravitational Modulating Unit","icon":"gravity_unit","group":"Meka gear","row":7,"station":"Armor / Chestplate / Up 1","cells":"ABACDCE.E","amount":1,"parts":[["Reinforced Alloy",2,1],["Star Core",1,1],["Decay Core",2,1],["Elite Energy Cube",1,1],["Substrate",2,1]]},
+{"name":"Cutting Board","icon":"k_board_top","group":"Food, tools","row":1,"station":"Food / Column 1","cells":"A..BB....","note":"Press L on it: dough, pasta, salads.","amount":1,"parts":[["Iron Ingot",1,1],["Wooden Planks",2,1]]},
+{"name":"Stove","icon":"k_stove_front","group":"Food, tools","row":2,"station":"Food / Column 1","cells":"AAAABA...","note":"Press L on it. Needs no fuel.","amount":1,"parts":[["Brick",5,1],["Furnace",1,1]]},
+{"name":"Cooking Pot","icon":"k_pot_side","group":"Food, tools","row":3,"station":"Food / Column 1","cells":"ABA.A....","note":"Put it on top of a stove.","amount":1,"parts":[["Iron Ingot",3,1],["Bowl",1,1]]},
+{"name":"Smeltery","icon":"k_smelter_lit","group":"Food, tools","row":4,"station":"Tools and Weapons / Pickaxe","cells":"AAAABAAAA","note":"Put it on lava. It casts tool parts.","amount":1,"parts":[["Brick",8,1],["Bucket",1,1]]},
+{"name":"Tool Forge","icon":"k_forge_side","group":"Food, tools","row":5,"station":"Tools and Weapons / Pickaxe","cells":"AAABBB...","note":"Joins tool parts. Mends tools.","amount":1,"parts":[["Iron Ingot",3,1],["Wooden Planks",3,1]]},
+{"name":"Rocket","icon":"b_rocket","group":"Beyond","row":1,"station":"Transport / Minecart","cells":".A.BCBDED","note":"Flies on Rocket Fuel.","amount":1,"parts":[["Glass",1,1],["Steel Casing",2,1],["Advanced Control Circuit",1,1],["Block of Steel",2,1],["Furnace",1,1]]},
+{"name":"Compact Coke Oven","icon":"workshop_white","group":"Beyond","row":2,"station":"Structures / Table / Up 1","cells":"ABABCBABA","note":"8 seconds, and one block small.","amount":1,"parts":[["Coke Oven Bricks",4,1],["Titanium",4,1],["Furnace",1,1]]},
+{"name":"Smeltery Bricks","icon":"mek_ore_blue","group":"Beyond","row":3,"station":"Structures / Table / Up 1","cells":"ABABCBABA","note":"26 of them make a Big Smeltery.","amount":9,"parts":[["Brick",4,1],["Gravel",4,1],["Steel Ingot",1,1]]},
+{"name":"Big Smeltery","icon":"workshop_red","group":"Beyond","row":4,"station":"Structures / Table / Up 1","cells":"ABABCBABA","note":"Metals melt into one tank and mix.","amount":1,"parts":[["Steel Ingot",4,1],["Infused Alloy",4,1],["Smeltery",1,1]]},
+{"name":"Rocket Fuel","icon":"b_rocket_fuel","group":"Beyond","row":5,"station":"Armor / Column 12 / Down 13","cells":"ABAACAADA","note":"One to the Moon, two to Mars.","amount":1,"parts":[["Bio Fuel",6,1],["Substrate",1,1],["Coal Coke",1,1],["Steel Ingot",1,1]]},
+{"name":"Elytra","group":"Beyond","row":6,"station":"Armor / Chestplate","cells":"ABAACAD.D","note":"Jump, then jump again to glide.","amount":1,"parts":[["Titanium",4,1],["Diamond",1,1],["Leather",1,1],["Feather",2,1]]},
+{"name":"Block of Titanium","icon":"mek_ore_lime","group":"Beyond","row":7,"station":"Decorations / Column 2 / Up 1","cells":"AAAAAAAAA","note":"It unpacks into nine again.","amount":1,"parts":[["Titanium",9,1]]},
+{"name":"Space Drill","icon":"workshop_purple","group":"Beyond","row":8,"station":"Armor / Column 12 / Down 12","cells":"ABACDCEAE","note":"Moon or Mars, a panel beside it.","amount":1,"parts":[["Steel Ingot",3,1],["Advanced Control Circuit",1,1],["Titanium",2,1],["Piston",1,1],["Osmium Crystal",2,1]]},
+{"name":"Big Torch","icon":"b_big_torch","group":"Beyond","row":9,"station":"Decorations / Column 2","cells":"ABAACA.C.","note":"No monsters appear around it.","amount":1,"parts":[["Torch",4,1],["Coal Coke",1,1],["Steel Ingot",2,1]]},
+{"name":"Blaze Rod","hint":"Use an Ember and a stick, or hunt Blazes in a Nether Fortress.","group":"Beyond","row":10,"station":"Decorations / Column 2","cells":"A..B.....","note":"No Nether needed.","amount":1,"parts":[["Ember",1,1],["Stick",1,1]]},
+{"name":"Titanium Helmet","icon":"titanium_helmet","group":"Beyond","row":11,"station":"Armor / Helmet","cells":"AAAA.A...","note":"Wear all four to run faster.","amount":1,"parts":[["Titanium",5,1]]},
+{"name":"Titanium Chestplate","icon":"titanium_chestplate","group":"Beyond","row":12,"station":"Armor / Chestplate","cells":"A.AAAAAAA","note":"Wear all four to run faster.","amount":1,"parts":[["Titanium",8,1]]},
+{"name":"Titanium Leggings","icon":"titanium_leggings","group":"Beyond","row":13,"station":"Armor / Leggings","cells":"AAAA.AA.A","note":"Wear all four to run faster.","amount":1,"parts":[["Titanium",7,1]]},
+{"name":"Titanium Boots","icon":"titanium_boots","group":"Beyond","row":14,"station":"Armor / Boots","cells":"A.AA.A...","note":"Wear all four to run faster.","amount":1,"parts":[["Titanium",4,1]]},
+{"name":"Mars Steel Helmet","icon":"mars_steel_helmet","group":"Beyond","row":15,"station":"Armor / Helmet","cells":"AAAA.A...","note":"Wear all four: fire cannot hurt you.","amount":1,"parts":[["Mars Steel",5,1]]},
+{"name":"Mars Steel Chestplate","icon":"mars_steel_chestplate","group":"Beyond","row":16,"station":"Armor / Chestplate","cells":"A.AAAAAAA","note":"Wear all four: fire cannot hurt you.","amount":1,"parts":[["Mars Steel",8,1]]},
+{"name":"Mars Steel Leggings","icon":"mars_steel_leggings","group":"Beyond","row":17,"station":"Armor / Leggings","cells":"AAAA.AA.A","note":"Wear all four: fire cannot hurt you.","amount":1,"parts":[["Mars Steel",7,1]]},
+{"name":"Mars Steel Boots","icon":"mars_steel_boots","group":"Beyond","row":18,"station":"Armor / Boots","cells":"A.AA.A...","note":"Wear all four: fire cannot hurt you.","amount":1,"parts":[["Mars Steel",4,1]]},
+{"name":"Crafting Table","hint":"Fill the four crafting slots in your inventory with wooden planks.","group":"Basics","row":1,"station":"Inventory / Structures","cells":"AA.AA....","amount":1,"parts":[["Wooden Planks",4,1]]},
+{"name":"Stick","hint":"Two planks, one above the other, make four sticks in your inventory.","group":"Basics","row":2,"station":"Inventory","cells":"A..A.....","amount":4,"parts":[["Wooden Planks",2,1]]},
+{"name":"Furnace","hint":"Use eight cobblestone around an empty centre.","group":"Basics","row":3,"station":"Structures","cells":"AAAA.AAAA","amount":1,"parts":[["Cobblestone",8,1]]},
+{"name":"Chest","hint":"Place eight wooden planks around an empty centre.","group":"Basics","row":4,"station":"Structures","cells":"AAAA.AAAA","amount":1,"parts":[["Wooden Planks",8,1]]},
+{"name":"Bucket","hint":"Make a V with three iron ingots. Use an empty bucket.","group":"Basics","row":5,"station":"Tools and Weapons","cells":"A.A.A....","amount":1,"parts":[["Iron Ingot",3,1]]},
+{"name":"Piston","hint":"Use 3 planks, 4 cobblestone, an iron ingot and redstone under Mechanisms.","group":"Basics","row":6,"station":"Mechanisms","cells":"AAABCBBDB","amount":1,"parts":[["Wooden Planks",3,1],["Cobblestone",4,1],["Iron Ingot",1,1],["Redstone",1,1]]},
+{"name":"Hopper","hint":"Make a hopper from one chest and five iron ingots under Mechanisms.","group":"Basics","row":7,"station":"Mechanisms","cells":"A.AABA.A.","amount":1,"parts":[["Iron Ingot",5,1],["Chest",1,1]]},
+{"name":"Dropper","hint":"Use seven cobblestone and one redstone under Mechanisms.","group":"Basics","row":8,"station":"Mechanisms","cells":"AAAA.AABA","amount":1,"parts":[["Cobblestone",7,1],["Redstone",1,1]]},
+{"name":"Diamond Pickaxe","hint":"Use three diamonds and two sticks in Tools and Weapons.","group":"Basics","row":9,"station":"Tools and Weapons / Pickaxe","cells":"AAA.B..B.","amount":1,"parts":[["Diamond",3,1],["Stick",2,1]]},
+{"name":"Diamond Sword","hint":"Use two diamonds and one stick in Tools and Weapons.","group":"Basics","row":10,"station":"Tools and Weapons / Sword","cells":"A..A..B..","amount":1,"parts":[["Diamond",2,1],["Stick",1,1]]},
+{"name":"Diamond Helmet","hint":"Use five diamonds. Cycle through the helmets in Armor.","group":"Basics","row":11,"station":"Armor / Helmet","cells":"AAAA.A...","amount":1,"parts":[["Diamond",5,1]]},
+{"name":"Diamond Chestplate","hint":"Use eight diamonds. Cycle through the chestplates in Armor.","group":"Basics","row":12,"station":"Armor / Chestplate","cells":"A.AAAAAAA","amount":1,"parts":[["Diamond",8,1]]},
+{"name":"Diamond Leggings","hint":"Use seven diamonds. Cycle through the leggings in Armor.","group":"Basics","row":13,"station":"Armor / Leggings","cells":"AAAA.AA.A","amount":1,"parts":[["Diamond",7,1]]},
+{"name":"Diamond Boots","hint":"Use four diamonds. Cycle through the boots in Armor.","group":"Basics","row":14,"station":"Armor / Boots","cells":"A.AA.A...","amount":1,"parts":[["Diamond",4,1]]},
+{"name":"Basic Control Circuit","hint":"Put two redstone on the left of the Infuser and one osmium ingot in the centre.","icon":"basic_circuit","group":"Processing","row":1,"machine":"Metallurgic Infuser","steps":"Smelt osmium ore. Put redstone on the left of the Infuser and osmium ingots in the centre. Each circuit uses 20 redstone points.","note":"Save your first two circuits for the Enrichment Chamber. Enriched Redstone makes four circuits.","amount":1,"parts":[["Osmium Ingot",1,1],["Redstone",2,1]],"diagram":{"powered":true,"labels":["Infuse","Input","Output"],"passes":[[{"item":"Redstone","count":2,"source":2},{"item":"Osmium Ingot","count":1,"source":1},{"item":"Basic Control Circuit","count":1,"source":0}]],"meters":[{"name":"Carbon","change":0,"source":0},{"name":"Redstone","change":-20,"source":2},{"name":"Diamond","change":0,"source":0}],"guideRuns":2}},
+{"name":"Bio Fuel","hint":"Crush one wheat into four Bio Fuel. Most other plants work too.","icon":"bio_fuel","group":"Processing","row":2,"machine":"Crusher","steps":"Wheat or a pumpkin gives 4 Bio Fuel. Carrots, potatoes, beetroot, cane, cactus, apples and saplings give 2.","note":"Melon slices, leaves and all seeds give 1. Save eight Bio Fuel for four Substrate.","amount":4,"parts":[["Wheat",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Wheat","count":1,"source":1},{"item":"Bio Fuel","count":4,"source":0}]],"meters":[],"guideRuns":2}},
+{"name":"Coal Coke","hint":"Bake coal in the centre of a Coke Oven. Move the coke to the left for steel.","icon":"coke","group":"Processing","row":3,"machine":"Coke Oven Bricks","steps":"Put up to 3 regular coal in the centre. Take the Coal Coke from the right after 90 seconds.","note":"For your first steel, move the coke to the left and put iron in the centre.","amount":1,"parts":[["Coal",1,1]],"diagram":{"powered":false,"labels":["Coke","Input","Output"],"passes":[[null,{"item":"Coal","count":1,"source":1},{"item":"Coal Coke","count":1,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Decay Core","hint":"A Waste Barrel turns one Nuclear Waste from the reactor into a core in 60 seconds.","icon":"core","group":"Processing","row":4,"machine":"Waste Barrel","steps":"Collect waste from a working reactor. Put it in the barrel or let storage supply it. Wait 60 seconds per core. Several barrels can run together.","note":"Save eight cores for the full suit, both Meka tools and the flight module.","amount":1,"parts":[["Nuclear Waste",1,1]],"diagram":{"powered":false,"labels":["","Waste","Core"],"passes":[[null,{"item":"Nuclear Waste","count":1,"source":1},{"item":"Decay Core","count":1,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Enriched Carbon","hint":"Enrich coal or charcoal for 80 carbon. That is enough for four steel ingots.","icon":"enriched_carbon","group":"Processing","row":5,"machine":"Enrichment Chamber","steps":"Put coal or charcoal in a powered Enrichment Chamber. Feed the result into the left slot of the Infuser for 80 carbon points.","note":"Making steel uses 10 points for each of two passes. One Enriched Carbon covers four steel.","amount":1,"parts":[["Coal",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Coal","count":1,"source":1},{"item":"Enriched Carbon","count":1,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Enriched Diamond","hint":"Run one diamond through a powered Enrichment Chamber.","icon":"enriched_diamond","group":"Processing","row":6,"machine":"Enrichment Chamber","steps":"Use a diamond in the centre of the chamber. An Enriched Diamond holds 80 infusion points. Store it for your next machine or use it in an Infuser.","note":"Keep two for the Crystallizer. Each spare diamond can reinforce four alloys after enrichment.","amount":1,"parts":[["Diamond",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Diamond","count":1,"source":1},{"item":"Enriched Diamond","count":1,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Enriched Iron","hint":"Infuse iron with carbon. Run it through the Infuser again to make Steel Dust.","icon":"enriched_iron","group":"Processing","row":7,"machine":"Metallurgic Infuser","steps":"Put coal on the left and iron in the centre. The first pass uses 10 carbon. Feed the result back through with more carbon for Steel Dust.","note":"Coal Coke supplies 40 carbon. Enriched Carbon supplies 80. Unused points stay in the Infuser.","amount":1,"parts":[["Iron Ingot",1,1],["Coal",1,1]],"diagram":{"powered":true,"labels":["Infuse","Input","Output"],"passes":[[{"item":"Coal","count":1,"source":2},{"item":"Iron Ingot","count":1,"source":1},{"item":"Enriched Iron","count":1,"source":0}]],"meters":[{"name":"Carbon","change":-10,"source":2},{"name":"Redstone","change":0,"source":0},{"name":"Diamond","change":0,"source":0}],"guideRuns":1}},
+{"name":"Enriched Redstone","hint":"Enrich redstone for 80 points. That is enough for four Basic Control Circuits.","icon":"enriched_redstone","group":"Processing","row":8,"machine":"Enrichment Chamber","steps":"Put redstone into a powered Enrichment Chamber. Feed the result into the left slot of the Infuser for 80 redstone points.","note":"Spend 10 points on iron for an Infused Alloy or 20 on osmium for a Basic Control Circuit.","amount":1,"parts":[["Redstone",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Redstone","count":1,"source":1},{"item":"Enriched Redstone","count":1,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Fissile Fuel","hint":"One uranium ore in the Enrichment Chamber makes two fuel. Each burns for 30 seconds.","icon":"fissile_fuel","group":"Processing","row":9,"machine":"Enrichment Chamber","steps":"Put Uranium Ore in the powered chamber. Feed Fissile Fuel into a cooled Fission Reactor. A reactor linked to storage can take it automatically.","note":"One fuel makes six waste. The full Meka kit takes eight, so one ore is enough.","amount":2,"parts":[["Uranium Ore",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Uranium Ore","count":1,"source":1},{"item":"Fissile Fuel","count":2,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Gold Clean Slurry","hint":"Wash gold slurry with 100 mB of water per item, then crystallize it.","icon":"gold_clean_slurry","group":"Processing","row":10,"machine":"Chemical Washer","steps":"Connect power and water. Put slurry in the centre. Move each clean slurry into a powered Crystallizer.","note":"A Sink or source beside the Washer supplies water. Five washes use 500 mB from a tank.","amount":1,"parts":[["Gold Slurry",1,1],["mB Water",100,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Gold Slurry","count":1,"source":1},{"item":"Gold Clean Slurry","count":1,"source":0}]],"meters":[{"name":"Water","change":-100,"source":2}],"guideRuns":5}},
+{"name":"Gold Clump","hint":"Purify gold ore with oxygen for three clumps. Crush each clump into dirty dust.","icon":"gold_clump","group":"Processing","row":11,"machine":"Purification Chamber","steps":"Supply power and oxygen. Put ore in the centre of the Purification Chamber. You can also use one shard to make one clump.","note":"Save two osmium clumps for Chemical Injection. Crush extra clumps into dirty dust.","amount":3,"parts":[["Gold Ore",1,1],["mB Oxygen",20,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Gold Ore","count":1,"source":1},{"item":"Gold Clump","count":3,"source":0}]],"meters":[{"name":"Oxygen","change":-20,"source":2}],"guideRuns":1}},
+{"name":"Gold Crystal","hint":"Use clean gold slurry in a Crystallizer. Chemical Injection turns it into a shard.","icon":"gold_crystal","group":"Processing","row":12,"machine":"Crystallizer","steps":"Put clean slurry in the Crystallizer. Each crystal makes one shard in Chemical Injection. Feed shards to Purification for clumps.","note":"Keep two osmium crystals each for the reactor, the helmet and a Space Drill. Process the rest for ingots.","amount":1,"parts":[["Gold Clean Slurry",1,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Gold Clean Slurry","count":1,"source":1},{"item":"Gold Crystal","count":1,"source":0}]],"meters":[],"guideRuns":5}},
+{"name":"Gold Dirty Dust","hint":"Crush gold clumps. Clean dirty dust in an Enrichment Chamber before smelting.","icon":"gold_dirty_dust","group":"Processing","row":13,"machine":"Crusher","steps":"Put a clump in the centre of the Crusher. Run the dirty dust through an Enrichment Chamber. Smelt the clean dust for an ingot.","note":"Raw ore determines your yield. Keep every piece together through the later machines.","amount":1,"parts":[["Gold Clump",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Gold Clump","count":1,"source":1},{"item":"Gold Dirty Dust","count":1,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Gold Dust","hint":"Enrich one gold ore for two dust, or crush a gold ingot for one dust.","icon":"gold_dust","group":"Processing","row":14,"machine":"Enrichment Chamber","steps":"Mine gold with an iron pickaxe or better. Put the ore in the centre of the chamber. Keep at least 1 dust for an Energy Upgrade.","note":"Out of ore? Crush a gold ingot for 1 Gold Dust.","amount":2,"parts":[["Gold Ore",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Gold Ore","count":1,"source":1},{"item":"Gold Dust","count":2,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Gold Shard","hint":"Use Chemical Injection with hydrogen. Send the shards to Purification.","icon":"gold_shard","group":"Processing","row":15,"machine":"Chemical Injection","steps":"Connect power and hydrogen. Put ore in the centre of Chemical Injection for four shards. A crystal makes one shard here instead.","note":"Keep two osmium shards for Dissolution. Feed the rest to Purification with oxygen.","amount":4,"parts":[["Gold Ore",1,1],["mB Hydrogen",40,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Gold Ore","count":1,"source":1},{"item":"Gold Shard","count":4,"source":0}]],"meters":[{"name":"Hydrogen","change":-40,"source":2}],"guideRuns":1}},
+{"name":"Gold Slurry","hint":"Dissolve gold ore with both gases from a Separator. One ore yields five slurry.","icon":"gold_slurry","group":"Processing","row":16,"machine":"Dissolution Chamber","steps":"Run a Separator on water and power. Connect both gases to Dissolution and put ore in its centre. Send all five slurry to the Chemical Washer.","note":"One ore needs 80 mB hydrogen and 40 mB oxygen. A Universal Pipe carries both gases.","amount":5,"parts":[["Gold Ore",1,1],["mB Hydrogen",80,1],["mB Oxygen",40,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Gold Ore","count":1,"source":1},{"item":"Gold Slurry","count":5,"source":0}]],"meters":[{"name":"Hydrogen","change":-80,"source":2},{"name":"Oxygen","change":-40,"source":3}],"guideRuns":1}},
+{"name":"mB Hydrogen","hint":"Give the Separator water and power. Send hydrogen through a Gas or Universal Pipe.","group":"Processing","row":17,"machine":"Electrolytic Separator","steps":"Power the Separator. Place a Sink or water source beside it or add a water bucket. Each 1 mB makes 2 mB hydrogen and 1 mB oxygen together.","note":"Pipe gas to a Gas Tank or controller. With a burner attached, start a job to request gas.","amount":2,"parts":[["mB Water",1,1]],"diagram":{"powered":true,"labels":["","Water","Bucket"],"passes":[[null,{"item":"Water Bucket","count":1,"source":1},{"item":"Bucket","count":1,"source":0}]],"meters":[{"name":"Water","change":-1,"source":1},{"name":"Hydrogen","change":2,"source":0},{"name":"Oxygen","change":1,"source":0}],"guideRuns":1}},
+{"name":"Infused Alloy","hint":"In an Infuser put redstone on the left, then an iron ingot in the centre.","icon":"infused_alloy","group":"Processing","row":18,"machine":"Metallurgic Infuser","steps":"Put redstone on the left, then iron in the centre. Each alloy uses 10 redstone points. Check your network chest for the result.","note":"An Enrichment Chamber turns one redstone into enough material for eight alloys.","amount":1,"parts":[["Iron Ingot",1,1],["Redstone",1,1]],"diagram":{"powered":true,"labels":["Infuse","Input","Output"],"passes":[[{"item":"Redstone","count":1,"source":2},{"item":"Iron Ingot","count":1,"source":1},{"item":"Infused Alloy","count":1,"source":0}]],"meters":[{"name":"Carbon","change":0,"source":0},{"name":"Redstone","change":-10,"source":2},{"name":"Diamond","change":0,"source":0}],"guideRuns":2}},
+{"name":"Iron Clean Slurry","hint":"Wash iron slurry with 100 mB of water per item, then crystallize it.","icon":"iron_clean_slurry","group":"Processing","row":19,"machine":"Chemical Washer","steps":"Connect power and water. Put slurry in the centre. Move each clean slurry into a powered Crystallizer.","note":"A Sink or source beside the Washer supplies water. Five washes use 500 mB from a tank.","amount":1,"parts":[["Iron Slurry",1,1],["mB Water",100,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Iron Slurry","count":1,"source":1},{"item":"Iron Clean Slurry","count":1,"source":0}]],"meters":[{"name":"Water","change":-100,"source":2}],"guideRuns":5}},
+{"name":"Iron Clump","hint":"Purify iron ore with oxygen for three clumps. Crush each clump into dirty dust.","icon":"iron_clump","group":"Processing","row":20,"machine":"Purification Chamber","steps":"Supply power and oxygen. Put ore in the centre of the Purification Chamber. You can also use one shard to make one clump.","note":"Save two osmium clumps for Chemical Injection. Crush extra clumps into dirty dust.","amount":3,"parts":[["Iron Ore",1,1],["mB Oxygen",20,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Iron Ore","count":1,"source":1},{"item":"Iron Clump","count":3,"source":0}]],"meters":[{"name":"Oxygen","change":-20,"source":2}],"guideRuns":1}},
+{"name":"Iron Crystal","hint":"Use clean iron slurry in a Crystallizer. Chemical Injection turns it into a shard.","icon":"iron_crystal","group":"Processing","row":21,"machine":"Crystallizer","steps":"Put clean slurry in the Crystallizer. Each crystal makes one shard in Chemical Injection. Feed shards to Purification for clumps.","note":"Keep two osmium crystals each for the reactor, the helmet and a Space Drill. Process the rest for ingots.","amount":1,"parts":[["Iron Clean Slurry",1,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Iron Clean Slurry","count":1,"source":1},{"item":"Iron Crystal","count":1,"source":0}]],"meters":[],"guideRuns":5}},
+{"name":"Iron Dirty Dust","hint":"Crush iron clumps. Clean dirty dust in an Enrichment Chamber before smelting.","icon":"iron_dirty_dust","group":"Processing","row":22,"machine":"Crusher","steps":"Put a clump in the centre of the Crusher. Run the dirty dust through an Enrichment Chamber. Smelt the clean dust for an ingot.","note":"Raw ore determines your yield. Keep every piece together through the later machines.","amount":1,"parts":[["Iron Clump",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Iron Clump","count":1,"source":1},{"item":"Iron Dirty Dust","count":1,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Iron Dust","hint":"Enrich iron ore for two dust. Smelt each dust to recover an iron ingot.","icon":"iron_dust","group":"Processing","row":23,"machine":"Enrichment Chamber","steps":"Put raw iron ore in a powered Enrichment Chamber for two dust. Smelt each dust in a furnace or Energized Smelter.","note":"A Crusher turns a spare iron ingot back into one dust. Enrichment also cleans dirty dust.","amount":2,"parts":[["Iron Ore",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Iron Ore","count":1,"source":1},{"item":"Iron Dust","count":2,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Iron Shard","hint":"Use Chemical Injection with hydrogen. Send the shards to Purification.","icon":"iron_shard","group":"Processing","row":24,"machine":"Chemical Injection","steps":"Connect power and hydrogen. Put ore in the centre of Chemical Injection for four shards. A crystal makes one shard here instead.","note":"Keep two osmium shards for Dissolution. Feed the rest to Purification with oxygen.","amount":4,"parts":[["Iron Ore",1,1],["mB Hydrogen",40,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Iron Ore","count":1,"source":1},{"item":"Iron Shard","count":4,"source":0}]],"meters":[{"name":"Hydrogen","change":-40,"source":2}],"guideRuns":1}},
+{"name":"Iron Slurry","hint":"Dissolve iron ore with both gases from a Separator. One ore yields five slurry.","icon":"iron_slurry","group":"Processing","row":25,"machine":"Dissolution Chamber","steps":"Run a Separator on water and power. Connect both gases to Dissolution and put ore in its centre. Send all five slurry to the Chemical Washer.","note":"One ore needs 80 mB hydrogen and 40 mB oxygen. A Universal Pipe carries both gases.","amount":5,"parts":[["Iron Ore",1,1],["mB Hydrogen",80,1],["mB Oxygen",40,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Iron Ore","count":1,"source":1},{"item":"Iron Slurry","count":5,"source":0}]],"meters":[{"name":"Hydrogen","change":-80,"source":2},{"name":"Oxygen","change":-40,"source":3}],"guideRuns":1}},
+{"name":"Nuclear Waste","hint":"Feed Fissile Fuel and water to a reactor. Move the waste to a Waste Barrel.","icon":"nuclear_waste","group":"Processing","row":26,"machine":"Fission Reactor","steps":"Form the shell. Add water before fuel. Cubes and machines take its power, 1,920,000 FE in 30 seconds. Send waste to a Waste Barrel.","note":"A water source in the core replaces the bucket. Collect the empty bucket on the left.","amount":6,"parts":[["Fissile Fuel",1,1],["mB Water",1000,1]],"diagram":{"powered":true,"labels":["Water","Fuel","Waste"],"passes":[[{"item":"Water Bucket","count":1,"source":2},{"item":"Fissile Fuel","count":1,"source":1},{"item":"Nuclear Waste","count":6,"source":0}]],"meters":[{"name":"Water","change":-1000,"source":2}],"guideRuns":1}},
+{"name":"Osmium Clean Slurry","hint":"Wash osmium slurry with 100 mB of water per item, then crystallize it.","icon":"osmium_clean_slurry","group":"Processing","row":27,"machine":"Chemical Washer","steps":"Connect power and water. Put slurry in the centre. Move each clean slurry into a powered Crystallizer.","note":"A Sink or source beside the Washer supplies water. Five washes use 500 mB from a tank.","amount":1,"parts":[["Osmium Slurry",1,1],["mB Water",100,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Osmium Slurry","count":1,"source":1},{"item":"Osmium Clean Slurry","count":1,"source":0}]],"meters":[{"name":"Water","change":-100,"source":2}],"guideRuns":5}},
+{"name":"Osmium Clump","hint":"Feed one osmium ore and oxygen to the Purification Chamber for three clumps.","icon":"osmium_clump","group":"Processing","row":28,"machine":"Purification Chamber","steps":"Supply power and oxygen. Put ore in the centre of the Purification Chamber. You can also use one shard to make one clump.","note":"Save two osmium clumps for Chemical Injection. Crush extra clumps into dirty dust.","amount":3,"parts":[["Osmium Ore",1,1],["mB Oxygen",20,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Osmium Ore","count":1,"source":1},{"item":"Osmium Clump","count":3,"source":0}]],"meters":[{"name":"Oxygen","change":-20,"source":2}],"guideRuns":1}},
+{"name":"Osmium Crystal","hint":"Dissolve osmium ore, wash its slurry with water, then crystallize the clean slurry.","icon":"osmium_crystal","group":"Processing","row":29,"machine":"Crystallizer","steps":"Put clean slurry in the Crystallizer. Each crystal makes one shard in Chemical Injection. Feed shards to Purification for clumps.","note":"Keep two osmium crystals each for the reactor, the helmet and a Space Drill. Process the rest for ingots.","amount":1,"parts":[["Osmium Clean Slurry",1,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Osmium Clean Slurry","count":1,"source":1},{"item":"Osmium Crystal","count":1,"source":0}]],"meters":[],"guideRuns":5}},
+{"name":"Osmium Dirty Dust","hint":"Crush osmium clumps. Clean dirty dust in an Enrichment Chamber before smelting.","icon":"osmium_dirty_dust","group":"Processing","row":30,"machine":"Crusher","steps":"Put a clump in the centre of the Crusher. Run the dirty dust through an Enrichment Chamber. Smelt the clean dust for an ingot.","note":"Raw ore determines your yield. Keep every piece together through the later machines.","amount":1,"parts":[["Osmium Clump",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Osmium Clump","count":1,"source":1},{"item":"Osmium Dirty Dust","count":1,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Osmium Dust","hint":"Enrich one osmium ore for two dust, or crush one osmium ingot for one dust.","icon":"osmium_dust","group":"Processing","row":31,"machine":"Enrichment Chamber","steps":"Mine osmium below Y60 in fresh terrain. Put the raw ore in the centre of a powered chamber. Save the dust for upgrades or smelt it.","note":"If you already smelted your ore, a Crusher turns 1 osmium ingot back into 1 dust.","amount":2,"parts":[["Osmium Ore",1,1]],"diagram":{"powered":true,"labels":["Fuel","Input","Output"],"passes":[[null,{"item":"Osmium Ore","count":1,"source":1},{"item":"Osmium Dust","count":2,"source":0}]],"meters":[],"guideRuns":1}},
+{"name":"Osmium Shard","hint":"Run one osmium ore with hydrogen through Chemical Injection for four shards.","icon":"osmium_shard","group":"Processing","row":32,"machine":"Chemical Injection","steps":"Connect power and hydrogen. Put ore in the centre of Chemical Injection for four shards. A crystal makes one shard here instead.","note":"Keep two osmium shards for Dissolution. Feed the rest to Purification with oxygen.","amount":4,"parts":[["Osmium Ore",1,1],["mB Hydrogen",40,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Osmium Ore","count":1,"source":1},{"item":"Osmium Shard","count":4,"source":0}]],"meters":[{"name":"Hydrogen","change":-40,"source":2}],"guideRuns":1}},
+{"name":"Osmium Slurry","hint":"Dissolve osmium ore with both gases from a Separator. One ore yields five slurry.","icon":"osmium_slurry","group":"Processing","row":33,"machine":"Dissolution Chamber","steps":"Run a Separator on water and power. Connect both gases to Dissolution and put ore in its centre. Send all five slurry to the Chemical Washer.","note":"One ore needs 80 mB hydrogen and 40 mB oxygen. A Universal Pipe carries both gases.","amount":5,"parts":[["Osmium Ore",1,1],["mB Hydrogen",80,1],["mB Oxygen",40,1]],"diagram":{"powered":true,"labels":["Filter","Input","Output"],"passes":[[null,{"item":"Osmium Ore","count":1,"source":1},{"item":"Osmium Slurry","count":5,"source":0}]],"meters":[{"name":"Hydrogen","change":-80,"source":2},{"name":"Oxygen","change":-40,"source":3}],"guideRuns":1}},
+{"name":"mB Oxygen","hint":"Power a Separator with water. Send oxygen through a Gas or Universal Pipe.","group":"Processing","row":34,"machine":"Electrolytic Separator","steps":"Power the Separator. Place a Sink or water source beside it or add a water bucket. Each 1 mB makes 2 mB hydrogen and 1 mB oxygen together.","note":"Pipe gas to a Gas Tank or controller. With a burner attached, start a job to request gas.","amount":1,"parts":[["mB Water",1,1]],"diagram":{"powered":true,"labels":["","Water","Bucket"],"passes":[[null,{"item":"Water Bucket","count":1,"source":1},{"item":"Bucket","count":1,"source":0}]],"meters":[{"name":"Water","change":-1,"source":1},{"name":"Hydrogen","change":2,"source":0},{"name":"Oxygen","change":1,"source":0}],"guideRuns":1}},
+{"name":"Reinforced Alloy","hint":"In the Infuser use 1 Enriched Diamond on the left for 4 Infused Alloys.","icon":"reinforced_alloy","group":"Processing","row":35,"machine":"Metallurgic Infuser","steps":"Infuse iron with redstone for the first alloy. Put an Enriched Diamond on the left, then the alloy in the centre. Each upgrade uses 20 points.","note":"Run a diamond through the Enrichment Chamber first. Its 80 points cover four alloys.","amount":1,"parts":[["Infused Alloy",1,1],["Enriched Diamond",1,4]],"diagram":{"powered":true,"labels":["Infuse","Input","Output"],"passes":[[{"item":"Enriched Diamond","count":1,"source":2},{"item":"Infused Alloy","count":1,"source":1},{"item":"Reinforced Alloy","count":1,"source":0}]],"meters":[{"name":"Carbon","change":0,"source":0},{"name":"Redstone","change":0,"source":0},{"name":"Diamond","change":-20,"source":2}],"guideRuns":1}},
+{"name":"Steel Dust","hint":"Infuse an iron ingot twice with carbon, or crush a steel ingot.","icon":"steel_dust","group":"Processing","row":36,"machine":"Metallurgic Infuser","steps":"Put Coal Coke on the left and iron in the centre. Put the resulting Enriched Iron back in the centre to make Steel Dust. Smelt it for steel.","note":"A Coal Coke gives 40 carbon. Each pass uses 10. The remaining points stay in the Infuser.","amount":1,"parts":[["Iron Ingot",1,1],["Coal Coke",1,2]],"diagram":{"powered":true,"labels":["Infuse","Input","Output"],"passes":[[{"item":"Coal Coke","count":1,"source":2},{"item":"Iron Ingot","count":1,"source":1},{"item":"Enriched Iron","count":1,"source":0}],[null,{"item":"Enriched Iron","count":1,"source":0},{"item":"Steel Dust","count":1,"source":0}]],"meters":[{"name":"Carbon","change":-20,"source":2},{"name":"Redstone","change":0,"source":0},{"name":"Diamond","change":0,"source":0}],"guideRuns":2}},
+{"name":"Steel Ingot","hint":"Bake up to 3 coal. Put the coke on the left and as many iron ingots in the centre.","icon":"steel_ingot","group":"Processing","row":37,"machine":"Coke Oven Bricks","steps":"Bake up to 3 coal for 90s. Move the coke from right to left. Add iron in the centre. Take your steel after 60s.","note":"A Compact Coke Oven needs 8 seconds a pass. For cheaper steel later, see Power / Carbon.","amount":1,"parts":[["Coal",1,1],["Iron Ingot",1,1]],"diagram":{"powered":false,"labels":["Coke","Input","Output"],"passes":[[null,{"item":"Coal","count":1,"source":1},{"item":"Coal Coke","count":1,"source":0}],[{"item":"Coal Coke","count":1,"source":0},{"item":"Iron Ingot","count":1,"source":2},{"item":"Steel Ingot","count":1,"source":0}]],"meters":[],"guideRuns":3}},
+{"name":"Substrate","hint":"Feed 2 Bio Fuel, 100 mB water and 100 mB hydrogen to the Reaction Chamber.","icon":"substrate","group":"Processing","row":38,"machine":"Pressurized Reaction Chamber","steps":"Put Bio Fuel in the centre. Connect power, water and hydrogen. Pipe out ethylene or burn it. The left slot is an optional filter.","note":"Out of Bio Fuel? Crush one wheat for four. If the gas tank fills, burn the ethylene.","amount":1,"parts":[["Bio Fuel",2,1],["mB Hydrogen",100,1],["mB Water",100,1]],"diagram":{"powered":true,"labels":["Filter","Bio Fuel","Substrate"],"passes":[[null,{"item":"Bio Fuel","count":2,"source":1},{"item":"Substrate","count":1,"source":0}]],"meters":[{"name":"Water","change":-100,"source":3},{"name":"Hydrogen","change":-100,"source":2},{"name":"Ethylene","change":100,"source":0}],"guideRuns":4}},
+{"name":"Wheat","hint":"Plant seeds on wet farmland and harvest when golden. A Garden Cloche grows it too.","group":"Processing","row":39,"machine":"Garden Cloche","steps":"Leave one plant in the centre with water beside it. Every farm crop grows, the Kitchen's too. So do cane, cactus and nether wart.","note":"Every harvest crushes into 4 Bio Fuel, except nether wart. Pauses at 64 of the crop or Bio Fuel in storage.","amount":1,"parts":[["Wheat Seeds",1,0],["mB Water",100,1]],"diagram":{"powered":true,"labels":["","Plant","Crop"],"passes":[[null,{"item":"Wheat Seeds","count":1,"source":1},{"item":"Wheat","count":1,"source":0}]],"meters":[{"name":"Water","change":-100,"source":2}],"guideRuns":2}},
+{"name":"Brick","hint":"Smelt a clay ball in a furnace. Dig for clay under shallow water."},
+{"name":"Cobblestone","hint":"Mine stone with a pickaxe. Keep eight cobblestone for each furnace."},
+{"name":"Wooden Planks","hint":"Turn a log into 4 planks in your inventory. Mix any of the six wood types."},
+{"name":"Iron Ingot","hint":"Smelt iron ore. An Enrichment Chamber makes two dust per ore for smelting.","source":"Furnace"},
+{"name":"Gold Ingot","hint":"Smelt gold ore or Gold Dust in a furnace."},
+{"name":"Redstone","hint":"Mine redstone ore deep underground with an iron pickaxe or better."},
+{"name":"Glass","hint":"Smelt sand in a furnace. Use full glass blocks for machines and pipes."},
+{"name":"Diamond","hint":"Mine diamond ore near bedrock with an iron pickaxe or better."},
+{"name":"Emerald","hint":"Trade with villagers or mine emerald ore in the mountains."},
+{"name":"Ender Pearl","hint":"Hunt Endermen at night, or on Mars."},
+{"name":"Feather","hint":"Collect feathers from chickens. Save two for MekaSuit Boots."},
+{"name":"Gravel","hint":"Dig it with a shovel, on beaches and in caves."},
+{"name":"Coal","hint":"Mine coal ore with a pickaxe. Use regular coal in the Coke Oven."},
+{"name":"Gold Ore","hint":"Mine gold ore deep underground with an iron pickaxe or better."},
+{"name":"Osmium Ore","hint":"Look below Y60 in fresh terrain. Enrich the ore for twice as much dust.","icon":"mek_ore_white"},
+{"name":"mB Water","hint":"Place a Sink or source beside the machine, a Fluid Pipe or a Universal Pipe.","source":"Sink"},
+{"name":"Water Bucket","hint":"Fill at a source. Take the bucket from the Separator's right or the reactor's left.","source":"Bucket"},
+{"name":"Iron Ore","hint":"Mine iron ore with a stone pickaxe or better. Enrich it to double your yield."},
+{"name":"Wheat Seeds","hint":"Break tall grass for seeds. One seed stays in the Cloche for every harvest."},
+{"name":"Leather","hint":"Cows and horses drop leather. Rabbit hide works too, four for one."},
+{"name":"String","hint":"Spiders drop string. Breaking a cobweb with a sword gives one."},
+{"name":"Bowl","hint":"Three planks in a V make four bowls."},
+{"name":"Torch","hint":"Craft it from a stick and coal or charcoal."},
+{"name":"Titanium","hint":"Fly to the Moon with a Rocket and mine the pale blue ore there.","icon":"b_titanium"},
+{"name":"Ember","hint":"Fly to Mars with a Rocket and mine the glowing ore there.","icon":"b_ember"},
+{"name":"Mars Steel","hint":"Mix two Steel, a Titanium and an Ember in a Smeltery. That makes two ingots.","icon":"mars_steel"},
+{"name":"Star Core","hint":"Mars: use 4 Ember at the blue light. Beat the Warden. Or try wrecks and vaults.","icon":"b_star_core"}
+]
+// END GENERATED CATALOGUE
+const get = id => document.getElementById(id)
+let here = 0
+let cumulative = false
+const stage = key => chapters.findIndex(row => row.key===key)
+const builder = stage('builder')
+// Both paths finish with the emptied Basic charger already paid for.
+// Upgrading it uses 12 Advanced Control Circuits and 48 Infuser jobs.
+const wirelessBudget = [32,12,7,0,5,0]
+const tiers = [
+  ['mek_gas_yellow','Basic','Reuse empty cube'],
+  ['mek_gas_lime','Advanced','4 Infused Alloys'],
+  ['mek_gas_pink','Elite','4 Reinforced Alloys'],
+  ['mek_gas_gray','Ultimate','4 Enriched Diamonds']
+]
+get('ultimate').src = art.mek_gas_gray
+get('tiers').innerHTML = tiers.map(([key,name,parts],i) =>
+    '<div><img src="'+art[key]+'" alt=""><b>'+(i+1)+' · '+name+'</b><span>'+parts+'</span></div>').join('')
+get('badge').src = art.basic_circuit
+get('infuse').src = art.mek_machine_yellow
+get('heat').src = art.heat
+get('control').src = art.controller
+for(const [id,key] of Object.entries({gridFace:'storage_grid',cableFace:'cable',driveFace:'drive',
+  diskFace:'disk',importFace:'importer',exportFace:'exporter',craftFace:'item_pipe',remoteFace:'wireless_grid'}))
+  get(id).src=art[key]
+const layers = ['CCCCCCCPC','CCCCWCCRC','CCCCWCCCC','CCCCCCCCC']
+get('layers').innerHTML = layers.map((layer,i) =>
+    '<div class="layer"><div class="grid">' + Array.from(layer,c => '<span class="'+c+'">'+c+'</span>').join('') +
+    '</div>'+['Floor','Second','Third','Roof'][i]+'</div>').join('')
+
+function showCost(){
+  const reached = key => here >= stage(key)
+  const include = cumulative && here>builder
+  get('quarry').hidden = !include
+  const ownCore = cumulative && here===stage('flight') && get('ownCore').checked
+  const mars = !ownCore && (cumulative ? reached('mars') : here===stage('mars'))
+  const sum = [0,0,0,0,0,0]
+  const tally = cumulative ? chapters.slice(0,here+1) : [chapters[here]]
+  for(const row of tally){
+    if(ownCore && row.key==='mars') continue
+    if(include && row.optional && !get('extra').checked) continue
+    row.budget.forEach((amount,i) => sum[i]+=amount)
+  }
+  const quarry = tally.some(row => row.optional) && (!include || get('extra').checked)
+  const wiring = cumulative && reached('pipes')
+  const gear = tally.some(row => row.key === 'gear')
+  const flight = chapters[here].key === 'flight'
+  const wireless = flight && get('wireless').checked
+  get('wiring').hidden = !wiring
+  get('bases').hidden = !gear
+  get('coreOption').hidden = !flight || !cumulative
+  get('wirelessOption').hidden = !flight
+  get('wirelessGuide').hidden = !wireless
+  get('wirelessCost').hidden = !wireless
+  get('options').hidden = !include && !wiring && !gear && !flight
+  // Both complete routes reuse one redstone in their Infuser. The
+  // Builder path reaches that saving during reactor construction.
+  if(cumulative && reached(quarry ? 'reactor' : 'flight')) --sum[2]
+  // A rocket uses 40 redstone points. On the Builder route the Infuser
+  // has 60 left over at the finish, so one fewer dust covers the flight.
+  if(cumulative && flight && quarry && mars) --sum[2]
+  if(wiring && !get('pipes').checked)
+    chapters[stage('pipes')].budget.forEach((amount,i)=>sum[i]-=amount)
+  if(gear && get('owned').checked) sum[4]-=29
+  const labels = ['Iron','Osmium','Redstone','Glass','Diamonds']
+  if(wireless){
+    wirelessBudget.forEach((amount,i) => sum[i]+=amount)
+    const added = labels.map((label,i) => wirelessBudget[i] ? wirelessBudget[i]+' '+label.toLowerCase() : '').filter(Boolean)
+    get('wirelessCost').textContent = 'Wireless upgrade included • '+added.join(' · ')+'. Reuse the Basic Cube from your first flight.'
+  }
+  get('stats').innerHTML = labels.map((label,i) =>
+    '<div class="stat"><strong>' + sum[i] + '</strong><span>' + label + '</span></div>').join('')
+  get('subset').textContent = here===0 ? 'Turn all three iron ingots into steel.' : sum[5] ? 'Turn ' + sum[5] + ' of the ' + sum[0] + ' iron ingots into steel.' : ''
+  const extras = []
+  if(cumulative){
+    const cobble = 12 + (reached('heat') ? 8 : 0) + (reached('power') ? 16 : 0) + (reached('split') ? 16 : 0) + (quarry ? 8 : 0) + (mars ? 8 : 0)
+    const planks = (reached('storage') ? 20 : 0) + (reached('split') ? 12 : 0) + (quarry ? 6 : 0)
+    extras.push('12 brick items', cobble+' cobblestone')
+    if(planks) extras.push(planks+' planks','1 gold ingot')
+    extras.push((reached('double') ? 10 : 6)+' coal for the oven')
+    if(reached('split')) extras.push((2 + (quarry?2:0) + (reached('gear')?1:0) + (reached('flight')?1:0) + (mars?6:0))+' wheat')
+    if(reached('triple')) extras.push(Math.min(3,here-stage('triple')+1)+' raw osmium ore')
+    if(reached('reactor')) extras.push('1 uranium ore for 2 fuel','2 water sources',get('pipes').checked?'save a pipe for the port':'1 Universal Pipe for the port')
+    if(reached('gear')){
+      if(!get('owned').checked) extras.push('3 sticks')
+      extras.push('2 feathers')
+    }
+    if(mars) extras.push('3 coal for rocket fuel','collect 4 Moon Cheese, 8 Titanium and 4 Ember on the trip')
+    if(reached('flight')) extras.push(ownCore ? 'your Star Core' : 'the Warden’s Star Core','power for the flight unit')
+  }else{
+    let also = chapters[here].extras
+    if(gear && get('owned').checked) also = also.replace(/ . 3 sticks$/,'')
+    extras.push(also)
+  }
+  const poweredSteel = cumulative ? Math.max(0,sum[5]-7) : reached('split') ? sum[5] : 0
+  if(poweredSteel) extras.push('enough carbon for '+poweredSteel+' steel (enrich '+Math.ceil(poweredSteel/4)+' coal)')
+  get('also').textContent = 'Also bring • ' + extras.join(' · ')
+  get('one').setAttribute('aria-pressed',String(!cumulative))
+  get('total').setAttribute('aria-pressed',String(cumulative))
+}
+function showChapter(i, scroll=true){
+  if(i<0 || i>=chapters.length) return
+  here=i
+  const row = chapters[i]
+  Array.from(get('path').children).forEach((el,k) => {
+    if(i===k)el.setAttribute('aria-current','step')
+    else el.removeAttribute('aria-current')
+  })
+  get('mobile').selectedIndex=i
+  get('icon').src=art[row.icon]
+  get('stage').textContent=(row.optional?'Bonus project':row.key==='mars'?'Beyond':'Journal '+row.quest)+'  •  '+row.tag
+  get('heading').textContent=row.title
+  get('intro').textContent=row.benefit
+  get('tasks').innerHTML=row.steps.map(t => '<li>'+t+'</li>').join('')
+  const names = {b_rocket:'Rocket',b_rocket_fuel:'Rocket Fuel',b_titanium:'Titanium',b_ember:'Ember',b_star_core:'Star Core',heat:'Heat Generator',controller:'Storage Controller',cable:'Storage Cable',mek_machine_yellow:'Metallurgic Infuser',coke:'Coal Coke',core:'Decay Core',basic_circuit:'Basic Control Circuit',advanced_circuit:'Advanced Control Circuit',osmium_clean_slurry:'Clean Osmium Slurry',osmium_dirty_dust:'Dirty Osmium Dust',helmet:'Helmet',chest:'Bodyarmor',legs:'Leggings',boots:'Boots',pick:'Meka Pickaxe',blade:'Meka Blade',gravity_unit:'Flight unit'}
+  get('samples').innerHTML = row.show.map(k =>
+    '<span><img alt="" src="'+art[k]+'">'+(names[k] || k.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()))+'</span>').join('')
+  get('save').textContent=row.reserve
+  get('diagram').hidden=row.key!=='reactor'
+  get('starter').hidden=row.key!=='power' && row.key!=='storage'
+  get('storageLab').hidden=row.key!=='storage'
+  get('cropGuide').hidden=row.key!=='split'
+  get('tip').textContent=row.tip
+  get('details').open=false
+  get('wirelessLimits').open=false
+  get('prev').disabled=i===0
+  get('next').textContent=i===chapters.length-1?'First step ↺':'Next step →'
+  get('branch').hidden=row.key!=='split'
+  if(row.key==='split') get('next').textContent='Go to purification →'
+  if(row.optional) get('next').textContent='Continue with quarry →'
+  showCost()
+  if(scroll && window.scrollY>50) window.scrollTo(0,0)
+}
+chapters.forEach((row,i) => {
+  const button=document.createElement('button')
+  const num=row.optional?'＋':String(i<builder?i+1:i).padStart(2,'0')
+  button.className=row.optional?'optional':''
+  button.innerHTML='<span class="index">'+num+'</span><img alt="" src="'+art[row.icon]+'"><b>'+row.title+'</b>'
+  button.onclick=()=>showChapter(i)
+  get('path').appendChild(button)
+  get('mobile').add(new Option(num+'  '+row.title+(row.optional?' (optional)':'')))
+})
+get('mobile').onchange=()=>showChapter(get('mobile').selectedIndex)
+get('branch').onclick=()=>showChapter(builder)
+get('prev').onclick=()=>showChapter(here===builder+1 && !get('extra').checked ? builder-1 : here-1)
+get('next').onclick=()=>{
+  if(here===builder)get('extra').checked=true
+  showChapter(here===builder-1 ? builder+1 : (here+1)%chapters.length)
+}
+get('total').onclick=()=>{cumulative=true;showCost()}
+get('one').onclick=()=>{cumulative=false;showCost()}
+for(const key of ['extra','pipes','owned','ownCore','wireless']) get(key).onchange=showCost
+// Each step starts at a matching card. Switching views preserves the route choices.
+const chapterProducts = {
+  oven:'Coke Oven Bricks', heat:'Heat Generator', storage:'Storage Controller', power:'Metallurgic Infuser',
+  double:'Enrichment Chamber', pipes:'Item Pipe', split:'Substrate', builder:'Builder',
+  triple:'Purification Chamber', quad:'Chemical Injection', quint:'Crystallizer',
+  reactor:'Fission Reactor', gear:'MekaSuit Helmet', mars:'Rocket', flight:'Gravitational Modulating Unit'
+}
+const entries = catalogue
+const index = new Map(entries.map(item=>[item.name,item]))
+const groupOf = item=>item.group || 'Materials'
+const groups = [...new Set(entries.map(groupOf))]
+const label = name=>name.replace(/^mB /,'')
+const norm = text=>text.toLowerCase().replace(/[^a-z0-9]+/g,'')
+const htmlText = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const iconFor = item=>item.icon ? '<img alt="" src="'+art[item.icon]+'">' : ''
+const plural = (n,what)=>n+' '+what+(n===1?'':what.endsWith('ch')?'es':'s')
+const aliases = {
+  'Gravitational Modulating Unit':'flight jetpack', 'Meka Blade':'sword',
+  'MekaSuit Bodyarmor':'chestplate', 'Configurator':'wrench', 'Builder':'quarry miner',
+  'Coke Oven Bricks':'coal coke furnace', 'Gas Tank':'chemical tank', 'Sink':'infinite water source', 'RF Energy Pipe':'power pipe',
+  'Universal Pipe':'all in one', 'Wireless Grid':'remote storage', 'Ultimate Energy Cube':'wireless charging',
+  'Garden Cloche':'automatic wheat farm greenhouse crops'
+}
+function matches(query, group){
+  const words = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
+  const exact = words.join('')
+  const found = []
+  for(const item of entries){
+    if(group && group!==groupOf(item))continue
+    const key=norm(label(item.name))
+    const description=key+' '+norm(groupOf(item))+' '+norm(aliases[item.name]||'')
+    const ingredients=(item.parts||[]).map(([k])=>norm(k))
+    if(item.machine)ingredients.push(norm(item.machine))
+    const rank=!words.length || key===exact || norm(item.name)===exact ? 0
+      : words.every(s=>key.includes(s)) ? 1
+      : words.every(s=>description.includes(s)) ? 2
+      : words.every(s=>description.includes(s)||ingredients.some(k=>k.includes(s))) ? 3 : -1
+    if(rank>=0)found.push({item,rank})
+  }
+  return found.sort((a,b)=>a.rank-b.rank).map(r=>r.item)
+}
+// Count only the shortfall. One portion of infusion material may cover several batches.
+function quote(item,want,have){
+  const batches=Math.max(0,Math.ceil((want-have)/item.amount))
+  const total=batches*item.amount
+  // A zero period marks a reusable input, such as a seed left in a Cloche.
+  const parts=item.parts.map(([key,n,runs])=>[key,n*(runs?Math.ceil(batches/runs):Math.min(1,batches))])
+  return {batches,total,parts}
+}
+function usesOf(key){
+  return entries.filter(row=>row.parts && row.parts.some(([input])=>input===key))
+}
+const idFor = item=>entries.indexOf(item)
+function inputMark(source){
+  return source?' data-input="'+source+'" data-letter="'+'ABC'[source-1]+'"':''
+}
+// The native layout uses one cycle. Opening a diagram link carries the
+// full shortfall to its material page, just like the shopping list.
+function machineMarkup(item,plan){
+  const {labels,passes,meters,powered}=item.diagram
+  const machine=index.get(item.machine)
+  const separator=item.machine==='Electrolytic Separator'
+  const reactor=item.machine==='Fission Reactor'
+  const power=!powered?'No power':reactor?'RF out':labels[0]==='Fuel'?'Fuel or RF':'RF in'
+  const head='<div class="machineHead"><button data-item="'+idFor(machine)+'">'+iconFor(machine)+
+    htmlText(machine.name)+'</button><span>One batch · '+(powered?'<img alt="" src="'+machineArt.bolt+'">':'')+
+    power+'</span></div>'
+  function cell(cls,body,source,target,count){
+    const link=target && target!==item.name
+    const tag=link?'button':'div'
+    const action=link?' data-item="'+idFor(index.get(target))+'" data-amount="'+count+'"':''
+    return '<'+tag+' class="'+cls+'"'+inputMark(source)+action+'>'+body+'</'+tag+'>'
+  }
+  function slot(part,pos){
+    const role=labels[pos]
+    if(!role)return ''
+    let title=role==='Fuel'||role==='Filter'?'Optional':role==='Infuse'?'Stored':'Empty'
+    let picture='–', target, source, count
+    if(part){
+      source=part.source
+      title=target=part.item
+      const supply=plan.parts[source-1]
+      count=supply && supply[0]===target?supply[1]:part.count*plan.batches
+      if(target==='Water Bucket'||target==='Bucket')count=1
+      picture=iconFor(index.get(target)) || (source?
+        '<span class="letter" data-letter="'+'ABC'[source-1]+'">'+'ABC'[source-1]+'</span>':'↩')
+      if(part.count>1)picture+='<b>×'+part.count+'</b>'
+    }
+    const cls='machineCell'+(!part?' empty':pos===2?' result':'')
+    return cell(cls,'<em>'+htmlText(role)+'</em><span class="well">'+picture+
+      '</span><span class="name">'+htmlText(title)+'</span>',source,target,count)
+  }
+  const rows=passes.map(([left,centre,right],i)=>{
+    const caption=separator?'Optional bucket refill':passes.length>1?'Pass '+(i+1):''
+    return '<div>'+(caption?'<small class="passTitle">'+caption+'</small>':'')+
+      '<div class="machineSlots'+(labels[0]?'':' pair')+'">'+slot(left,0)+slot(centre,1)+
+      '<span class="flowArrow" aria-hidden="true">→</span>'+slot(right,2)+'</div></div>'
+  }).join('')
+  const measures=meters.map(({name,change,source})=>{
+    const kind=name[0]
+    const unit='CRD'.includes(kind)?' pts':' mB'
+    const amount=change?(change>0?'+':'−')+Math.abs(change)+unit:'Unused'
+    const flow=change?(change>0?'out':'in'):'idle'
+    const [target,count]=source?plan.parts[source-1]:separator?['mB '+name,plan.batches*change]:[]
+    return cell('meterRow '+flow,'<span>'+name+'</span><img alt="" src="'+machineArt[change?kind:'off']+
+      '"><b>'+amount+'</b>',source,target,count)
+  }).join('')
+  const note=separator?'One bucket holds 1,000 mB. A Sink or water source beside the machine also works.':
+    item.machine==='Garden Cloche'?'The seed stays planted. Each 30-second harvest costs 4,800 FE.':
+    labels[0]==='Filter'?'Leave Filter empty for manual use. A sample there pulls matching items from storage.':
+    labels[0]==='Fuel'?'Leave Fuel empty when connected to power.':
+    reactor?'A water source can replace the bucket. Collect the empty bucket on the left.':''
+  return head+'<div class="passes">'+rows+'</div>'+(measures?'<div class="meterRows">'+measures+'</div>':'')+
+    (note?'<p class="machineHint">'+note+'</p>':'')
+}
+let current, lastChapter
+let trail = []
+function setRecipe(item,want=1,have=0){
+  current=item
+  get('want').max=get('have').max=Math.max(want,9999)
+  const unit=item.name.startsWith('mB ')?' (mB)':''
+  get('wantLabel').textContent='Want'+unit
+  get('haveLabel').textContent='Have'+unit
+  get('want').value=want
+  get('have').value=have
+  const name=label(item.name)
+  const product=get('product')
+  product.hidden=!item.icon
+  product.innerHTML=iconFor(item)
+  get('recipeName').textContent=name
+  const location=item.parts ? 'Quick Craft · '+item.group+' · Row '+item.row : 'Material'
+  get('location').textContent=location
+  const back=get('trail')
+  back.hidden=!trail.length
+  if(trail.length)back.textContent='← '+label(trail[trail.length-1].item.name)
+  const craft='Choose Quick Craft, open the card and press Square to craft anywhere. Within eight blocks of the controller, Quick Craft uses your bag first, then storage.'
+  get('recipeHelp').textContent=item.steps || [item.hint,item.cells && craft,item.shapeless && 'Any ingredient order works.'].filter(Boolean).join(' ')
+  get('quantities').hidden=!item.parts
+  get('plan').hidden=!item.parts
+  get('machineView').hidden=!item.diagram
+  const goal=get('guideGoal')
+  goal.hidden=!item.diagram || item.diagram.guideRuns<=1
+  if(!goal.hidden)goal.textContent='Use journal example · '+(item.diagram.guideRuns*item.amount)+' '+item.name
+  if(item.parts)showQuote()
+  const link=item.diagram?'':item.source
+  get('place').innerHTML=link?'<button class="linkrow" data-item="'+idFor(index.get(link))+'">'+
+    iconFor(index.get(link))+'Make '+htmlText(link)+'</button>':''
+  get('locator').hidden=!(item.station || item.machine)
+  get('locator').textContent=item.machine ? 'From Workshop press Left for Processing. Open '+name+' with Cross.'
+    : item.station ? 'Minecraft menu · '+item.station : ''
+  get('tipbox').hidden=!item.note
+  get('tipbox').textContent=item.note||''
+  const used=usesOf(item.name)
+  const made=entries.filter(other=>other.machine===item.name)
+  const uses=get('uses')
+  uses.hidden=!(used.length || made.length)
+  const chips=(title,rows)=>!rows.length?'':'<h3>'+title+'</h3><div class="chips">'+rows.map(row=>
+    '<button data-item="'+idFor(row)+'">'+iconFor(row)+htmlText(row.name)+'</button>').join('')+'</div>'
+  uses.innerHTML=chips('Make here',made)+chips('Used in '+plural(used.length,'recipe'),used)
+  for(const button of get('results').children) {
+    if(Number(button.dataset.item)===idFor(item))button.setAttribute('aria-current','true')
+    else button.removeAttribute('aria-current')
+  }
+}
+function quantity(id){
+  const input=get(id)
+  return Math.max(+input.min,Math.min(+input.max,Math.trunc(Number(input.value)||0)))
+}
+function showQuote(){
+  const item=current, want=quantity('want'), have=quantity('have')
+  const {batches,total,parts}=quote(item,want,have)
+  const spare=total+have-want
+  const unit=item.name.startsWith('mB ')?' mB':''
+  get('yield').textContent=!batches?'You already have enough.':
+    plural(batches,'batch')+' → '+total+unit+' made'+(spare?' · '+spare+unit+' spare':'')
+  if(item.diagram){
+    get('machineView').innerHTML=machineMarkup(item,{batches,parts})
+    for(const meter of item.diagram.meters)
+      if(batches && meter.change>0 && 'mB '+meter.name!==item.name)
+        get('yield').textContent+=' · +'+batches*meter.change+' mB '+meter.name
+  }
+  const matrix=get('matrix')
+  const pattern=item.cells && !item.shapeless
+  matrix.hidden=!pattern
+  const compact=pattern && [2,5,6,7,8].every(i=>item.cells[i]==='.')
+  matrix.className=compact?'tiny':''
+  get('plan').className=pattern?'withPattern':''
+  if(pattern){
+    const cells=Array.from(item.cells)
+    matrix.innerHTML=cells.map((letter,i)=>{
+      if(compact && (i%3===2 || i>=6))return ''
+      if(letter==='.')return '<span></span>'
+      return '<span data-letter="'+letter+'">'+letter+'</span>'
+    }).join('')
+  }
+  get('requirements').innerHTML=parts.map(([key,count],i)=>{
+    const letter='ABCDE'[i], units=key.startsWith('mB ')?' mB':' ×'
+    const badge=pattern||item.diagram?'<span class="letter" data-letter="'+letter+'">'+letter+'</span>':''
+    const part=index.get(key)
+    return '<button class="linkrow" data-item="'+idFor(part)+'" data-amount="'+count+'"'+(item.diagram?inputMark(i+1):'')+'>'+
+      badge+iconFor(part)+'<span><b>'+count+units+'</b> '+htmlText(label(key))+'</span></button>'
+  }).join('')
+}
+function openDetail(){
+  get('detail').focus({preventScroll:true})
+  const panel=get('detail')
+  if(panel.getBoundingClientRect().top<0 || panel.getBoundingClientRect().top>window.innerHeight/3)
+    panel.scrollIntoView({block:'start'})
+}
+function follow(event){
+  const target=event.target.closest('button[data-item]')
+  if(!target)return
+  trail.push({item:current,want:quantity('want'),have:quantity('have')})
+  if(trail.length>48)trail.shift()
+  setRecipe(entries[+target.dataset.item],+target.dataset.amount||1)
+  openDetail()
+}
+function filterRecipes(start){
+  const items=matches(get('search').value,get('group').value)
+  const initial=start && items.includes(index.get(start))?index.get(start):items[0]
+  trail=[]
+  get('nohits').hidden=!!items.length
+  get('lookup').hidden=!items.length
+  get('found').textContent=plural(items.length,'match')+(items.length?' · Choose an ingredient to see how to get it.':'')
+  const list=get('results')
+  list.innerHTML=items.map(row=>
+    '<button data-item="'+idFor(row)+'">'+iconFor(row)+'<span><b>'+htmlText(label(row.name))+
+    '</b><em>'+htmlText(groupOf(row))+'</em></span></button>').join('')
+  if(!initial)return
+  setRecipe(initial)
+  list.scrollTop=0
+  const selected=list.children[items.indexOf(initial)]
+  if(selected)list.scrollTop=Math.max(0,selected.offsetTop-list.children[0].offsetTop-30)
+}
+function showFinder(open){
+  get('route').hidden=open
+  get('finder').hidden=!open
+  get('routeFoot').hidden=open
+  get('finderFoot').hidden=!open
+  get('mode').textContent=open?'← Survival route':'Find a recipe →'
+  get('mode').setAttribute('aria-expanded',String(open))
+  get('viewTitle').textContent=open?'Recipe finder':'Survival route'
+  if(!open)return
+  if(lastChapter!==here){
+    lastChapter=here
+    get('search').value=get('group').value=''
+    filterRecipes(chapterProducts[chapters[here].key])
+  }
+  get('search').focus({preventScroll:true})
+}
+for(const group of groups)get('group').add(new Option(group,group))
+get('mode').onclick=()=>showFinder(get('finder').hidden)
+for(const [id,item] of [['openCloche','Garden Cloche'],['openWheat','Wheat']]){
+  get(id).onclick=()=>{
+    showFinder(true)
+    get('search').value=get('group').value=''
+    filterRecipes(item)
+    openDetail()
+  }
+}
+get('search').oninput=get('group').onchange=()=>filterRecipes()
+get('search').onkeydown=e=>{if(e.key==='Enter' && !get('lookup').hidden)openDetail()}
+get('clear').onclick=()=>{
+  get('search').value=get('group').value=''
+  filterRecipes()
+  get('search').focus()
+}
+get('results').onclick=e=>{
+  const row=e.target.closest('button[data-item]')
+  if(!row)return
+  trail=[]
+  setRecipe(entries[+row.dataset.item])
+  openDetail()
+}
+get('returnResults').onclick=()=>get('search').focus()
+get('trail').onclick=()=>{
+  const back=trail.pop()
+  if(!back)return
+  setRecipe(back.item,back.want,back.have)
+  openDetail()
+}
+for(const id of ['requirements','place','uses','machineView'])get(id).onclick=follow
+get('guideGoal').onclick=()=>{
+  get('want').value=current.diagram.guideRuns*current.amount
+  showQuote()
+}
+for(const id of ['want','have']){
+  get(id).oninput=showQuote
+  get(id).onchange=()=>{get(id).value=quantity(id);showQuote()}
+}
+showChapter(0,false)
+</script>
+</body>
+</html>

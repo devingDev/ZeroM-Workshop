@@ -1,0 +1,20 @@
+{
+ "names": ["ZmMek3", "ZmMekJ"],
+ "layoutPrefix": "ZmWks",
+ "document": "fourj.documents.FurnaceMenu",
+ "size": [260, 290],
+ "captions": true,
+ "elements": [
+  {"image": "bolt.png", "at": [14, 27]},
+  {"name": "FurnaceFire", "bar": "FJ_FurnaceFlame_Small", "off": "energy_off.png", "on": "energy_on.png", "at": [13, 42]},
+  {"name": "Fuel", "slots": [1, 1], "size": 34, "at": [54, 54]},
+  {"name": "Ingredient", "slots": [1, 1], "size": 34, "at": [-400, -400]},
+  {"name": "FurnaceArrow", "part": "fourj.ProgressBars.FJ_FurnaceArrow_Small", "at": [104, 60]},
+  {"name": "Result", "slots": [1, 1], "size": 42, "at": [-400, -400]},
+  {"name": "PowerRate", "label": "left", "width": 98, "at": [148, 64]},
+  {"image": "funnel.png", "at": [152, 106]},
+  {"name": "Filter", "slots": [4, 2], "size": 18, "at": [166, 96]},
+  {"name": "Ingredient_Label", "label": "left", "width": 210, "at": [30, 23]},
+  {"name": "Fuel_Label", "label": "left", "width": 120, "at": [30, 104]}
+ ]
+}

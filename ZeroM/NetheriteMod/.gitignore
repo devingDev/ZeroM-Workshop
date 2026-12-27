@@ -1,0 +1,3 @@
+# Mojang textures (from the official 1.16.5 client.jar, see DEV.md): keep local, don't publish
+assets/*.png
+include/icon_*.h

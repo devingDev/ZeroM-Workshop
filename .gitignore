@@ -1,0 +1,21 @@
+# Build results and local settings
+build/
+__pycache__/
+*.pyc
+*.suprx
+*.skprx
+*.velf
+*.self
+*.zip
+ZeroM-RE/out/
+ZeroM-RE/logs/
+ZeroM-RE/shots/
+ZeroM-RE/refs/
+ZeroM-RE/vita/
+ZeroM-RE/wiiu/
+ZeroM-RE/tools/.zeromdev_token
+ZeroM-RE/tools/.vita_host
+
+# Mojang's pictures: make them from your own copy of the game (ZeroM/tools/netherite_art.py)
+ZeroM/NetheriteMod/assets/*.png
+ZeroM/NetheriteMod/include/icon_*.h

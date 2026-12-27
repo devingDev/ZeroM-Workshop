@@ -1,0 +1,23 @@
+{
+ "names": ["ZmMek0", "ZmMek1", "ZmMek2", "ZmMek4", "ZmMekK"],
+ "layoutPrefix": "ZmWks",
+ "document": "fourj.documents.FurnaceMenu",
+ "size": [260, 290],
+ "captions": true,
+ "singleInput": ["ZmMekK"],
+ "gauges": {"ZmMek4": "CRD", "ZmMekK": "WHO"},
+ "gaugeTop": 139,
+ "elements": [
+  {"image": "bolt.png", "at": [14, 27]},
+  {"name": "FurnaceFire", "bar": "FJ_FurnaceFlame_Small", "off": "energy_off.png", "on": "energy_on.png", "at": [13, 42]},
+  {"name": "Fuel", "slots": [1, 1], "size": 34, "at": [40, 54]},
+  {"name": "Ingredient", "slots": [1, 1], "size": 34, "at": [90, 54]},
+  {"name": "FurnaceArrow", "part": "fourj.ProgressBars.FJ_FurnaceArrow_Small", "at": [134, 60]},
+  {"name": "Result", "slots": [1, 1], "size": 42, "at": [176, 52]},
+  {"name": "Upgrades", "slots": [1, 3], "size": 22, "at": [228, 22]},
+  {"image": "funnel.png", "at": [152, 106]},
+  {"name": "Filter", "slots": [4, 2], "size": 18, "at": [166, 96]},
+  {"name": "Ingredient_Label", "label": "left", "width": 182, "at": [30, 23]},
+  {"name": "Fuel_Label", "label": "left", "width": 120, "at": [30, 104]}
+ ]
+}
