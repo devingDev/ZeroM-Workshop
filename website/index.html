@@ -13,6 +13,7 @@
 <div class="controls"><button id="prev" aria-label="Previous screenshot">←</button><small>ON THE VITA</small><button id="next" aria-label="Next screenshot">→</button></div></figure></header>
 <section id="trailer" aria-labelledby="trailer-title">
 <div class="movie">
+<button type="button" id="play-film" hidden><img src="images/trailer.jpg" alt="" width="1280" height="720"><span>▶ Play on YouTube</span></button>
 <video controls playsinline preload="none" poster="images/trailer.jpg" width="1280" height="720" aria-label="Workshop cinematic trailer with on-screen subtitles" aria-describedby="film-note">
 <source src="workshop-93.mp4" type="video/mp4">
 <a href="workshop-93.mp4">Open the MP4 trailer</a>
@@ -22,12 +23,38 @@
 <h2 id="trailer-title">The house just needed a roof.</h2>
 <p>One oven turned into a factory. Then came the rocket. Somewhere along the way, the roof slipped down the list.</p>
 <p class="fine" id="film-note">The story was staged in a film engine with AI narration. The Vita screens at the end are real. Use the gallery above for gameplay.</p>
+<div class="actions"><a href="https://www.youtube.com/watch?v=Cq7ReO9WIxc">Watch on YouTube ↗</a><button type="button" id="local-film" hidden>Use local player</button></div>
 <details><summary>Film credits</summary>
 <p>Music by <a href="https://www.scottbuckley.com.au/">Scott Buckley</a> · “Born of the Sky” (shortened and edited), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Machine sounds from Mekanism © 2017–2023 Aidan C. Brady · <a href="LICENSE-Mekanism.txt">MIT License</a>.</p>
 <p>Unofficial fan project. Not approved by or affiliated with Mojang, Microsoft or Sony.</p></details>
 <a class="fine" href="workshop-93.mp4" download>Download the trailer · MP4, 23 MB ↓</a></div>
 </section>
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const movie = document.querySelector('.movie');
+  const video = movie.querySelector('video');
+  const play = document.getElementById('play-film');
+  const local = document.getElementById('local-film');
+  video.hidden = true;
+  play.hidden = local.hidden = false;
+  play.onclick = () => {
+    const frame = document.createElement('iframe');
+    frame.title = 'Workshop 93 cinematic trailer on YouTube';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/Cq7ReO9WIxc?autoplay=1&playsinline=1';
+    movie.replaceChildren(frame);
+    frame.focus();
+  };
+  local.onclick = () => {
+    movie.replaceChildren(video);
+    video.hidden = false;
+    local.hidden = true;
+    video.focus();
+  };
+}
+</script>
 <section class="tools"><div><small>PLAY ALONG</small><h2>Keep this open next to your Vita.</h2><p>Making four Grids but already own one? Set Want to 4 and Have to 1. Open the crafting table ingredient to see the twelve planks you still need.</p></div>
 <div class="links"><a href="planner.html#recipes">Find a recipe <span>186 items ↗</span></a><a href="planner.html">Plan a Survival run <span>15 steps ↗</span></a><a href="guide.html">Search the handbook <span>15 chapters ↗</span></a><a download href="planner.html">Save the offline planner <span>HTML ↓</span></a></div></section>
 <h2 id="start">Your first project</h2><p>In local Survival, stand somewhere safe and press <kbd>Square</kbd> then <kbd>Triangle</kbd> for Ideas. The world keeps running while you read.</p>

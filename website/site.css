@@ -1,7 +1,13 @@
 *{box-sizing:border-box}
 #trailer{display:grid;grid-template-columns:1.55fr 1fr;gap:4%;align-items:center;padding:36px 0 46px;border-top:1px solid var(--line);scroll-margin-top:16px}
 .movie{background:#070f11;padding:8px;border-radius:14px;min-width:0}
-.movie video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#000}
+.movie video,.movie iframe,#play-film,#play-film img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+#trailer [hidden]{display:none}
+#play-film{position:relative;padding:0}
+#play-film span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:12px 18px;border-radius:8px;background:#081315eb;color:white}
+#play-film:hover span{color:var(--amber)}
+#local-film{width:auto;height:auto;background:none;color:var(--mint);padding:0;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.film-copy .actions{margin:12px 0 18px}
 .film-copy h2{margin:12px 0}.film-copy details{font-size:14px;padding:12px 0}.film-copy summary{font-size:16px}.film-copy a{color:var(--mint)}
 @media(max-width:900px){#trailer{grid-template-columns:1fr;gap:20px;padding:26px 0 32px}.film-copy{grid-row:1}.movie{grid-row:2}}
 @media(max-width:560px){.actions .btn{width:100%;text-align:center}.actions{gap:16px 24px}.movie{padding:4px}}

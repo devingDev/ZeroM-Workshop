@@ -8,7 +8,7 @@
 
 ![Workshop’s in-game Ideas menu showing Raise a wall, Fire an oven and Grow lunch](ZeroM/docs/ideas.png)
 
-[Watch the cinematic trailer](https://psvita.xyz/projects/psvita/workshop/#trailer) · [Download MP4](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-93.mp4) · 1 min 12 sec. The trailer uses staged scenes with real Vita screens at the end. The gallery shows in-game captures.
+[Watch the cinematic trailer on YouTube](https://www.youtube.com/watch?v=Cq7ReO9WIxc) · [Download MP4](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-93.mp4) · 1 min 12 sec. The trailer uses staged scenes with real Vita screens at the end. The gallery shows in-game captures.
 
 Music by [Scott Buckley](https://www.scottbuckley.com.au/) · “Born of the Sky” (shortened and edited), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The narration is AI-generated.
 
