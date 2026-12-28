@@ -30,9 +30,9 @@ Local play on **EU 1.84 only** (`PCSB00560`). You need a Vita with taiHEN, ioPlu
 
 Have a minute? [Grow a tomato · 0:43](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/01-tomato.mp4) · [Stack an oven · 0:58](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/04-coke-oven.mp4) · [Fix a pipe · 0:59](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/07-pipez.mp4) · **[All ten Shorts and the illustrated build](FIRST-FACTORY.md)**
 
-[See all six building plans](website/images/lessons/factory-plan.png) · [Print the four-page field guide](website/Workshop-93-Field-Guide.pdf) · [Check off your first build](https://psvita.xyz/projects/psvita/workshop/factory.html)
+**[Download the interactive guidebook · 16.6 MB](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/ZeroM/docs/Workshop-93-Guidebook.zip)** · [See the six layouts](website/images/lessons/factory-plan.png) · [Print four pages](ZeroM/docs/Workshop-93-Field-Guide.pdf)
 
-The [video player](https://psvita.xyz/projects/psvita/workshop/learn.html) can pause after each chapter or repeat it while you play. The MP4 links above open the video files directly. If your browser downloads one, use the timestamps to find your place.
+Extract the guidebook on your computer and open **Start.html**. It has a six-step checklist, a recipe finder and a player that can pause after each chapter or repeat it. Choose **Zoom** to pause on a clear picture and magnify a slot or button. The pages work offline. Videos stream from GitHub when you play them. The MP4 links above may download the files directly.
 
 ## Try a wall you can undo
 

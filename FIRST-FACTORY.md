@@ -4,7 +4,7 @@
 
 [![The processing line beside a working reactor. The little line on the left is today’s project.](website/images/lessons/yard.png)](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4)
 
-[Watch the 9:59 guide](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4) · [Interactive checklist](https://psvita.xyz/projects/psvita/workshop/factory.html) · [See the six layouts](website/images/lessons/factory-plan.png) · [Printable PDF](website/Workshop-93-Field-Guide.pdf) · [Ten quick lessons](#ten-quick-lessons) · [Install Workshop 93](README.md#install-the-beta)
+[Watch the 9:59 guide](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4) · [Interactive guidebook · 16.6 MB](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/ZeroM/docs/Workshop-93-Guidebook.zip) · [See the six layouts](website/images/lessons/factory-plan.png) · [Printable PDF](ZeroM/docs/Workshop-93-Field-Guide.pdf) · [Ten quick lessons](#ten-quick-lessons) · [Install Workshop 93](README.md#install-the-beta)
 
 The video uses prepared supplies. In your own Survival world, gather one step at a time. Stop after the fourth job if you want to smelt the dust in a normal furnace.
 
@@ -15,7 +15,7 @@ The video uses prepared supplies. In your own Survival world, gather one step at
 
 [![Six layouts. Build a solid oven, put a Controller between the first machines, run red power pipes to the Chamber, send ore through the Item Pipe and stack the Smelter directly above the Chamber. Run blue cables from the back to storage.](website/images/lessons/factory-plan.png)](website/images/lessons/factory-plan.png)
 
-[Open the checklist to tap any block for its recipe.](https://psvita.xyz/projects/psvita/workshop/factory.html)
+[Download the guidebook](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/ZeroM/docs/Workshop-93-Guidebook.zip), extract it and open **Start.html**. Choose **First factory** and tap any block in a layout to find its recipe.
 
 </details>
 
@@ -119,7 +119,7 @@ These amounts use ordinary redstone and the Coke Oven for all **11 steel ingots*
 
 ## Ten quick lessons
 
-Each MP4 below covers one job in under a minute. You can also [watch with steps and captions](https://psvita.xyz/projects/psvita/workshop/learn.html#shorts).
+Each MP4 below covers one job in under a minute. To see the steps beside each video, choose **All ten Shorts** in the [guidebook](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/ZeroM/docs/Workshop-93-Guidebook.zip).
 
 | Try this | Check your screen | Read |
 | --- | --- | --- |

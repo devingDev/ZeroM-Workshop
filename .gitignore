@@ -7,6 +7,8 @@ __pycache__/
 *.velf
 *.self
 *.zip
+# The public guidebook contains static pages and artwork. Videos stream on demand.
+!/ZeroM/docs/Workshop-93-Guidebook.zip
 ZeroM-RE/out/
 ZeroM-RE/logs/
 ZeroM-RE/shots/

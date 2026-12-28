@@ -165,7 +165,9 @@
       li.append(a);steps.append(li);
     }
     node("control").hidden=isShort();
-    node("again").textContent=isShort()?"Replay short":"Replay chapter";
+    const replay=isShort()?"short":"chapter";
+    node("again").replaceChildren("Replay ",elm("span",replay));
+    node("again").setAttribute("aria-label","Replay "+replay);
     node("next").disabled=index===inMovie().length-1;
     node("next").setAttribute("aria-label",isShort()?"Next short":"Next chapter");
     if (!input.value) node("count").textContent=countLabel();
@@ -357,6 +359,67 @@
     cancelAnimationFrame(clockID);
     if(!film.paused) tick();
   }
+
+  // Keep the native player for playback. A single decoded frame lets people
+  // inspect the controls under the scrub bar and zoom wherever they tap.
+  function enableInspection() {
+    const view=node("detail"), area=node("viewPort"), canvas=node("freeze");
+    const open=node("inspect"), scale=node("enlarge");
+    if (typeof view.showModal!=="function" || !canvas.getContext("2d")) return;
+    let zoomed=false;
+    const available=()=>film.readyState>=2 && film.videoWidth>0 && !film.error;
+    const refresh=()=>open.disabled=!available() || film.seeking;
+    open.hidden=false;
+    for(const name of ["loadeddata","emptied","seeking","seeked","canplay","error"]) film.addEventListener(name,refresh);
+
+    function fit(x=.5,y=.5) {
+      if (!view.open) return;
+      // Measure before any space taken by scroll bars, including on desktop.
+      const ratio=Math.min(area.offsetWidth/canvas.width,area.offsetHeight/canvas.height);
+      const zoom=zoomed?(innerWidth<630?2.45:2):1;
+      canvas.style.width=Math.max(1,Math.floor(canvas.width*ratio*zoom))+"px";
+      canvas.style.height=Math.max(1,Math.floor(canvas.height*ratio*zoom))+"px";
+      area.scrollLeft=canvas.offsetWidth*x-area.clientWidth/2;
+      area.scrollTop=canvas.offsetHeight*y-area.clientHeight/2;
+      view.classList.toggle("enlarged",zoomed);
+      scale.textContent=zoomed?"Fit picture":"Zoom in";
+      node("frameHint").textContent=zoomed?"Scroll to move. Tap to fit.":"Tap a detail to zoom in";
+    }
+    function enlarge(x,y) {
+      zoomed=!zoomed;
+      fit(x,y);
+      if(zoomed)area.focus({preventScroll:true});
+    }
+    scale.addEventListener("click",()=>enlarge(.5,.5));
+    canvas.addEventListener("click",event=>{
+      const r=canvas.getBoundingClientRect();
+      enlarge((event.clientX-r.left)/r.width,(event.clientY-r.top)/r.height);
+    });
+    let oldFocus;
+    open.addEventListener("click",()=>{
+      if (!available() || film.seeking) return;
+      film.pause();
+      canvas.width=film.videoWidth;
+      canvas.height=film.videoHeight;
+      canvas.getContext("2d").drawImage(film,0,0);
+      const stamp=time(film.currentTime);
+      node("pictureLabel").textContent=stamp;
+      canvas.setAttribute("aria-label",current.item.title+" at "+stamp);
+      zoomed=false;
+      oldFocus=document.activeElement;
+      view.showModal();
+      fit();
+    });
+    node("return").addEventListener("click",()=>view.close());
+    node("resume").addEventListener("click",()=>{view.close();playNow()});
+    view.addEventListener("close",()=>{
+      canvas.width=canvas.height=1;
+      if(oldFocus===open && !open.disabled)open.focus({preventScroll:true});
+    });
+    window.addEventListener("resize",()=>fit());
+    window.addEventListener("hashchange",()=>{if(view.open)view.close()});
+  }
+  enableInspection();
 
   film.addEventListener("loadedmetadata",()=>{
     if(!current || film.readyState<1) return;
