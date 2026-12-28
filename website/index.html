@@ -11,14 +11,14 @@
   <meta property="og:site_name" content="PSVita.xyz">
   <meta property="og:url" content="https://psvita.xyz/projects/psvita/workshop/">
   <meta property="og:title" content="Workshop 93 • Modded Minecraft on PS Vita">
-  <meta property="og:description" content="A pack of five Survival mods for Minecraft on PS Vita. Watch 2:38 of real gameplay, from a Stone Wand to a flying MekaSuit. EU 1.84 beta.">
+  <meta property="og:description" content="A pack of five Survival mods for Minecraft on PS Vita. See real gameplay and follow two guides from a first tomato to MekaSuit flight. EU 1.84 beta.">
   <meta property="og:image" content="https://psvita.xyz/projects/psvita/workshop/images/workshop-93.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
   <meta property="og:image:alt" content="A player in a MekaSuit stands between a rocket and a reactor in Minecraft on PS Vita.">
-  <meta property="og:video" content="https://psvita.xyz/projects/psvita/workshop/workshop-gameplay.mp4">
-  <meta property="og:video:secure_url" content="https://psvita.xyz/projects/psvita/workshop/workshop-gameplay.mp4">
+  <meta property="og:video" content="https://psvita.xyz/projects/psvita/workshop/workshop-gameplay.mp4?v=93x1">
+  <meta property="og:video:secure_url" content="https://psvita.xyz/projects/psvita/workshop/workshop-gameplay.mp4?v=93x1">
   <meta property="og:video:type" content="video/mp4">
   <meta property="og:video:width" content="1280">
   <meta property="og:video:height" content="720">
@@ -28,8 +28,8 @@
   <meta name="twitter:title" content="Workshop 93 • Modded Minecraft on PS Vita">
   <meta name="twitter:description" content="Five local Survival mods. Watch the gameplay tour, choose a first project and get the EU 1.84 beta.">
   <link rel="icon" href="star.png">
-  <link rel="stylesheet" href="overview.css">
-  <script src="overview.js" defer></script>
+  <link rel="stylesheet" href="overview.css?v=93x1">
+  <script src="overview.js?v=93x1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#watch">Skip to gameplay</a>
@@ -37,7 +37,7 @@
   <a class="brand" href="#top"><img src="star.png" alt="" width="34" height="34"><span>Workshop <b>93</b></span></a>
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="menus" hidden>Menu <span aria-hidden="true">+</span></button>
   <div class="menus" id="menus">
-    <a href="#mods">Five mods</a><a href="#start">First build</a><a href="#install">Install</a>
+    <a class="learn-link" href="learn.html">Play along</a><a href="#mods">Five mods</a><a href="#start">First build</a><a href="#install">Install</a>
     <a href="guide.html">Handbook</a><a href="planner.html#recipes">Recipes</a>
     <a href="planner.html">Planner</a><a href="https://github.com/devingDev/ZeroM-Workshop">GitHub <span aria-hidden="true">↗</span></a>
   </div>
@@ -47,7 +47,7 @@
     <div>
       <p class="eyebrow"><span class="pixel"></span>ZeroM Workshop 93 <span class="divider"></span> Survival modpack</p>
       <h1>Modded Minecraft on <em>PS Vita</em></h1>
-      <p class="lead">Workshop 93 adds <strong>five Survival mods</strong> to your game. Build a wall in one tap, automate a factory and take a rocket to Mars for a part that lets your MekaSuit fly.</p>
+      <p class="lead">Workshop 93 adds <strong>five Survival mods</strong> to your game. Build a wall in one tap. Turn a wheat farm into a power station. Take a rocket to Mars and bring home the last part you need to fly.</p>
     </div>
     <div class="download">
       <a class="btn" href="https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1">Download Beta 1 <span aria-hidden="true">↗</span></a>
@@ -60,10 +60,10 @@
     <div class="theatre">
       <div class="screen" id="screen">
         <video id="film" controls playsinline preload="none" width="1280" height="720" poster="images/gameplay.jpg" aria-label="Workshop 93 gameplay tour" aria-describedby="movie-note">
-          <source src="workshop-gameplay.mp4" type="video/mp4">
+          <source src="workshop-gameplay.mp4?v=93x1" type="video/mp4">
           <track kind="captions" label="English" srclang="en" src="workshop-gameplay.en.vtt">
           <track kind="chapters" label="Chapters" srclang="en" src="workshop-gameplay.chapters.vtt">
-          <a href="workshop-gameplay.mp4">Open gameplay MP4</a>
+          <a href="workshop-gameplay.mp4?v=93x1">Open gameplay MP4</a>
         </video>
         <button id="begin" hidden aria-label="Play the 2:38 gameplay tour">
           <span class="watch-label"><span class="play" aria-hidden="true"></span> Watch gameplay <time>2:38</time></span>
@@ -72,38 +72,87 @@
       <div class="chapters">
         <div class="row"><h2>Jump to a topic</h2><span class="clipcount">2:38</span></div>
         <ol id="topics">
-          <li><a href="workshop-gameplay.mp4#t=0.000" data-jump="gameplay" data-time="0.000"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR4nGNgoBAwEqtQW0XpPzL/6p17ROtlAGm+/eAaCoYZyEiM5g17tjDs2H0QLubhag/mz+jsZmBiIAOUV3fA2UzEaADZtv/AcRQxGJ+RkPNPLQ1mMItey6BuboMid/PkEfwBqa2i9P/rydL/a/PNwDSID8IO7h7wAMTpAm0Vpf/1kVoMzJ9eMXhE2YNdQHTUaaso/V9V6/M/w1kdxWZc6hmx2bzv2G2Gww9/E2UrEyWa4S7QhoY2CJDkXwYGBhYYY8eygwx1W9+QpBkFEAosmgEAR5B7kel9eIkAAAAASUVORK5CYII="><span>Build and undo</span><time>0:00</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=15.567" data-jump="journal" data-time="15.567"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4nGNgoBAwggg5KaX/5Gh+9OweIwuME23BgyK59MQXvGIgNggwIStoa3EAY0IAWQ0TA4WABZlTVXOAKE3I6hhpHojn2haA+UZVCYQDkeIwwAZANuMDjJSGAROMA/Lbwz0+YAzzJ4hGxsjqhlE6YKAUAAAt+zr5ktJf1QAAAABJRU5ErkJggg=="><span>Ideas &amp; journal</span><time>0:15</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=27.167" data-jump="machines" data-time="27.167"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA40lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4wxepTwz4wP/vXxn+sXHA+UwwBjMzM4Zi3+4QMEYHyGqZcNkE0ri5dA0YYzOEoAHEAhZcEsg2g9gEXfD371+4ILJGmGZkbyCrZcIXiLgAwUDcjMXJuLzBguwsLRNLBqZfP/DaDk4D6F4ApW2Qs0CYkZMbL4aps/FNQnUBKG3DkichANMMNwCUq0gBty6dg7MBX89Pq6KCKPIAAAAASUVORK5CYII="><span>Steel &amp; machines</span><time>0:27</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=48.050" data-jump="pipes" data-time="48.050"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACCWlpeA14cPcWg4KyGsOCWbPgYizoigSERXAaYACVY2XjYJBWUGN4+uQJpgEg8OHtG7wu+P3rB8PTB7fAXmBioBAwjRrAwAJKkrBEAgplUFSBaGIBCyxtg1IYKIpAAEYTZQAyB5TCQIkEFM9EGwDzAihtgwA4hT0g3guMoOzMzMIGTlUggMwmBgAAiJdJ+8xqTj8AAAAASUVORK5CYII="><span>Pipez &amp; storage</span><time>0:48</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=66.667" data-jump="kitchen" data-time="66.667"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABDElEQVR4nGNgoBAwgohTE5z+g2glPT28iu9duoTCNyvYx8iCTwE6uHLlCYYYC4hYtukKg56SAAkOZ2C4dO8DwgsgcG2e3H8FLQUGTgU/hu8PNjHAADb+9W2TGLSSHoH1MsFlcCjGx0dxAbIrkBV/W8DBwCMkwcCepwfmP7j2AG47hgEwQzS98uA2Xcp7xMD3i43h0qsvDHotLCiaMbwAA8jONN+Uw6DkZcHgt06FgWjwoyru/7cTdv//v+gB09cM1P6vkJICpxV0wIRN8N62Ewybgu4wvG3YBeYrzJBgUJBhYyAJXJsn9/+EmcL/BQoi/0FsXOqY8BmiN0mOIf5EBWk2o7sCn+0EXUAXAADijXJW9fxr1QAAAABJRU5ErkJggg=="><span>Crops &amp; cooking</span><time>1:06</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=82.833" data-jump="tools" data-time="82.833"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAo0lEQVR4nGNgoBAwYhP0k+P5jy626dEXrGpZsGnemOAA5588fxnG/I/NIEZCLqjSF0aRa7v4FsUQFmwGICv4LcH5n/XFdwyDYICJAQ/wNBP972AoBDIEbDMIuElzo7iQiZDmA+ffMWw/9RqrV3F6wROLZqi3/oNcgNcLnkTajNUATxI1oxjgSYZmFJs709X/g2hCajFSqScJmrEBsBfIcvagAQD66FpAIZQeIQAAAABJRU5ErkJggg=="><span>Tool Forge</span><time>1:22</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=92.983" data-jump="extras" data-time="92.983"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqklEQVR4nGNgoBAwgogjK0r+k6PZJqKHkQXGUdMzIknzrUvnwDQLsmDRpUUoivr04sB0zCIDFPElcRfgbCZ8tqAbiA0wEVIAMgTZRrwG9EGdTApgQhdANqRqwgeCrmDCJggzRO7AMbgYzBAQhsUAigExiwxQQhtkSMYGL6yBihzlTOi2o0cZoZhhwqYIZgi2QEUXY8FlE8gQkH8JxQzcAHxxTZQByCFLVwAAffA7jLkcbPEAAAAASUVORK5CYII="><span>Extras &amp; shortcuts</span><time>1:32</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=105.967" data-jump="fission" data-time="105.967"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR4nGNgwAMEJJX/MxAATPg0B6eVETSECZ/m80f3MxAyhAmf5ntXTxNlCByAFCXXz/xv5BLxH8RW/nweTIP4IHFshjDhsln41hqwOIjG5xImfJrv8BgQNkQAi7NBGBnAxHB6RwCPIYQ0MxIKAxB4qxbCoKRtymBo7ciwdlYXw4fnd+H6KI4FgoaQpJkBiyEka0Y3hCzNyIaQrZlYAAAwKc0ElruP7wAAAABJRU5ErkJggg=="><span>Fission &amp; Decay Cores</span><time>1:45</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=117.950" data-jump="beyond" data-time="117.950"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAu0lEQVR4nGNgwAO8JBT+gzA+NSz4NLerqMK4/7e9eMCITR0TEZoZQGxcLmFioDbwklD4//HLdxS888BpMMbmCiZKLWTBJeHtF4nCr62rxqqOCZ/pSvUzwBgfYGKglRdA4F5jBgPZBmzdtBzOPnHmCnFe8CKQbLGpYUKWQE59uAB6qsTqhaycUgyx9zu2YDUQxYDKO7cZQJnGa8eW/1vXSqEo9N7BAJYDZSyCzgSB/0et/n9K0vsPovGpAwC9bVLLsEaxvAAAAABJRU5ErkJggg=="><span>Beyond • Moon &amp; Mars</span><time>1:57</time></a></li>
-          <li><a href="workshop-gameplay.mp4#t=140.383" data-jump="flight" data-time="140.383"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlElEQVR4nGNgGGjACGMISCr/J0Xjh+d3wXpZkAXX7ztIlOZAJ3s4mwVZYsmKrQznj+6nrxeYkAWFb60hqBFdDQshBYQACzLnrVoIVsPQxfG6ABng0wgDTOg24vMCNnkWZI5DzylwNL7FkiZAcc8f2AlxGTHRKIxmE7p3MFIiTABmGMw1cAPQ1GC4ABngSlTYDKAYAAAVOkCtYryA4QAAAABJRU5ErkJggg=="><span>MekaSuit flight</span><time>2:20</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=0.000" data-jump="gameplay" data-time="0.000"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR4nGNgoBAwEqtQW0XpPzL/6p17ROtlAGm+/eAaCoYZyEiM5g17tjDs2H0QLubhag/mz+jsZmBiIAOUV3fA2UzEaADZtv/AcRQxGJ+RkPNPLQ1mMItey6BuboMid/PkEfwBqa2i9P/rydL/a/PNwDSID8IO7h7wAMTpAm0Vpf/1kVoMzJ9eMXhE2YNdQHTUaaso/V9V6/M/w1kdxWZc6hmx2bzv2G2Gww9/E2UrEyWa4S7QhoY2CJDkXwYGBhYYY8eygwx1W9+QpBkFEAosmgEAR5B7kel9eIkAAAAASUVORK5CYII="><span>Build and undo</span><time>0:00</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=15.567" data-jump="journal" data-time="15.567"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4nGNgoBAwggg5KaX/5Gh+9OweIwuME23BgyK59MQXvGIgNggwIStoa3EAY0IAWQ0TA4WABZlTVXOAKE3I6hhpHojn2haA+UZVCYQDkeIwwAZANuMDjJSGAROMA/Lbwz0+YAzzJ4hGxsjqhlE6YKAUAAAt+zr5ktJf1QAAAABJRU5ErkJggg=="><span>Ideas &amp; journal</span><time>0:15</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=27.167" data-jump="machines" data-time="27.167"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA40lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4wxepTwz4wP/vXxn+sXHA+UwwBjMzM4Zi3+4QMEYHyGqZcNkE0ri5dA0YYzOEoAHEAhZcEsg2g9gEXfD371+4ILJGmGZkbyCrZcIXiLgAwUDcjMXJuLzBguwsLRNLBqZfP/DaDk4D6F4ApW2Qs0CYkZMbL4aps/FNQnUBKG3DkichANMMNwCUq0gBty6dg7MBX89Pq6KCKPIAAAAASUVORK5CYII="><span>Steel &amp; machines</span><time>0:27</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=48.050" data-jump="pipes" data-time="48.050"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACCWlpeA14cPcWg4KyGsOCWbPgYizoigSERXAaYACVY2XjYJBWUGN4+uQJpgEg8OHtG7wu+P3rB8PTB7fAXmBioBAwjRrAwAJKkrBEAgplUFSBaGIBCyxtg1IYKIpAAEYTZQAyB5TCQIkEFM9EGwDzAihtgwA4hT0g3guMoOzMzMIGTlUggMwmBgAAiJdJ+8xqTj8AAAAASUVORK5CYII="><span>Pipez &amp; storage</span><time>0:48</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=66.667" data-jump="kitchen" data-time="66.667"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABDElEQVR4nGNgoBAwgohTE5z+g2glPT28iu9duoTCNyvYx8iCTwE6uHLlCYYYC4hYtukKg56SAAkOZ2C4dO8DwgsgcG2e3H8FLQUGTgU/hu8PNjHAADb+9W2TGLSSHoH1MsFlcCjGx0dxAbIrkBV/W8DBwCMkwcCepwfmP7j2AG47hgEwQzS98uA2Xcp7xMD3i43h0qsvDHotLCiaMbwAA8jONN+Uw6DkZcHgt06FgWjwoyru/7cTdv//v+gB09cM1P6vkJICpxV0wIRN8N62Ewybgu4wvG3YBeYrzJBgUJBhYyAJXJsn9/+EmcL/BQoi/0FsXOqY8BmiN0mOIf5EBWk2o7sCn+0EXUAXAADijXJW9fxr1QAAAABJRU5ErkJggg=="><span>Crops &amp; cooking</span><time>1:06</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=82.833" data-jump="tools" data-time="82.833"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAo0lEQVR4nGNgoBAwYhP0k+P5jy626dEXrGpZsGnemOAA5588fxnG/I/NIEZCLqjSF0aRa7v4FsUQFmwGICv4LcH5n/XFdwyDYICJAQ/wNBP972AoBDIEbDMIuElzo7iQiZDmA+ffMWw/9RqrV3F6wROLZqi3/oNcgNcLnkTajNUATxI1oxjgSYZmFJs709X/g2hCajFSqScJmrEBsBfIcvagAQD66FpAIZQeIQAAAABJRU5ErkJggg=="><span>Tool Forge</span><time>1:22</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=92.983" data-jump="extras" data-time="92.983"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqklEQVR4nGNgoBAwgogjK0r+k6PZJqKHkQXGUdMzIknzrUvnwDQLsmDRpUUoivr04sB0zCIDFPElcRfgbCZ8tqAbiA0wEVIAMgTZRrwG9EGdTApgQhdANqRqwgeCrmDCJggzRO7AMbgYzBAQhsUAigExiwxQQhtkSMYGL6yBihzlTOi2o0cZoZhhwqYIZgi2QEUXY8FlE8gQkH8JxQzcAHxxTZQByCFLVwAAffA7jLkcbPEAAAAASUVORK5CYII="><span>Extras &amp; shortcuts</span><time>1:32</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=105.967" data-jump="fission" data-time="105.967"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR4nGNgwAMEJJX/MxAATPg0B6eVETSECZ/m80f3MxAyhAmf5ntXTxNlCByAFCXXz/xv5BLxH8RW/nweTIP4IHFshjDhsln41hqwOIjG5xImfJrv8BgQNkQAi7NBGBnAxHB6RwCPIYQ0MxIKAxB4qxbCoKRtymBo7ciwdlYXw4fnd+H6KI4FgoaQpJkBiyEka0Y3hCzNyIaQrZlYAAAwKc0ElruP7wAAAABJRU5ErkJggg=="><span>Fission &amp; Decay Cores</span><time>1:45</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=117.950" data-jump="beyond" data-time="117.950"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAu0lEQVR4nGNgwAO8JBT+gzA+NSz4NLerqMK4/7e9eMCITR0TEZoZQGxcLmFioDbwklD4//HLdxS888BpMMbmCiZKLWTBJeHtF4nCr62rxqqOCZ/pSvUzwBgfYGKglRdA4F5jBgPZBmzdtBzOPnHmCnFe8CKQbLGpYUKWQE59uAB6qsTqhaycUgyx9zu2YDUQxYDKO7cZQJnGa8eW/1vXSqEo9N7BAJYDZSyCzgSB/0et/n9K0vsPovGpAwC9bVLLsEaxvAAAAABJRU5ErkJggg=="><span>Beyond • Moon &amp; Mars</span><time>1:57</time></a></li>
+          <li><a href="workshop-gameplay.mp4?v=93x1#t=140.383" data-jump="flight" data-time="140.383"><img width="24" height="24" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlElEQVR4nGNgGGjACGMISCr/J0Xjh+d3wXpZkAXX7ztIlOZAJ3s4mwVZYsmKrQznj+6nrxeYkAWFb60hqBFdDQshBYQACzLnrVoIVsPQxfG6ABng0wgDTOg24vMCNnkWZI5DzylwNL7FkiZAcc8f2AlxGTHRKIxmE7p3MFIiTABmGMw1cAPQ1GC4ABngSlTYDKAYAAAVOkCtYryA4QAAAABJRU5ErkJggg=="><span>MekaSuit flight</span><time>2:20</time></a></li>
         </ol>
       </div>
     </div>
     <div class="about-film">
-      <span id="movie-note">In-game footage on Vita3K in a prepared Survival world with supplied gear.</span>
-      <span><a href="workshop-gameplay.mp4" download>MP4 · 41 MB</a> <a href="workshop-gameplay.en.vtt" download>Captions</a></span>
+      <span id="movie-note">Recorded in a prepared Survival world on Vita3K. <a href="#guides">Follow the builds step by step ↓</a></span>
+      <span><a href="workshop-gameplay.mp4?v=93x1" download>MP4 · 41 MB</a> <a href="workshop-gameplay.en.vtt" download>Captions</a></span>
     </div>
-    <p id="video-error" hidden>Playback stopped. <a href="workshop-gameplay.mp4" download>Download the video</a> or open the transcript below.</p>
+    <p id="video-error" hidden>Playback stopped. <a href="workshop-gameplay.mp4?v=93x1" download>Download the video</a> or open the transcript below.</p>
     <details class="transcript"><summary>Read the gameplay transcript</summary>
       <div class="words">
-        <p><a href="workshop-gameplay.mp4#t=0.000" data-jump="gameplay" data-time="0.000">0:00 · Workshop 93 in Survival</a>One tap of the wand lays three planks. Want them back? Crouch, tap the sky, and there&#x27;s your undo button. Workshop 93 adds five mods to Minecraft on the PlayStation Vita. You can earn powered flight, all in Survival.</p>
-        <p><a href="workshop-gameplay.mp4#t=15.567" data-jump="journal" data-time="15.567">0:15 · Ideas and the journal</a>For your first build, press Square, then Triangle. Pick an idea and jump straight to the recipe. The journal has 28 goals to guide you.</p>
-        <p><a href="workshop-gameplay.mp4#t=27.167" data-jump="machines" data-time="27.167">0:27 · Steel and machines</a>Here&#x27;s a shortcut. Use that same wand to finish a Coke Oven. Bake coal into coke, add iron ingots, and you&#x27;ve got steel for your first machines. See that one block of iron ore? The Enrichment Chamber turns it into two piles of dust. Smelt those, and you&#x27;ve doubled your iron.</p>
-        <p><a href="workshop-gameplay.mp4#t=48.050" data-jump="pipes" data-time="48.050">0:48 · Pipez and connected storage</a>Let&#x27;s automate it. There&#x27;s gold in this chest. Set the pipe to Pull from that side, and the chamber gets to work on its own. Two chests, one Grid. And within eight blocks of the Controller, Quick Craft can use the supplies you&#x27;ve put away.</p>
-        <p><a href="workshop-gameplay.mp4#t=66.667" data-jump="kitchen" data-time="66.667">1:06 · Kitchen crops and cooking</a>Fancy a change of pace? Kitchen adds 16 crops, four fruit trees and 41 recipes. Two tomatoes and a clove of garlic make the sauce. Add dough and cheese, and bake it on the stove. There&#x27;s your pizza. Four slices.</p>
-        <p><a href="workshop-gameplay.mp4#t=82.833" data-jump="tools" data-time="82.833">1:22 · Tool Forge</a>At the Tool Forge, try an Ember Steel head on an iron handle. The head smelts what you mine, and the handle brings it straight to you.</p>
-        <p><a href="workshop-gameplay.mp4#t=92.983" data-jump="extras" data-time="92.983">1:32 · Extras and shortcuts</a>Now hold Down as you mine. Six gold ingots in one go. Hold Select and tap L to find Extras. Turn on the minimap, or hold Left or Right to bring up the item wheel.</p>
-        <p><a href="workshop-gameplay.mp4#t=105.967" data-jump="fission" data-time="105.967">1:45 · Fission and Decay Cores</a>To fly in Survival, you&#x27;ll need two kinds of core. The first comes from your reactor. Feed nuclear waste into a Waste Barrel, and you get a Decay Core every minute.</p>
-        <p><a href="workshop-gameplay.mp4#t=117.950" data-jump="beyond" data-time="117.950">1:57 · Beyond the Moon and Mars</a>For a Star Core, we&#x27;re heading to Mars. First stop, the Moon. Mine eight Titanium for a heat shield. And right there, that&#x27;s Cheese Ore. Take four slices for the trip. Follow the blue beam and use four Ember at the altar. The Mars Warden always drops a Star Core.</p>
-        <p><a href="workshop-gameplay.mp4#t=140.383" data-jump="flight" data-time="140.383">2:20 · MekaSuit flight</a>Use those cores to build your flight unit. Charge it on an Energy Cube. Put on the full MekaSuit and double-tap Jump. Ready to try it? Three cobblestone and two sticks. That&#x27;s your first wand.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=0.000" data-jump="gameplay" data-time="0.000">0:00 · Workshop 93 in Survival</a>One tap of the wand lays three planks. Want them back? Crouch, tap the sky, and there&#x27;s your undo button. Workshop 93 adds five mods to Minecraft on the PlayStation Vita. You can earn powered flight, all in Survival.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=15.567" data-jump="journal" data-time="15.567">0:15 · Ideas and the journal</a>For your first build, press Square, then Triangle. Pick an idea and jump straight to the recipe. The journal has 28 goals to guide you.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=27.167" data-jump="machines" data-time="27.167">0:27 · Steel and machines</a>Here&#x27;s a shortcut. Use that same wand to finish a Coke Oven. Bake coal into coke, add iron ingots, and you&#x27;ve got steel for your first machines. See that one block of iron ore? The Enrichment Chamber turns it into two piles of dust. Smelt those, and you&#x27;ve doubled your iron.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=48.050" data-jump="pipes" data-time="48.050">0:48 · Pipez and connected storage</a>Let&#x27;s automate it. There&#x27;s gold in this chest. Set the pipe to Pull from that side, and the chamber gets to work on its own. Two chests, one Grid. And within eight blocks of the Controller, Quick Craft can use the supplies you&#x27;ve put away.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=66.667" data-jump="kitchen" data-time="66.667">1:06 · Kitchen crops and cooking</a>Fancy a change of pace? Kitchen adds 16 crops, four fruit trees and 41 recipes. Two tomatoes and a clove of garlic make the sauce. Add dough and cheese, and bake it on the stove. There&#x27;s your pizza. Four slices.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=82.833" data-jump="tools" data-time="82.833">1:22 · Tool Forge</a>At the Tool Forge, try an Ember Steel head on an iron handle. The head smelts what you mine, and the handle brings it straight to you.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=92.983" data-jump="extras" data-time="92.983">1:32 · Extras and shortcuts</a>Now hold Down as you mine. Six gold ingots in one go. Hold Select and tap L to find Extras. Turn on the minimap, or hold Left or Right to bring up the item wheel.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=105.967" data-jump="fission" data-time="105.967">1:45 · Fission and Decay Cores</a>To fly in Survival, you&#x27;ll need two kinds of core. The first comes from your reactor. Feed nuclear waste into a Waste Barrel, and you get a Decay Core every minute.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=117.950" data-jump="beyond" data-time="117.950">1:57 · Beyond the Moon and Mars</a>For a Star Core, we&#x27;re heading to Mars. First stop, the Moon. Mine eight Titanium for a heat shield. And right there, that&#x27;s Cheese Ore. Take four slices for the trip. Follow the blue beam and use four Ember at the altar. The Mars Warden always drops a Star Core.</p>
+        <p><a href="workshop-gameplay.mp4?v=93x1#t=140.383" data-jump="flight" data-time="140.383">2:20 · MekaSuit flight</a>Use those cores to build your flight unit. Charge it on an Energy Cube. Put on the full MekaSuit and double-tap Jump. Ready to try it? Three cobblestone and two sticks. That&#x27;s your first wand.</p>
       </div>
     </details>
+  </section>
+
+  <section class="section" id="guides" aria-labelledby="guides-title">
+    <p class="eyebrow"><span class="pixel"></span>Play along</p>
+    <h2 id="guides-title">What will you build first?</h2>
+    <p class="description">Try one small job or follow a whole build. Each guide has English captions and steps you can replay. Choose <strong>Pause here</strong> in the player to stop at the end of each chapter. Keep the <a href="Workshop-93-Field-Guide.pdf" download>four-page field guide (PDF)</a> beside your Vita as you play.</p>
+    <div class="editions">
+      <article>
+        <a class="still" href="learn.html#factory">
+          <img width="720" height="408" loading="lazy" src="images/lessons/yard.png" alt="A chest and a line of machines beside the lit reactor and Coke Oven.">
+          <span><i class="play" aria-hidden="true"></i> 9:59</span>
+        </a>
+        <div>
+          <p class="mod-tag">01 &nbsp; / &nbsp; Start here</p>
+          <h3><a href="learn.html#factory">Your First Factory</a></h3>
+          <p>Pick a tomato, make steel and wire up a machine. The test is simple. Can you put two gold ore in a chest and get four ingots out?</p>
+          <p class="paths"><a href="factory.html">Build checklist</a> <a href="learn.html#factory/oven">Coke Oven</a> <a href="learn.html#factory/pipe">Pipez</a> <a href="learn.html#factory/side">Machine sides</a> <a href="learn.html#factory/store">Storage</a></p>
+        </div>
+      </article>
+      <article>
+        <a class="still" href="learn.html#moon">
+          <img width="720" height="408" loading="lazy" src="images/lessons/farm.png" alt="A wooden path between two colourful rows of crops.">
+          <span><i class="play" aria-hidden="true"></i> 13:08</span>
+        </a>
+        <div>
+          <p class="mod-tag">02 &nbsp; / &nbsp; Go further</p>
+          <h3><a href="learn.html#moon">From Wheat to the Moon</a></h3>
+          <p>Save two wheat for pizza. Use the rest to make fuel for a rocket. You can fly to the Moon first or stay home and build a reactor.</p>
+          <p class="paths"><a href="learn.html#moon/wheat">Crop power</a> <a href="learn.html#moon/gases">Gases</a> <a href="learn.html#moon/layers">Reactor</a> <a href="learn.html#moon/ti">Titanium</a> <a href="learn.html#moon/unit">Flight</a></p>
+        </div>
+      </article>
+    </div>
+    <div id="shorts">
+      <div class="row"><h3>One job in under a minute</h3><a href="learn.html#shorts">All 10 Shorts →</a></div>
+      <div class="quick-lessons">
+        <!-- quick lessons -->
+        <a href="learn.html#shorts/01-tomato"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nGNgoDWwKlD6j0+eiZABchoC5NseMcMIr+0gwIJNU0DTC4YNdRIMeloyDAwzGMCGCJQ9YPjQpcCwIuMcI7J6RmTOCikpsGKQ5roZXxiaMnjANAiA2CBDQGDGp3eMOA3QE+NhUPKyAPPvbTuB4eRJ996gGMBEimYQyFMSYcjgE/qPNxbu4dCMDTAhc0C2E9J86dUX3AbcI1EzigEHvvwgWTOKATM+vWMEhTAhzSCLsMYCDKAbgq4ZHaCkAxhAjiZkgGwz1QAAGxJZkRaWCBAAAAAASUVORK5CYII="><span>Grow a tomato</span><time>0:43</time></a>
+        <a href="learn.html#shorts/02-minimap"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqklEQVR4nGNgoBAwgogjK0r+k6PZJqKHkQXGUdMzIknzrUvnwDQLsmDRpUUoivr04sB0zCIDFPElcRfgbCZ8tqAbiA0wEVIAMgTZRrwG9EGdTApgQhdANqRqwgeCrmDCJggzRO7AMbgYzBAQhsUAigExiwxQQhtkSMYGL6yBihzlTOi2o0cZoZhhwqYIZgi2QEUXY8FlE8gQkH8JxQzcAHxxTZQByCFLVwAAffA7jLkcbPEAAAAASUVORK5CYII="><span>Turn on the map</span><time>0:36</time></a>
+        <a href="learn.html#shorts/03-stone-wand"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR4nGNgoBAwEqtQW0XpPzL/6p17ROtlAGm+/eAaCoYZyEiM5g17tjDs2H0QLubhag/mz+jsZmBiIAOUV3fA2UzEaADZtv/AcRQxGJ+RkPNPLQ1mMItey6BuboMid/PkEfwBqa2i9P/rydL/a/PNwDSID8IO7h7wAMTpAm0Vpf/1kVoMzJ9eMXhE2YNdQHTUaaso/V9V6/M/w1kdxWZc6hmx2bzv2G2Gww9/E2UrEyWa4S7QhoY2CJDkXwYGBhYYY8eygwx1W9+QpBkFEAosmgEAR5B7kel9eIkAAAAASUVORK5CYII="><span>Try a Stone Wand</span><time>0:45</time></a>
+        <a href="learn.html#shorts/04-coke-oven"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB40lEQVR4nK1TPW8TQRB9+2U7ASokGiQshIhoUtDQRUKImo4fkJqGhjRRlApBAS2ipeU3QEFLQUVjJQUxCY5iI9ux93y+u91Fb+5iUUNetXszN/Pem1n1/slWWnMWxHxZ4mrbYVFWSAl4972P5/dvIqYEozS0AlrGAAooqoC3345hf80yGK2goZBXAcYrWK1x5hdS9Gye13Gl5J4VFdZbFj/Gc7nbUZYjpYQQE5RSCDHCaI0L9KeeDdG2RnKsVpjkhbAi1Obtbn36R9jtjRtwWmMZAj4cDLG/dQdkS8rszDM9Yvedzz0827yFjrUoQ5SYHcwWQmswrzWfTL3QpR8Ei9PUoc/lPphlIOVOk2OpJ8mnRvPEY90ZlCGJedTKbjyLqT5HSFGmdDkevHl8D76opCpVt4wWbdS89+UQuw+6DRMI5SoyD+g4i1dfj2B7w6lQpG5qdUZLkcPRuXQ4+D1bSalCxJWWQxkjTs6zmsHPiZfZM0CwCH/gsvxtGrsapTDOi5Ufl+PB0+51dIzBMkR8PBrh5cO7onXNGUkoQsS1thMJLz718PrRxmpmlC5vgTMlVYI7zr2gsSzCPeiPPU6bOL2hTxwjldjxogBXPzRluUh0nKCZ3JFlVZtM8HGR1cW0/tuDP338B16C4eZcAAAAAElFTkSuQmCC"><span>Build a Coke Oven</span><time>0:58</time></a>
+        <a href="learn.html#shorts/05-steel"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR4nGNgGGjASIwiYQml/8j8ty/uMRJlgDBUY1p+GYOysiKDuoYqw7atuxhmTeyCG8JIrEYQuHnjNsPdu/fBbJghLMRqBAGQ5gf3HzI8ffQArocFWTMpGlEMEMahGZtGaTkFhgsnD2G64MH9h3DbYHxsGq9eOAnmwwKRBaYA3XkwPi6NGC54/fwRhv9AYrg0ohjwFiKJklhevXyOVyMMMCJzkFMcIY3DCAAA0jB+lGMvKPEAAAAASUVORK5CYII="><span>Make steel</span><time>0:48</time></a>
+        <a href="learn.html#shorts/06-power"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4ElEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4g/79cwz4wF89Q4Z/bBxwPhOMwczMjKJwsqEMVja6WiZstoA05J5/gsHGBpiwCYI0wGxFZhNtwGRyXPD3718UF2BjY1PLgi1gcDkZZhiyWhZ8CokBLMjO0jKxBMczPgBOA0heAIcBKG2DnAXCjJzceDFMnY1vEqoLQGkbljwJAZhmuAGgXEUKuHUJkdwBTexTrjPbNSsAAAAASUVORK5CYII="><span>Get power</span><time>0:43</time></a>
+        <a href="learn.html#shorts/07-pipez"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZ0lEQVR4nGNgoBfYfe//fxAmWzMDJTYz4BFnItaQLVe/k++KLVe/o/gfmc1CjOZbV84w3L58Fq7RVYmRkSibtX69+N+38vD/zJoJpDtf69eL/4rHdlCmWWJS+4jRDAIUaQYBijRTAgBTXWcosuOn8QAAAABJRU5ErkJggg=="><span>Empty a chest</span><time>0:59</time></a>
+        <a href="learn.html#shorts/08-smelter"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5klEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4g9aL6wz4wP/vhgz/2DjgfCYYg5mZGUPxDHstrIYgq2XCZ1vGwWs4DSHKgBn2WmBDyDJgBtRmEI3PFUzIgYiuGZuB6GpZcAUiutORDSAYiBlY/I0rLFiQnaVlYsnA9MsQq0IYAKcBJC+AXQBK2yBngTAjJzdeDFNn45uE6gJQ2oYlT0IAphluAChXkQJuXToHZwMAX+hKOXc3rjsAAAAASUVORK5CYII="><span>Smelt gold dust</span><time>0:55</time></a>
+        <a href="learn.html#shorts/09-storage"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZ0lEQVR4nGNMSMv7z0ABYAERz549I0vzjSuXIAaAwAsSDfn16wfCBTDAN20NA8M5CPvTnBC8/DfTfMA0EwMygEoSzccwgAzACIoFUCCSEwbfvnwZDYMvwysMHj24R7JmeBiAchW5AABnBl/VfxK+KQAAAABJRU5ErkJggg=="><span>Link two chests</span><time>0:54</time></a>
+        <a href="learn.html#shorts/10-titanium"><img alt="" width="33" height="33" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAe0lEQVR4nGNgGAWM2ILA2ivmP6GgObptCVa9DCDNr778wok3H7vyH9kCJnTN61fNw2nryUu3GM6cv4IixkSJZhBggWk+snUxAz6ATTPcABDYcvwqAy7gY6kNZ+/ZugUlAJkYSADomlFccAaHE2FyIM3YACOMQVHcD20AAFsEVHAHr3A1AAAAAElFTkSuQmCC"><span>Mine titanium</span><time>0:50</time></a>
+        <!-- /quick lessons -->
+      </div>
+    </div>
   </section>
 
   <section class="section" id="mods" aria-labelledby="what">
@@ -115,37 +164,37 @@
         <div class="row"><div><div class="mod-tag">Machines &amp; power</div><h3>Mekanism</h3></div>
           <div class="icons"><img width="38" height="38" alt="" title="Coke Oven Bricks" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB40lEQVR4nK1TPW8TQRB9+2U7ASokGiQshIhoUtDQRUKImo4fkJqGhjRRlApBAS2ipeU3QEFLQUVjJQUxCY5iI9ux93y+u91Fb+5iUUNetXszN/Pem1n1/slWWnMWxHxZ4mrbYVFWSAl4972P5/dvIqYEozS0AlrGAAooqoC3345hf80yGK2goZBXAcYrWK1x5hdS9Gye13Gl5J4VFdZbFj/Gc7nbUZYjpYQQE5RSCDHCaI0L9KeeDdG2RnKsVpjkhbAi1Obtbn36R9jtjRtwWmMZAj4cDLG/dQdkS8rszDM9Yvedzz0827yFjrUoQ5SYHcwWQmswrzWfTL3QpR8Ei9PUoc/lPphlIOVOk2OpJ8mnRvPEY90ZlCGJedTKbjyLqT5HSFGmdDkevHl8D76opCpVt4wWbdS89+UQuw+6DRMI5SoyD+g4i1dfj2B7w6lQpG5qdUZLkcPRuXQ4+D1bSalCxJWWQxkjTs6zmsHPiZfZM0CwCH/gsvxtGrsapTDOi5Ufl+PB0+51dIzBMkR8PBrh5cO7onXNGUkoQsS1thMJLz718PrRxmpmlC5vgTMlVYI7zr2gsSzCPeiPPU6bOL2hTxwjldjxogBXPzRluUh0nKCZ3JFlVZtM8HGR1cW0/tuDP338B16C4eZcAAAAAElFTkSuQmCC"><img width="38" height="38" alt="" title="Steel Ingot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR4nGNgGGjASIwiYQml/8j8ty/uMRJlgDBUY1p+GYOysiKDuoYqw7atuxhmTeyCG8JIrEYQuHnjNsPdu/fBbJghLMRqBAGQ5gf3HzI8ffQArocFWTMpGlEMEMahGZtGaTkFhgsnD2G64MH9h3DbYHxsGq9eOAnmwwKRBaYA3XkwPi6NGC54/fwRhv9AYrg0ohjwFiKJklhevXyOVyMMMCJzkFMcIY3DCAAA0jB+lGMvKPEAAAAASUVORK5CYII="><img width="38" height="38" alt="" title="Enrichment Chamber" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA40lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4wxepTwz4wP/vXxn+sXHA+UwwBjMzM4Zi3+4QMEYHyGqZcNkE0ri5dA0YYzOEoAHEAhZcEsg2g9gEXfD371+4ILJGmGZkbyCrZcIXiLgAwUDcjMXJuLzBguwsLRNLBqZfP/DaDk4D6F4ApW2Qs0CYkZMbL4aps/FNQnUBKG3DkichANMMNwCUq0gBty6dg7MBX89Pq6KCKPIAAAAASUVORK5CYII="><img width="38" height="38" alt="" title="Fission Reactor" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAk0lEQVR4nGM0MLf+z0ABYAEReqaWZGk+smc7xAAQ+Pj+HUmav3z6iHABCIiomDOQAr6c24VqAAisndXFQAwITiuDs5nQJe8+m8ew4qAVXjYyYEIXOH17DkE2XgNIBUxD3wAWdIEI+2ME2TgNCEaKX5Jd8ObOSTA9K+Q6Xg1pazSxGwBL21HzpAjYCVGHYgAoV5ELAC9tNPDdaRHlAAAAAElFTkSuQmCC"></div></div>
         <p>Build a Coke Oven for steel. An Enrichment Chamber turns one iron ore into two piles of dust. Smelt both, then put the extra metal towards a quarry, a reactor and powered armour.</p>
-        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4#t=27.167" data-jump="machines" data-time="27.167" aria-label="Watch Steel at 0:27"><span class="play" aria-hidden="true"></span>Steel 0:27</a><a class="stamp" href="workshop-gameplay.mp4#t=105.967" data-jump="fission" data-time="105.967" aria-label="Watch Fission at 1:45"><span class="play" aria-hidden="true"></span>Fission 1:45</a><a href="guide.html#1--heat-and-steel">First oven</a></div>
+        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4?v=93x1#t=27.167" data-jump="machines" data-time="27.167" aria-label="Watch Steel at 0:27"><span class="play" aria-hidden="true"></span>Steel 0:27</a><a class="stamp" href="workshop-gameplay.mp4?v=93x1#t=105.967" data-jump="fission" data-time="105.967" aria-label="Watch Fission at 1:45"><span class="play" aria-hidden="true"></span>Fission 1:45</a><a href="guide.html#1--heat-and-steel">First oven</a></div>
       </article>
       <article class="mod" style="--highlight:#76dcff">
         <div class="row"><div><div class="mod-tag">Pipes &amp; storage</div><h3>Pipez</h3></div>
           <div class="icons"><img width="38" height="38" alt="" title="Item Pipe" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACCWlpeA14cPcWg4KyGsOCWbPgYizoigSERXAaYACVY2XjYJBWUGN4+uQJpgEg8OHtG7wu+P3rB8PTB7fAXmBioBAwjRrAwAJKkrBEAgplUFSBaGIBCyxtg1IYKIpAAEYTZQAyB5TCQIkEFM9EGwDzAihtgwA4hT0g3guMoOzMzMIGTlUggMwmBgAAiJdJ+8xqTj8AAAAASUVORK5CYII="><img width="38" height="38" alt="" title="RF Energy Pipe" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1klEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAAC/X9f4TXg2r+vDFp/fzIUMovBxVjQFYmxseI0QExIAEyzMnMwSCuoMTx98gTTABB49es3dhd8+cqgxcPN8Jv5B8PTB7fAXmBioBAwjRrAwAJKkrBEAopnUFSBQptYwAJL26AUBkokIACKKqINQOaAUhgokYDimWgDYF4ApW0QAKewB7eINoARlJ2ZWdjAqQoEkNnEAAD6ykpRiXR5ZwAAAABJRU5ErkJggg=="><img width="38" height="38" alt="" title="Fluid Pipe" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACrJE9eA1guX+JgVVRj+H38hKEGAMaYBOUwGkAXI6Ng0FaQY3h6ZMnmAaAwK/3L7Aa8PX+JQZukAt+/WB4+uAW2AtMDBQCplEDGFhASRKWSEDxDIoqUGgTC1hgaRuUwkCJBARAUUW0AcgccApj4wDHM9EGwLwAStsgAE5hD24RbQAjKDszs7CBUxUIILOJAQDPGkf17xuT1wAAAABJRU5ErkJggg=="><img width="38" height="38" alt="" title="Gas Pipe" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzElEQVR4nGOU1zD5z0Ak+Pn9CwM7Jw8KmwXEsXTwYCAHnDqyD2IACFy9eIKghm+fPzJw8fKD2QL8Qgx///xCGAACbYYdeA248eIyg4aELkPV+Qq4GAu6IlEeCZwGiKpA5FjZOBikFdQYnj55gmkACLz+8gKvC37/+sHw9MEtsBeYGCgETKMGMLCAkiQskYBCGRRVIJpYwAJL26AUBooiEIDRRBmAzAGlMFAiAcUz0QbAvABK2yAATmEPbhFtACMoOzOzsIFTFQggs4kBAGPaSdwXY/j/AAAAAElFTkSuQmCC"></div></div>
         <p>Set a pipe to pull from a chest and push into a machine. Run separate lines for items, energy, fluids and gases, or use one Universal Pipe. Quick Craft can use stored parts within eight blocks of your Storage Controller.</p>
-        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4#t=48.050" data-jump="pipes" data-time="48.050" aria-label="Watch Pipez at 0:48"><span class="play" aria-hidden="true"></span>Pipez 0:48</a><a href="guide.html#4--pipe-controls">Pipe controls</a></div>
+        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4?v=93x1#t=48.050" data-jump="pipes" data-time="48.050" aria-label="Watch Pipez at 0:48"><span class="play" aria-hidden="true"></span>Pipez 0:48</a><a href="#arrows">Try the arrows</a> <a href="guide.html#4--pipe-controls">Pipe controls</a></div>
       </article>
       <article class="mod" style="--highlight:#cffa78">
         <div class="row"><div><div class="mod-tag">Farming, food &amp; tools</div><h3>Kitchen</h3></div>
           <div class="icons"><img width="38" height="38" alt="" title="Tomato" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAy0lEQVR4nGNgoDWwKlD6j0+eiZABchoC5NseMcMIr+0gwIJNU0DTC4YNdRIMeloyDAwzGMCGCJQ9YPjQpcCwIuMcI7J6RmTOCikpsGKQ5roZXxiaMnjANAiA2CBDQGDGp3eMOA3QE+NhUPKyAPPvbTuB4eRJ996gGMBEimYQyFMSYcjgE/qPNxbu4dCMDTAhc0C2E9J86dUX3AbcI1EzigEHvvwgWTOKATM+vWMEhTAhzSCLsMYCDKAbgq4ZHaCkAxhAjiZkgGwz1QAAGxJZkRaWCBAAAAAASUVORK5CYII="><img width="38" height="38" alt="" title="Orange" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAz0lEQVR4nGNgoBAwEqOo7ZDffxj70rUnYHpFxjlGogywKlD6L6chgCIG0wwCLLg0nskQ+x/1iIkBpPnRjQ9w8WMT7qFYyohNI4hW0ZBCEV+27RaYztr1DbcBZzLE/sM08hvYgemPFw5hGIRsCBO6zfg0w8A0N67/GAaAAMh2QpqjvNRQ+EzYFOHSDAJ3bjzDb8DZFStwakTXjGLAqXtfGLCFPiHAhC2q0J2KzIZZhGFAFlr8wlyCzdnIajESEiyKQKGNzWa8CQndEHw2Uw0AALsrXt9cXk/oAAAAAElFTkSuQmCC"><img width="38" height="38" alt="" title="Slice of Pizza" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABDElEQVR4nGNgoBAwgohTE5z+g2glPT28iu9duoTCNyvYx8iCTwE6uHLlCYYYC4hYtukKg56SAAkOZ2C4dO8DwgsgcG2e3H8FLQUGTgU/hu8PNjHAADb+9W2TGLSSHoH1MsFlcCjGx0dxAbIrkBV/W8DBwCMkwcCepwfmP7j2AG47hgEwQzS98uA2Xcp7xMD3i43h0qsvDHotLCiaMbwAA8jONN+Uw6DkZcHgt06FgWjwoyru/7cTdv//v+gB09cM1P6vkJICpxV0wIRN8N62Ewybgu4wvG3YBeYrzJBgUJBhYyAJXJsn9/+EmcL/BQoi/0FsXOqY8BmiN0mOIf5EBWk2o7sCn+0EXUAXAADijXJW9fxr1QAAAABJRU5ErkJggg=="><img width="38" height="38" alt="" title="Ember Steel Pickaxe" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAo0lEQVR4nGNgoBAwYhP0k+P5jy626dEXrGpZsGnemOAA5588fxnG/I/NIEZCLqjSF0aRa7v4FsUQFmwGICv4LcH5n/XFdwyDYICJAQ/wNBP972AoBDIEbDMIuElzo7iQiZDmA+ffMWw/9RqrV3F6wROLZqi3/oNcgNcLnkTajNUATxI1oxjgSYZmFJs709X/g2hCajFSqScJmrEBsBfIcvagAQD66FpAIZQeIQAAAABJRU5ErkJggg=="></div></div>
-        <p>Turn two tomatoes and garlic into sauce, then add dough and cheese for a pizza. At the Tool Forge, pair an Ember Steel head with an iron handle to smelt ore as you mine and collect the drops at your feet.</p>
-        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4#t=66.667" data-jump="kitchen" data-time="66.667" aria-label="Watch Food at 1:06"><span class="play" aria-hidden="true"></span>Food 1:06</a><a class="stamp" href="workshop-gameplay.mp4#t=82.833" data-jump="tools" data-time="82.833" aria-label="Watch Tools at 1:22"><span class="play" aria-hidden="true"></span>Tools 1:22</a><a href="#cookbook">Cookbook</a></div>
+        <p>Turn two tomatoes and one garlic into sauce, then add dough and cheese for a pizza. At the Tool Forge, pair an Ember Steel head with an iron handle to smelt ore as you mine and collect the drops at your feet.</p>
+        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4?v=93x1#t=66.667" data-jump="kitchen" data-time="66.667" aria-label="Watch Food at 1:06"><span class="play" aria-hidden="true"></span>Food 1:06</a><a class="stamp" href="workshop-gameplay.mp4?v=93x1#t=82.833" data-jump="tools" data-time="82.833" aria-label="Watch Tools at 1:22"><span class="play" aria-hidden="true"></span>Tools 1:22</a><a href="#cookbook">Cookbook</a></div>
       </article>
       <article class="mod" style="--highlight:#7feccc">
         <div class="row"><div><div class="mod-tag">Quality of life</div><h3>Extras</h3></div>
           <div class="icons"><img width="38" height="38" alt="" title="Minimap" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqklEQVR4nGNgoBAwgogjK0r+k6PZJqKHkQXGUdMzIknzrUvnwDQLsmDRpUUoivr04sB0zCIDFPElcRfgbCZ8tqAbiA0wEVIAMgTZRrwG9EGdTApgQhdANqRqwgeCrmDCJggzRO7AMbgYzBAQhsUAigExiwxQQhtkSMYGL6yBihzlTOi2o0cZoZhhwqYIZgi2QEUXY8FlE8gQkH8JxQzcAHxxTZQByCFLVwAAffA7jLkcbPEAAAAASUVORK5CYII="><img width="38" height="38" alt="" title="Tree felling" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqUlEQVR4nGNgoBAwYhOUk1L6j8x/9OweVnUMuDRfu/cMBcMMrAzSg7NhgAVd844jR8DsbbsOwMVBYotLPFA0wgATNkFkzSCwuMQDTN9+9ok4A5DB210dcM0WCW0MJBnwloBmrAZsgzp/UlMNXPOpR7jtYUQXgIVytAUPVgPQo5QRm6mg6ELWjC8dMFGiGcOAShI1oxhQSYZmuAHkakZxATmaUQB6JiEWAACnaHus89QqWwAAAABJRU5ErkJggg=="><img width="38" height="38" alt="" title="Sorting" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjElEQVR4nGNgoBAwInPcb5z7D6J3ahjBxb/8+AcWwwZ4OJgYmdA1o7OJcoE7Dg3ILsFrAD4v/L+Wh9VwRq1JYDVMDBQCFkIKYDaRbYA7lvBB9iITA4WAhZACQjHBQsiAaxYWKF7QOnECxUAmBgoBI4igSkJCNwSmuWfGMrh4SUYUhoFwLyDbRozNVAMAdjsx8mEiw9YAAAAASUVORK5CYII="><img width="38" height="38" alt="" title="Magnet" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAk0lEQVR4nGNgoBAwogvISSn9x6fh0bN7KHpY0DXvkBPDa6MHA8N/ZEOYSNEMAiA1yK5kxKX5wIsPKHwHCQFUlzx6BfYOCzZbQJo7fv1CFXzxAcMQEGDBpRk9sDpAzsZiCBMDhYBpwA1gxJV40MMArxo5KaX/X378A+Nr9579x6YYlxomSr0Aj0YtJRWCiolRQ38AADqOUQdH4gWyAAAAAElFTkSuQmCC"></div></div>
         <p>Hold Down while mining an ore to take the whole vein. Use the item wheel or fell a tree with an axe. Open <strong>Select + L → Extras</strong> to turn on a minimap and choose which shortcuts you keep.</p>
-        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4#t=92.983" data-jump="extras" data-time="92.983" aria-label="Watch Shortcuts at 1:32"><span class="play" aria-hidden="true"></span>Shortcuts 1:32</a><a href="guide.html#extras-and-world-settings">All settings</a></div>
+        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4?v=93x1#t=92.983" data-jump="extras" data-time="92.983" aria-label="Watch Shortcuts at 1:32"><span class="play" aria-hidden="true"></span>Shortcuts 1:32</a><a href="guide.html#extras-and-world-settings">All settings</a></div>
       </article>
       <article class="mod" style="--highlight:#ffaf92">
         <div class="row"><div><div class="mod-tag">Space travel</div><h3>Beyond</h3></div>
           <div class="icons"><img width="38" height="38" alt="" title="Rocket" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAu0lEQVR4nGNgwAO8JBT+gzA+NSz4NLerqMK4/7e9eMCITR0TEZoZQGxcLmFioDbwklD4//HLdxS888BpMMbmCiZKLWTBJeHtF4nCr62rxqqOCZ/pSvUzwBgfYGKglRdA4F5jBgPZBmzdtBzOPnHmCnFe8CKQbLGpYUKWQE59uAB6qsTqhaycUgyx9zu2YDUQxYDKO7cZQJnGa8eW/1vXSqEo9N7BAJYDZSyCzgSB/0et/n9K0vsPovGpAwC9bVLLsEaxvAAAAABJRU5ErkJggg=="><img width="38" height="38" alt="" title="Moon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAu0lEQVR4nK2SQQrCMBBF45whexd6A5diV+JRPIALDyeuLAVd9AYaUUo35g6VFiZMfmcQ0b8JGeY9Zkic+zETLDTtq7Oaw/3piuUiY+gbuM+pqjtV0Aj4cCxVmCMlZMF8IowSskZG+Hp7qD2Ehc16NZzz2XQEaxLSrBqM9/Ol1gUBdpYyvjM8EgRjZ5YgnAmCAqME4SQIxlPJ9LD3XhcU8D3lyBKOMaae/W47MBmI35RhDMNpAg5O8gn+S949z2/GqfySyQAAAABJRU5ErkJggg=="><img width="38" height="38" alt="" title="Mars" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAt0lEQVR4nGNgoBAwogu87gr5D2PzJE+Ci3+Zm8fw4MYjBtN5p1D0MOHSjA5AmkHgdJIZihpGUjQjA5hLmHBp3nHgCk7NyC5hwiYJ0wyj8QEmXJph4MaLT6QZ4OGgg8LXkODDqnHjhUfYDXhw4xFcE7JmkEtgroFpxjDgAVKAoWvG5SUmdM3INhEDmNBtxgaQXXPzxQcGrAnpNFoKQwbIfoaBlnMvEAkJBNDTODGaUQzAZgghzVQBAKIyZEHZig3sAAAAAElFTkSuQmCC"><img width="38" height="38" alt="" title="Star Core" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtUlEQVR4nGNgwAP+P6r6D8L41DAxUAhY8Enemr6IoAGM2ARvVsr8VwuQQzVswyMG9fYnjAS9cBNZs1YaBDMwMIDEQHJ4XXATphmqCQNcm4XhEhZkeRRn88Sjav6yEKGm/QlcmAUWTfAAw2U7TO7aLIhLM+OwhwFF4P9Jq/9g/HnBfwwAEoPKI+thQeaAAggeDlA/owOQGmTASDAaQeDaLJxpgRGbLaQkJLwAZBC2xEM0oEtuBADl9nWVVRGMmQAAAABJRU5ErkJggg=="></div></div>
         <p>Mine Titanium on the Moon for a heat shield. On Mars, follow the blue beam and challenge the Warden for a Star Core. Combine it with Decay Cores from fission to make the flight unit for your MekaSuit.</p>
-        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4#t=117.950" data-jump="beyond" data-time="117.950" aria-label="Watch Space at 1:57"><span class="play" aria-hidden="true"></span>Space 1:57</a><a class="stamp" href="workshop-gameplay.mp4#t=140.383" data-jump="flight" data-time="140.383" aria-label="Watch Flight at 2:20"><span class="play" aria-hidden="true"></span>Flight 2:20</a><a href="guide.html#beyond-the-moon-mars-and-strange-nights">Trip guide</a></div>
+        <div class="paths"><a class="stamp" href="workshop-gameplay.mp4?v=93x1#t=117.950" data-jump="beyond" data-time="117.950" aria-label="Watch Space at 1:57"><span class="play" aria-hidden="true"></span>Space 1:57</a><a class="stamp" href="workshop-gameplay.mp4?v=93x1#t=140.383" data-jump="flight" data-time="140.383" aria-label="Watch Flight at 2:20"><span class="play" aria-hidden="true"></span>Flight 2:20</a><a href="guide.html#beyond-the-moon-mars-and-strange-nights">Trip guide</a></div>
       </article>
       <article class="mod chain" style="--highlight:#ddfb96">
         <div class="row"><div><div class="mod-tag">Try it together</div><h3>Power a base with crops</h3></div>
           <div class="icons"><img width="38" height="38" alt="" title="Corn" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABC0lEQVR4nGNgoBf4/6bp/7wMnv/o4oyENN6YJwHWJKMlw/Dk2hOGY6e+MCTN+ALXx0RIM0ijul8WA7eKH9gQmGtgaljwGQDSANL49c4muJiVGQ8Do0gdYRfcmCfxH6YZ5HRkQ5EBEzInYobRf2Sn39w0DcXpIPaqBTdwGwADoICCaYQ5H+QKkIHogAlDhIGBISxBA0UjssHIMYDVgLZDfv/R/QxyDQiga8Yw4NGNDwyXoHENAiCNMKfDxNABI7qAVYHS/5Qfr8DRBQPrVMzANMhwEFiRcY4RbzpImvGF0YpD7L9PkA5EExaNeA0AuUJOQwBuI8hruABWA0CakTUdm3CPYJ6B20yUQiQAABaTfoPrSFCJAAAAAElFTkSuQmCC"><img width="38" height="38" alt="" title="Crusher" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA30lEQVR4nGMsq2n5z0ABYAERCmZeYM6L26eI0iShagam57XmQAwAgStHNxFt65tXmxh0rP0QLniBZPPlk0fwatY1twHTRzbPQxgAAn///mW4duY4gxrzdQZ84P93Q4Z/bBxwPhOMwczMDBecmakFxrj4yGqZcNmUPv0aVjY6YCKkmZAhLLhMRnYyPgOYkAMRlwZ0zchqmbAFDCGArJYFn0J8gYdhwN+/fxm0TCwZmH4Z4tUATgPoXgClbZCzQJiRkxsvhqmz8U1CdQEobcOSJyEA0ww3AJSrSAG3Lp2DswF9kkrKmdwSFQAAAABJRU5ErkJggg=="></div></div>
-        <p>Put a Garden Cloche next to a Crusher and a Bio-Generator. Give the Cloche water, seeds and a little starting power. The Crusher turns each harvest into Bio Fuel, and the generator powers the next harvest.</p>
-        <div class="paths"><a href="guide.html#grow-fuel-automatically">Build the automatic farm →</a></div>
+        <p>Put a Garden Cloche next to a Crusher and a Bio-Generator. Connect the Cloche and Crusher to power. Give the Cloche water and a seed. The Crusher turns wheat into Bio Fuel. Connect the generator back to the same power line to help grow the next harvest.</p>
+        <div class="paths"><a href="guide.html#grow-fuel-automatically">Read the farm plan</a> <a href="learn.html#moon/wheat">Watch it run →</a></div>
       </article>
     </div>
     <details class="pantry" id="cookbook"><summary>Explore all 16 crops, 4 kinds of fruit and 41 Kitchen recipes</summary>
@@ -236,9 +285,40 @@
         <button type="button" id="dish-back">← Back</button>
         <button type="button" id="dish-close">Close ×</button>
       </div>
-      <div id="dish-body"></div>
+      <div id="dish-body"><h3 id="dish-name">Kitchen recipe</h3></div>
     </dialog>
   </section>
+
+  <section class="section challenge" id="arrows" aria-labelledby="pipe-challenge">
+    <div>
+      <p class="eyebrow"><span class="pixel"></span>Pipez &nbsp; / &nbsp; Try it here</p>
+      <h2 id="pipe-challenge">Why is the gold stuck?</h2>
+      <p>The ore is in the chest on the left. The machine is ready on the right. Follow the little arrows from the pipe. <strong>Which end needs to change?</strong></p>
+      <div class="choices" id="choices" hidden>
+        <button type="button" id="supply">The chest</button>
+        <button type="button" id="receive">The machine</button>
+        <button type="button" id="again" hidden>Try again</button>
+      </div>
+      <p role="status" id="verdict"></p>
+      <noscript><p>Change the chest to Pull. The yellow arrow should point away from the chest. Keep the machine on Push.</p></noscript>
+      <p class="paths"><a href="learn.html#factory/tools">Make the wrench</a><a href="learn.html#factory/pipe">Watch both ends</a></p>
+    </div>
+    <figure>
+      <a id="pipeZoom" href="images/lessons/pipe-push.png"><img alt="Pipez menu. The chest on the left and the machine on the right are both set to Push. Both arrows point away from the middle pipe." id="puzzle" src="images/lessons/pipe-push.png" width="720" height="408" loading="lazy"></a>
+      <figcaption>In your world, hold the Configurator and tap <kbd>L</kbd> on the Item Pipe. Pick an end with the D-pad. <kbd>×</kbd> switches its mode. <kbd>○</kbd> closes the menu.</figcaption>
+    </figure>
+  </section>
+
+  <aside class="break" aria-label="An ad for our game Felzi">
+    <a class="promo" href="https://store.steampowered.com/app/4922110/Felzi/">
+      <img width="460" height="215" loading="lazy" src="images/lessons/felzi.jpg" alt="Felzi the panda beside a pool in a colourful canyon.">
+      <div>
+        <p class="mod-tag">Game break &nbsp; / &nbsp; Our own ad</p>
+        <h3>All those boxes. Along comes a panda.</h3>
+        <p>In <strong>Felzi</strong>, you roll straight through crates, collect gems and glide on a leaf. <span>See Felzi on Steam ↗</span></p>
+      </div>
+    </a>
+  </aside>
 
   <section class="section first" id="start" aria-labelledby="build">
     <div>
@@ -247,11 +327,11 @@
       <p>Gather <strong>9 cobblestone and 2 sticks</strong>. Three cobblestone make the wand, three form the base, and three make the new row. You can craft the wand away from a crafting table.</p>
       <ol class="steps">
         <li>Stand somewhere safe. Press <kbd>Square</kbd>, then <kbd>Triangle</kbd> for Ideas. Use <kbd>L</kbd> and <kbd>R</kbd> to browse 15 projects. Choose <strong>Raise a wall</strong>.</li>
-        <li>Press <kbd>Triangle</kbd> for the Stone Wand recipe. Spend the materials with <kbd>Square</kbd>. Hold the button shown for Back to return to the world.</li>
+        <li>Press <kbd>Triangle</kbd> for the Stone Wand recipe. Spend the materials with <kbd>Square</kbd>. Hold <kbd>Circle</kbd> to return to the world.</li>
         <li>Lay three cobblestone in a row. Hold the wand, aim at the <strong>top</strong> of the middle block and tap <kbd>L</kbd>. To undo, sneak and tap <kbd>L</kbd> at the sky before changing the new blocks.</li>
       </ol>
-      <p class="aside">Press <kbd>Select</kbd> + <kbd>R</kbd> for the journal. The world keeps running while you read. Follow the button icons on each menu if Cross and Circle switch roles.</p>
-      <p class="paths"><a href="guide.html#1--heat-and-steel">Next build · the Coke Oven</a> <a href="planner.html#recipes">Find a recipe</a></p>
+      <p class="aside">Hold <kbd>Select</kbd> and tap <kbd>R</kbd> for the Journal. <kbd>Cross</kbd> opens a guide. <kbd>Circle</kbd> goes back. Follow the icons if your Vita swaps the buttons. The world keeps running while you read.</p>
+      <p class="paths"><a href="learn.html#factory/wand">Watch the wand</a> <a href="guide.html#1--heat-and-steel">Next build · the Coke Oven</a> <a href="planner.html#recipes">Find a recipe</a></p>
     </div>
     <div class="gallery">
       <div class="row"><h3>On the Vita</h3><span id="counter">01 / 08</span></div>
@@ -276,7 +356,7 @@
         <p>Use your own copy of <strong>Minecraft: PlayStation Vita Edition, EU 1.84</strong> (<code>PCSB00560</code>) on a Vita with taiHEN and ioPlus. Workshop runs locally. The download contains the ZeroM loader and five Vita plugins.</p>
         <ol class="steps">
           <li>Close Minecraft. Back up your saves, plugins and <code>ur0:tai/config.txt</code>. Move existing mods into the backup.</li>
-          <li>Open <a href="https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1">Beta 1 on GitHub</a>. Under Assets, download <strong>Workshop-93-Tester.zip</strong>. The automatic source archives lack the compiled plugins.</li>
+          <li>Open <a href="https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1">Beta 1 on GitHub</a>. Under <strong>Assets</strong>, choose <a href="https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.1/Workshop-93-Tester.zip">Workshop-93-Tester.zip</a> (1.3 MB). The file with “previous-repack” in its name is an older backup. The source archives lack the compiled plugins.</li>
           <li>Extract the ZIP. Copy <code>ZeroM.suprx</code> from <code>ur0/tai/</code> to <code>ur0:tai/</code>. Copy all five files from <code>ux0/zerom/</code> into an empty <code>ux0:zerom/</code>.</li>
           <li>For a fresh install, put the loader under the game’s section in <code>ur0:tai/config.txt</code>. Add the section if missing. Skip this step if PluginReload already loads ZeroM. Use only one loader entry.
             <pre><code>*PCSB00560
@@ -291,7 +371,7 @@ ur0:tai/ZeroM.suprx</code></pre>
           <p>Keep it backed up and play in a fresh test world. Existing terrain keeps its old ores. Workshop saves depend on the matching plugins, and older versions cannot read newer storage disks.</p>
         </details>
         <details><summary>What’s been tested?</summary>
-          <p>The six installed files matched the build on a Vita. All five mods started through PluginReload and the journal registered. The video uses a development build on Vita3K. A fresh direct installation and a complete Survival playthrough of this beta remain unverified.</p>
+          <p>The six installed files matched the build on a Vita. All five mods started through PluginReload and the journal registered. The gameplay videos use development builds on Vita3K. Materials and gear were supplied for the demonstrations. A fresh direct installation and a complete Survival playthrough of this beta remain unverified.</p>
         </details>
         <details><summary>How can I check my download?</summary>
           <p>Compare the SHA-256 for <strong>Workshop-93-Tester.zip</strong> with this value.</p><code class="hash">387574b2973b504ab7522ec22f7a083faf6db5a6e89cfdbd5ccf8e906da42119</code>
@@ -309,7 +389,7 @@ ur0:tai/ZeroM.suprx</code></pre>
   <details id="trailer">
     <summary>Cinematic trailer and credits</summary>
     <p>To see the mods in action, <a href="#watch">watch the gameplay tour</a>. The earlier <a href="https://www.youtube.com/watch?v=Cq7ReO9WIxc">cinematic trailer on YouTube</a> is a staged film with Vita screens at the end. <a href="https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-93.mp4">Original trailer MP4 · 1:12</a>.</p>
-    <p>Trailer music by <a href="https://www.scottbuckley.com.au/">Scott Buckley</a>. “Born of the Sky” was shortened and edited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Both videos use synthetic narration. The gameplay overview uses only game sounds behind the voice.</p>
+    <p>Trailer music by <a href="https://www.scottbuckley.com.au/">Scott Buckley</a>. “Born of the Sky” was shortened and edited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The videos use synthetic narration. The overview keeps the game sounds. The guides and Shorts also use quiet, original instrumentals. The first guide includes a short ad for our own game, <a href="https://store.steampowered.com/app/4922110/Felzi/">Felzi</a>.</p>
     <p>Machine sounds from Mekanism © 2017–2023 Aidan C. Brady · <a href="LICENSE-Mekanism.txt">MIT License</a>. <a href="https://github.com/devingDev/ZeroM-Workshop#credits">Project credits and licensing</a>.</p>
   </details>
 </main>

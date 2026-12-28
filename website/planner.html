@@ -124,7 +124,7 @@ footer b{color:var(--text)}
 .layer{color:var(--dim);font-size:13px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(3,22px);margin-bottom:5px;gap:2px}
 .grid span{background:#5b7079;color:white;font:bold 14px/22px Consolas,monospace;border-radius:2px}
-.grid .W{background:#3974be}.grid .R{background:#52ac87;color:#081e1a}.grid .P{background:#f2c47e;color:#152129}
+.grid .W{background:#2262bb}.grid .R{background:#ffd26b;color:#152129}
 [hidden]{display:none!important}
 @media(max-width:920px){.layout{grid-template-columns:239px 1fr;gap:12px}nav button{padding-left:4px;gap:7px}nav button b{font-size:14px}.stat{padding:8px}.stat span{font-size:13px}}
 @media(max-width:790px){.layout{display:block}nav{display:none}#mobile{display:block;width:100%;padding:11px;background:var(--card);margin-bottom:15px}header{flex-wrap:wrap;gap:12px;margin-bottom:14px}main{max-width:680px;padding-top:18px}#meta{font-size:13px}#intro{font-size:16px}}
@@ -242,16 +242,34 @@ header{flex-wrap:wrap}
 @media(max-width:960px){.lookup{gap:11px}#matrix{grid-template-columns:repeat(3,34px)}#plan{gap:11px}.linkrow{gap:7px}#detail{padding:18px}}
 @media(max-width:790px){.lookup{display:block}#results{grid-template-columns:repeat(2,minmax(0,1fr));max-height:214px;margin-bottom:15px}#results button{font-size:14px;padding:6px;gap:6px}#results img{width:24px;height:24px}#found{margin:10px 0 5px}.return{display:inline-block}#detail{scroll-margin:8px}}
 @media(max-width:590px){#mode{width:100%}#filters{grid-template-columns:1fr}#filters label:last-child{grid-template-columns:auto 1fr;align-items:center;gap:14px}#results{grid-template-columns:1fr;max-height:166px}#results button{font-size:15px;padding:5px 8px;min-height:46px;gap:10px}#results button span{width:100%;display:flex;justify-content:space-between;align-items:center;gap:5px}#results button em{flex-shrink:0}#recipeTitle img{width:40px;height:40px}#recipeTitle{gap:10px}#plan.withPattern{grid-template-columns:1fr}#matrix{grid-template-columns:repeat(3,38px);justify-content:center}#matrix.tiny{grid-template-columns:repeat(2,42px)}.qty{grid-template-columns:1fr 1fr}#yield{grid-column:1/-1;padding:0}#detail{padding:14px}#recipeTitle small{letter-spacing:.3px}}
+
+@media(max-width:480px){
+  #layers{display:grid;grid-template-columns:repeat(2,max-content);gap:14px 28px;justify-content:center}
+  #layers .grid{grid-template-columns:repeat(3,25px)}
+  #layers .grid span{line-height:25px;font-size:15px}
+}
+
+:root{--bg:#0b1821;--card:#132635;--text:#f3f8fb;--dim:#b3c8d6;--a:#65f1d8;--line:#324c5e;--gold:#ffda82}
+.jumpbar{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:15px;font-weight:650;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.jumpbar a,#stageFilm,#recipeFilm{color:var(--a);text-decoration:none}
+.jumpbar a:first-child{margin-right:auto}
+.jumpbar a:hover,#stageFilm:hover,#recipeFilm:hover{text-decoration:underline;text-underline-offset:4px;color:#fff}
+#stageFilm,#recipeFilm{display:inline-block;font-size:15px;font-weight:650;padding:7px 12px;border:1px solid #476777;background:#102634;border-radius:8px;line-height:1.55}
+#stageFilm{margin:0 0 10px}
+#recipeFilm{margin-top:5px}
+#stageFilm:focus-visible,#recipeFilm:focus-visible,.jumpbar a:focus-visible{outline:3px solid #d4fa69;outline-offset:3px}
+@media(max-width:500px){.jumpbar{gap:7px 17px;margin-bottom:16px}.jumpbar a:first-child{width:100%}}
 </style>
 </head>
 <body>
 <main>
-<div style="padding:10px 4%;background:#10232b"><a style="color:#aff7dc" href="index.html">← Workshop 93</a> &nbsp; <a style="color:#aff7dc" href="guide.html">Player handbook</a></div><header><div class="brand"><img id="badge" width="46" height="46" alt=""><div><small>Workshop 93 • PS Vita</small><h1 id="viewTitle">Survival route</h1></div></div>
+<div class="jumpbar" role="navigation" aria-label="Workshop"><a href="index.html">← Workshop 93</a><a href="learn.html">Video lessons</a><a href="guide.html">Player handbook</a></div>
+<header><div class="brand"><img id="badge" width="46" height="46" alt=""><div><small>Workshop 93 • PS Vita</small><h1 id="viewTitle">Survival route</h1></div></div>
 <div id="meta"><span><span class="key">Select</span> + <span class="key">R</span> Journal</span>
 <span><span class="key">Select</span> + <span class="key">△</span> Quick Craft</span>
 <span><span class="key">□</span> then <span class="key">△</span> Ideas</span></div>
 <button id="mode" aria-controls="finder route" aria-expanded="false">Find a recipe →</button></header>
-<noscript>Open WORKSHOP.md for the plain text guide. This view needs JavaScript.</noscript>
+<noscript>The planner needs JavaScript. You can also read the <a href="guide.html">player handbook</a>.</noscript>
 <section id="finder" hidden aria-label="Recipe finder">
 <div id="filters">
 <label>Search by item or ingredient
@@ -268,6 +286,7 @@ header{flex-wrap:wrap}
 <div id="recipeTitle"><span id="product" hidden></span><div><small id="location"></small><h2 id="recipeName" aria-live="polite"></h2></div></div>
 <section id="machineView" hidden aria-label="Machine layout for one batch"></section>
 <p id="recipeHelp"></p>
+<a id="recipeFilm" href="learn.html" hidden></a>
 <div class="qty" id="quantities">
 <label><span id="wantLabel">Want</span><input id="want" type="number" min="1" max="9999" value="1" inputmode="numeric"></label>
 <label><span id="haveLabel">Have</span><input id="have" type="number" min="0" max="9999" value="0" inputmode="numeric"></label>
@@ -286,6 +305,7 @@ header{flex-wrap:wrap}
 <div id="titlebox" aria-live="polite"><img id="icon" width="56" height="56" alt="">
 <div><small id="stage"></small><h2 id="heading"></h2></div></div>
 <p id="intro"></p>
+<a id="stageFilm" href="learn.html" hidden></a>
 <ol id="tasks"></ol>
 <div id="samples" role="group" aria-label="Items to look for"></div>
 <div id="starter" hidden>
@@ -302,7 +322,7 @@ header{flex-wrap:wrap}
 <p>Keep these blocks on one level, touching face to face. Leave the Infuser spot open until Power.</p>
 </div>
 <div id="diagram" hidden><div id="layers" aria-label="Reactor plan"></div>
-<p id="help">C = casing · W = source water · R = reactor · P = Universal Pipe</p></div>
+<p id="help">C = casing · W = water source · R = reactor<br>The bottom row of every drawing faces you.</p></div>
 <p id="save"></p>
 <button id="branch" hidden>+ Explore the optional quarry</button>
 <section class="costs" aria-label="Material estimates">
@@ -368,8 +388,8 @@ header{flex-wrap:wrap}
 </section>
 <div class="bottom"><button id="prev">← Back</button><button class="next" id="next">Next step →</button></div>
 </article></div>
-<footer id="routeFoot"><b>Workshop 93 • Offline reference</b> &nbsp; Totals include two chests, cables and the Grid with its crafting table. Metal counts are ingots after processing. Enrich coal and redstone when you can. Totals reuse leftover infusion material. Coal includes the oven, steel and any rocket fuel. Bring extra supplies for fuel, tools, spare furnaces, longer pipe runs and optional projects. This planner leaves your save untouched.<p><a style="color:inherit" href="https://psvita.xyz/">Homepage</a> &nbsp; <a style="color:inherit" href="https://discord.gg/s3TM6kWaQp">Join Discord</a></p></footer>
-<footer id="finderFoot" hidden><b>Workshop 93 • Offline reference</b> &nbsp; Counts assume empty machine reserves. Select a part to plan its batches. Back restores your quantities. On Vita, press Square and choose Quick Craft. Press Start on the list to find an item. Use Square in Find or Start on a highlighted ingredient to see what uses it.<p><a style="color:inherit" href="https://psvita.xyz/">Homepage</a> &nbsp; <a style="color:inherit" href="https://discord.gg/s3TM6kWaQp">Join Discord</a></p></footer>
+<footer id="routeFoot"><b>Workshop 93 • Field guide</b> &nbsp; Totals include two chests, cables and the Grid with its crafting table. Metal counts are ingots after processing. Enrich coal and redstone when you can. Totals reuse leftover infusion material. Coal includes the oven, steel and any rocket fuel. Bring extra supplies for fuel, tools, spare furnaces, longer pipe runs and optional projects. This planner leaves your save untouched.<p><a style="color:inherit" href="https://psvita.xyz/">Homepage</a> &nbsp; <a style="color:inherit" href="https://discord.gg/s3TM6kWaQp">Join Discord</a></p></footer>
+<footer id="finderFoot" hidden><b>Workshop 93 • Field guide</b> &nbsp; Counts assume empty machine reserves. Select a part to plan its batches. Back restores your quantities. On Vita, hold Select and tap Triangle for Quick Craft. Press Start on the list to find an item. Cross opens a card and Circle goes back. Use Square in Find or Start on a highlighted ingredient to see what uses it.<p><a style="color:inherit" href="https://psvita.xyz/">Homepage</a> &nbsp; <a style="color:inherit" href="https://discord.gg/s3TM6kWaQp">Join Discord</a></p></footer>
 </main>
 <script>
 // Material counts in order: iron, osmium, redstone, glass, diamonds, iron reserved for steel.
@@ -385,7 +405,7 @@ const chapters = [
       "Smelt twelve clay balls into bricks. Keep twelve cobblestone and three coal for the oven, and three coal to bake.",
       "In your world, press <b>Square</b> then <b>Triangle</b> for Ideas. Pick <b>Fire an oven</b> and tap Triangle for its recipe. Press <b>Square</b> to craft anywhere. Make three batches for 27 Coke Oven Bricks.",
       "Build three solid layers of nine. The last brick forms an oven facing you. A Stone Wand can copy the bottom layer twice from above. Re-aim at the centre of each layer.",
-      "Open any side with L. Load three regular coal together in the centre. While they bake for 90 seconds, smelt three iron. Move the coke from right to left, then add all three iron in the centre. The batch takes 60 seconds."
+      "Tap <b>L</b> on any side. Use <b>Triangle</b> to load three more coal. While they bake for 90 seconds, smelt three iron. Select the finished coke on the right, press <b>Cross</b>, move left twice and press <b>Cross</b> again. Add the iron in the centre. Collect three steel after 60 seconds."
     ],
     "reserve": "Save all three steel. The Heat Generator takes one, the Infuser takes two.",
     "tip": "Need a wall? Try Raise a wall in Ideas. Spend 3 extra cobblestone and 2 sticks on the Stone Wand. Aim at the middle block of a row and tap L on top. Sneak and use it in air to undo the last layer. The finished oven stays put.",
@@ -531,10 +551,10 @@ const chapters = [
     "benefit": "Pull items from a chest, then connect your chemistry machines to power, water and gas.",
     "steps": [
       "Make eight Item Pipes and a Configurator in <b>Quick Craft → Pipes</b>. Put one pipe between two separate chests.",
-      "Use the Configurator on the pipe. Pick the face touching the supply chest and set it to pull. Leave the other end set to push. Try moving a few cobblestone.",
+      "Hold the Configurator and tap <b>L</b> on the pipe. Select the chest holding your blocks. If it says Push, press <b>Cross</b> to switch it to <b>Pull</b>. Leave the receiving end on <b>Push</b>. Press <b>Circle</b> to close. Check the other chest.",
       "Craft four Universal Pipes. They carry all four channels. Set a Sink or water source against a Fluid or Universal Pipe to supply your next machines."
     ],
-    "reserve": "Save a Universal Pipe for the reactor port. For longer runs, extend the storage network using your spare cables.",
+    "reserve": "Keep one Universal Pipe to connect the outside of the reactor. For longer runs, extend the storage network using your spare cables.",
     "tip": "Use the Configurator on a machine face to cycle its channel. A dedicated RF, gas, fluid or item pipe carries only that channel. An RF Energy Pipe can run directly from a charged Energy Cube. Press Down in Pipes for examples.",
     "extras": "Use the starter chests for a test, then reconnect them to storage.",
     "budget": [
@@ -704,13 +724,13 @@ const chapters = [
     "tag": "Fission + Decay",
     "benefit": "Convert nuclear waste into the cores for your final kit.",
     "steps": [
-      "Craft the reactor, Waste Barrel and six batches of Reactor Casings. Build four 3 × 3 layers with 33 casings. The diagram faces you at the bottom of each layer.",
-      "Fill both inner cells with water. Connect the bottom port and Waste Barrel to the controller. Start a quarry or attach an empty Advanced Cube before making fuel. The reactor takes Fissile Fuel from storage automatically.",
-      "Enrich one uranium ore for two Fissile Fuel. Each burns for 30 seconds and gives 1,920,000 FE and six Nuclear Waste, so one ore covers all eight cores. A Waste Barrel takes 60 seconds per core. A full network pauses the reactor."
+      "Make the reactor, a Waste Barrel and six batches of casings. Use 33 casings and keep three spare. The floor and roof are solid. Put the reactor in the middle of the front row on layer two.",
+      "Put a water source in the centre of each middle layer. Close the roof and look for windows. Press <b>L</b> and check for <b>Source</b>. Connect the outside of the shell and the Waste Barrel to the controller. Run your machines or connect an empty cube before you add fuel.",
+      "Enrich one Uranium Ore to make two Fissile Fuel. The reactor can take fuel from connected storage. One complete burn takes 30 seconds and gives 1,920,000 FE and six Nuclear Waste. The barrel turns each waste into a Decay Core in 60 seconds."
     ],
-    "reserve": "Save six cores for the gear and two for flight. Keep a quarry running or put fresh iron and osmium through your 5× line. Waiting for eight cores with idle machinery can stall the reactor.",
-    "tip": "The reactor only burns while something takes its power, one waste for every 320,000 FE. An empty Elite Cube holds eight waste worth. On a controller it takes in half the peak output, an Ultimate Cube all of it. Spend the charge before using a cube for gear. If uranium is scarce, two Osmium Dust and one Enriched Diamond make one uranium ore.",
-    "extras": "2 saved crystals · 1 uranium ore for 2 fuel · water and a port",
+    "reserve": "To fly, set aside four cores for the suit and two for its flight unit. This planner includes two more for the optional pickaxe and blade. If the reactor pauses, run a quarry or process ore to use some power.",
+    "tip": "The reactor only burns while something takes its power, one waste for every 320,000 FE. An empty Elite Cube has room for the power from eight waste items. On a controller it takes in half the peak output, an Ultimate Cube all of it. Spend the charge before using a cube for gear. If uranium is scarce, two Osmium Dust and one Enriched Diamond make one uranium ore.",
+    "extras": "2 saved crystals · 1 uranium ore for 2 fuel · 2 water sources · 1 external connection",
     "budget": [
       49,
       4,
@@ -766,7 +786,7 @@ const chapters = [
     "benefit": "Bring a Star Core home for your flight unit. You can make this trip as soon as you have Substrate, or go now with your Meka gear.",
     "steps": [
       "In <b>Quick Craft → Beyond</b>, build a Rocket with two steel blocks, two Steel Casings, an Advanced Control Circuit, a furnace and glass. Pack a pickaxe, food and three Rocket Fuel. One fuel takes six Bio Fuel, one Substrate, one Coal Coke and one steel.",
-      "Place the Rocket under open sky. Press L to fly to the <b>Moon</b> for one fuel. Mine at least 8 Titanium and collect 4 Moon Cheese. Save extra Titanium for a Compact Coke Oven or a pair of wings.",
+      "Place the Rocket. Press <b>L</b> to open it. Choose the <b>Moon</b> with <b>Cross</b>. The trip costs one can. Look for pale blue flecks in the craters. Mine at least eight Titanium. The yellow ore gives Moon Cheese. Collect at least four.",
       "Use the Rocket at your landing site. A trip to <b>Mars</b> costs two fuel and four cheese. The first trip also consumes eight Titanium for a permanent heat shield. Mine the glowing ore for four Ember.",
       "Follow the <b>blue light</b>. Use four Ember on the altar when ready. Dodge the yellow sparks and watch for alien reinforcements. Beat the Warden for a Star Core. Fly home for free."
     ],
@@ -799,7 +819,7 @@ const chapters = [
     "steps": [
       "Make an Elite Cube from one Advanced Cube, four Reinforced Alloys in the corners and four Advanced Circuits along the edges. Keep another Energy Cube placed on the network for charging.",
       "In <b>Quick Craft → Meka gear</b>, make the unit with the Elite Cube, two more Reinforced Alloys, two Decay Cores, a Star Core and two Substrate. The Mars Warden always drops a Star Core.",
-      "Use the unit on a charged cube. Keep the unit in your inventory, put on all four pieces of the MekaSuit and double-tap Jump. Hold Jump to rise or D-pad Down to descend. Double-tap Jump near the ground to stop."
+      "Hold the unit and tap <b>L</b> on the side of a charged cube. Wear all four armour pieces. Leave the unit in your bag and double-tap Jump. Hold Jump to rise or D-pad Down to descend. Double-tap Jump again near the ground to stop."
     ],
     "reserve": "A full 640,000 FE charge lasts 5 minutes and 20 seconds. Amber means 30 seconds left and red means 10. Land before reading or saving. Flight starts switched off after a reload.",
     "tip": "This step includes one extra Basic Cube for charging. It holds 160,000 FE, enough for 80 seconds of flight. Top up four times or use an Advanced Cube to charge in one go.",
@@ -1193,7 +1213,7 @@ get('control').src = art.controller
 for(const [id,key] of Object.entries({gridFace:'storage_grid',cableFace:'cable',driveFace:'drive',
   diskFace:'disk',importFace:'importer',exportFace:'exporter',craftFace:'item_pipe',remoteFace:'wireless_grid'}))
   get(id).src=art[key]
-const layers = ['CCCCCCCPC','CCCCWCCRC','CCCCWCCCC','CCCCCCCCC']
+const layers = ['CCCCCCCCC','CCCCWCCRC','CCCCWCCCC','CCCCCCCCC']
 get('layers').innerHTML = layers.map((layer,i) =>
     '<div class="layer"><div class="grid">' + Array.from(layer,c => '<span class="'+c+'">'+c+'</span>').join('') +
     '</div>'+['Floor','Second','Third','Roof'][i]+'</div>').join('')
@@ -1250,7 +1270,7 @@ function showCost(){
     extras.push((reached('double') ? 10 : 6)+' coal for the oven')
     if(reached('split')) extras.push((2 + (quarry?2:0) + (reached('gear')?1:0) + (reached('flight')?1:0) + (mars?6:0))+' wheat')
     if(reached('triple')) extras.push(Math.min(3,here-stage('triple')+1)+' raw osmium ore')
-    if(reached('reactor')) extras.push('1 uranium ore for 2 fuel','2 water sources',get('pipes').checked?'save a pipe for the port':'1 Universal Pipe for the port')
+    if(reached('reactor')) extras.push('1 uranium ore for 2 fuel','2 water sources',get('pipes').checked?'save a pipe for the reactor':'1 Universal Pipe for the reactor')
     if(reached('gear')){
       if(!get('owned').checked) extras.push('3 sticks')
       extras.push('2 feathers')
@@ -1281,6 +1301,7 @@ function showChapter(i, scroll=true){
   get('stage').textContent=(row.optional?'Bonus project':row.key==='mars'?'Beyond':'Journal '+row.quest)+'  •  '+row.tag
   get('heading').textContent=row.title
   get('intro').textContent=row.benefit
+  setLesson('stageFilm',chapterProducts[row.key])
   get('tasks').innerHTML=row.steps.map(t => '<li>'+t+'</li>').join('')
   const names = {b_rocket:'Rocket',b_rocket_fuel:'Rocket Fuel',b_titanium:'Titanium',b_ember:'Ember',b_star_core:'Star Core',heat:'Heat Generator',controller:'Storage Controller',cable:'Storage Cable',mek_machine_yellow:'Metallurgic Infuser',coke:'Coal Coke',core:'Decay Core',basic_circuit:'Basic Control Circuit',advanced_circuit:'Advanced Control Circuit',osmium_clean_slurry:'Clean Osmium Slurry',osmium_dirty_dust:'Dirty Osmium Dust',helmet:'Helmet',chest:'Bodyarmor',legs:'Leggings',boots:'Boots',pick:'Meka Pickaxe',blade:'Meka Blade',gravity_unit:'Flight unit'}
   get('samples').innerHTML = row.show.map(k =>
@@ -1326,6 +1347,46 @@ const chapterProducts = {
   double:'Enrichment Chamber', pipes:'Item Pipe', split:'Substrate', builder:'Builder',
   triple:'Purification Chamber', quad:'Chemical Injection', quint:'Crystallizer',
   reactor:'Fission Reactor', gear:'MekaSuit Helmet', mars:'Rocket', flight:'Gravitational Modulating Unit'
+}
+// Route and recipe links point at the matching demonstration.
+const demonstrations = [
+  ["factory/oven", "Watch · 2:27 · Stack a Coke Oven", "Coke Oven Bricks|Brick"],
+  ["factory/steel", "Watch · 3:15 · Turn coal and iron into steel", "Coal Coke|Steel Ingot"],
+  ["factory/wand", "Watch · 1:49 · Build and undo a wall", "Stone Wand"],
+  ["factory/power", "Watch · 3:52 · Connect your first generator", "Heat Generator|Furnace"],
+  ["factory/circuit", "Watch · 4:43 · Use the Infuser for circuits", "Metallurgic Infuser|Basic Control Circuit|Steel Casing|Osmium Ingot|Redstone"],
+  ["factory/store", "Watch · 8:19 · Craft from two chests", "Storage Grid|Storage Controller|Storage Cable|Chest"],
+  ["factory/rf", "Watch · 5:30 · Supply power to a machine", "RF Energy Pipe|Enrichment Chamber"],
+  ["factory/tools", "Watch · 5:55 · Find the wrench and pipes", "Configurator"],
+  ["factory/pipe", "Watch · 6:11 · Move ore out of a chest", "Item Pipe|Gold Ore"],
+  ["factory/side", "Watch · 7:23 · Set a face to Item output", "Energized Smelter|Gold Dust"],
+  ["moon/kitchen", "Watch · 0:18 · Make a pizza", "Cutting Board|Stove|Cooking Pot"],
+  ["moon/wheat", "Watch · 1:36 · Grow your own fuel", "Garden Cloche|Bio-Generator|Crusher|Bio Fuel|Wheat|Wheat Seeds|Solar Panel"],
+  ["moon/gases", "Watch · 2:44 · Connect the Separator to a tank", "Electrolytic Separator|Gas Tank|Gas Pipe|mB Hydrogen|mB Oxygen|Water Bucket"],
+  ["moon/reaction", "Watch · 3:46 · Make Substrate", "Pressurized Reaction Chamber|Substrate|Sink|mB Water"],
+  ["moon/builder", "Watch · 4:29 · Set up the quarry", "Builder|Quarry Card"],
+  ["moon/tools", "Watch · 5:00 · Forge a pickaxe that smelts", "Smeltery|Tool Forge"],
+  ["moon/osmium", "Watch · 5:32 · Turn one ore into five crystals", "Dissolution Chamber|Chemical Washer|Crystallizer|Osmium Ore|Osmium Slurry|Osmium Clean Slurry|Osmium Crystal"],
+  ["moon/layers", "Watch · 7:22 · Build all four reactor layers", "Fission Reactor|Reactor Casing"],
+  ["moon/coolant", "Watch · 8:27 · Check coolant and add fuel", "Fissile Fuel|Uranium Ore"],
+  ["moon/decay", "Watch · 8:57 · Get six cores for flight", "Waste Barrel|Decay Core|Nuclear Waste"],
+  ["moon/launch", "Watch · 9:29 · Make the Rocket and fuel", "Rocket|Rocket Fuel|Block of Steel"],
+  ["moon/ti", "Watch · 10:20 · Find Titanium Ore", "Titanium|Block of Titanium"],
+  ["moon/warden", "Watch · 11:09 · Find the Mars Warden", "Star Core|Ember"],
+  ["moon/unit", "Watch · 12:00 · Make the flight unit", "MekaSuit Helmet|MekaSuit Bodyarmor|MekaSuit Leggings|MekaSuit Boots|Gravitational Modulating Unit"],
+  ["moon/link", "Watch · 12:18 · Charge the flight unit", "Ultimate Energy Cube|Advanced Energy Cube|Basic Energy Cube|Elite Energy Cube"],
+]
+const filmByName=new Map()
+for(const [url,label,names] of demonstrations){
+  for(const name of names.split('|'))filmByName.set(name,{url,label})
+}
+function setLesson(id,name){
+  const film=filmByName.get(name)
+  const link=get(id)
+  link.hidden=!film
+  if(!film)return
+  link.href='learn.html#'+film.url
+  link.textContent=film.label+' ↗'
 }
 const entries = catalogue
 const index = new Map(entries.map(item=>[item.name,item]))
@@ -1450,12 +1511,13 @@ function setRecipe(item,want=1,have=0){
   product.hidden=!item.icon
   product.innerHTML=iconFor(item)
   get('recipeName').textContent=name
+  setLesson('recipeFilm',item.name)
   const location=item.parts ? 'Quick Craft · '+item.group+' · Row '+item.row : 'Material'
   get('location').textContent=location
   const back=get('trail')
   back.hidden=!trail.length
   if(trail.length)back.textContent='← '+label(trail[trail.length-1].item.name)
-  const craft='Choose Quick Craft, open the card and press Square to craft anywhere. Within eight blocks of the controller, Quick Craft uses your bag first, then storage.'
+  const craft='Hold Select and tap Triangle for Quick Craft. Open the card with Cross. Press Square to craft. Within eight blocks of a Storage Controller, your bag supplies the ingredients first, then storage.'
   get('recipeHelp').textContent=item.steps || [item.hint,item.cells && craft,item.shapeless && 'Any ingredient order works.'].filter(Boolean).join(' ')
   get('quantities').hidden=!item.parts
   get('plan').hidden=!item.parts
@@ -1468,8 +1530,8 @@ function setRecipe(item,want=1,have=0){
   get('place').innerHTML=link?'<button class="linkrow" data-item="'+idFor(index.get(link))+'">'+
     iconFor(index.get(link))+'Make '+htmlText(link)+'</button>':''
   get('locator').hidden=!(item.station || item.machine)
-  get('locator').textContent=item.machine ? 'From Workshop press Left for Processing. Open '+name+' with Cross.'
-    : item.station ? 'Minecraft menu · '+item.station : ''
+  get('locator').textContent=item.machine ? 'In Quick Craft, use L or R to find Processing. Choose '+name+' with Cross. Circle goes back.'
+    : item.station ? 'Vanilla crafting menu · '+item.station : ''
   get('tipbox').hidden=!item.note
   get('tipbox').textContent=item.note||''
   const used=usesOf(item.name)
@@ -1611,7 +1673,26 @@ for(const id of ['want','have']){
   get(id).onchange=()=>{get(id).value=quantity(id);showQuote()}
 }
 showChapter(0,false)
-if(typeof location!=='undefined' && location.hash==='#recipes')showFinder(true)
+function readLocation(){
+  const [view,id] = location.hash.slice(1).toLowerCase().split('/')
+  if(view==='recipes'){
+    showFinder(true)
+    if(!id)return
+    const choice=entries.find(x=>norm(x.name)===norm(id))
+    if(!choice)return
+    get('search').value=get('group').value=''
+    filterRecipes(choice.name)
+    openDetail()
+  } else if(view==='route'){
+    const n=chapters.findIndex(c=>c.key===id)
+    showFinder(false)
+    showChapter(n<0?0:n)
+  }
+}
+if(typeof location!=='undefined'){
+  readLocation()
+  window.addEventListener('hashchange',readLocation)
+}
 </script>
 </body>
 </html>

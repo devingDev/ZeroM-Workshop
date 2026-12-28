@@ -1,0 +1,53 @@
+00:00   What can you do with wheat?
+What do you think we can make with a handful of wheat? Bread, of course. But we can also use it to get to the Moon. I'll use a practice world, with the supplies ready to go. You can try one build at a time.
+
+00:18   Make sauce, cheese and dough. Bake a pizza.
+In the pot, use two tomatoes and one garlic. Make the sauce and take it out. A bucket of milk in the same pot gives us cheese. Two pieces of wheat on the Cutting Board will give us dough. Dough, cheese, and tomato sauce. Choose pizza on the stove and press Cross. It's ready. Cross to take it, Circle to close. Put it down like a block. Who's having the first slice?
+
+01:36   Grow Bio Fuel with one wheat seed
+Now, here's a little job for the rest of the wheat. Round the back, make sure the greenhouse and the Crusher both have power. Start with a sink. That's a water supply you never need to refill. Put the Garden Cloche beside it. That's the little greenhouse. Then a Crusher, and a Bio Generator at the end. Take a look inside the greenhouse. Press Triangle on one wheat seed. It stays in the middle. Half a minute later, out comes the wheat. The Crusher turns it into four pieces of Bio Fuel. Give those to the generator, and look what happens to the power. We can also set a few aside, and use them to make Rocket Fuel.
+
+02:44   Fix No link on an Electrolytic Separator
+This machine splits water into two gases. Hydrogen and oxygen. The separator has power. Put a bucket of water in the middle. If you see No link here, the gas needs somewhere to go. Hold Select, and tap Triangle to open Quick Craft. Go to Chemistry and make a Gas Tank. When you put it down, the name changes to Chemical Tank. That's the one. See this empty space? I'd like to fill it with a Gas Pipe. One bucket in. Two gases out. All of that fits in this one tank. Here comes the blue pipe. This one carries water from the sink. Keep the tank. We'll be using that hydrogen in a moment.
+
+03:46   Turn two Bio Fuel into Substrate
+Three things go into this Reaction Chamber. Can you spot two of them already? There's hydrogen in the tank. Water in the sink. And a cube behind for power. Now try two of those green pieces from the Crusher. There's our first piece of Substrate. Save one for every can of fuel. Or use four to make a builder. Let's see what one of those can dig up.
+
+04:14   Ready for the Moon or going to Mars?
+If you're here for the Moon, you've got the ingredients for fuel. You can skip ahead to the rocket. I'm packing for Mars as well. And I fancy flying home over that garden.
+
+04:29   Start a quarry and check the chest
+A Builder digs a square seven blocks across, straight down. Connect a chest and a powered controller. The card goes in last. Take the card out to pause it. Have a look in the chest.
+
+05:00   Make a pickaxe that smelts the drops
+If you'd rather dig by hand, how about making your own pickaxe? Make the parts in a smeltery. Take them over to the Tool Forge. Look at the two little symbols. The flame smelts the drops. The magnet brings them to me. Hold Down while you mine a vein. Watch the gold in my hotbar. Four ingots just turned into ten.
+
+05:32   Get five crystals from one Osmium Ore
+For powered flight, we need Decay Cores. Here's how to get them from a fission reactor. One piece of raw osmium can turn into five crystals. We'll need three machines. A Gas Pipe runs from the tank to the purple machine. There's a charged cube behind each one. Put a sink on top of the washer. See how the warning disappears? First, dissolve the ore with hydrogen and oxygen from the separator. Press Triangle on the ore. Those five little bottles on the right are called slurry. Take the whole stack over to the washer. There we go. Clean slurry. Just one more stop. Put all five into the crystallizer. Five crystals. Two for the reactor, two for a helmet, and one to spare. And that's where our reactor starts. Let's have a look at the plan.
+
+07:22   Build the shell and add both water sources
+Open the journal. Under Fission, choose Reactor and press Cross. We need 33 casings, the reactor block, and two full buckets of water. Imagine looking straight down. In these pictures, the front is at the bottom. For the floor, lay out a square of nine casings. Just like the oven. Stand at the front. Put the reactor in the middle of the edge closest to you. Fill the rest of that ring with casings. Pour one bucket into the hole. The next ring is all casings. Same hole, second bucket. Nine more on top. Watch for the windows.
+
+08:27   Cool the reactor and add Fissile Fuel
+Let's leave some room for all that power. An empty cube will do nicely. To get fuel, put uranium ore in the Enrichment Chamber. One ore makes two. Before you add fuel, check the water line. It should say source. Try just one. When the windows turn blue, it's running.
+
+08:57   Move the waste into a Waste Barrel
+Over on the right, that's nuclear waste. We want to keep it. Take it to a Waste Barrel. Put it in the left slot and give it a minute. One Decay Core. We'll need four for the suit and two more to fly. I'll make the suit before we leave. The last part we need is on Mars.
+
+09:29   Make Rocket Fuel and fly to the Moon
+Now let's get that wheat to the Moon. Under Beyond, make a rocket and three cans of fuel. Here's how to make a can. Six Bio Fuel, one Substrate, one Coal Coke, and a steel ingot. Bring food, armour, and a pickaxe. We'll be going on to Mars as well. Put your rocket down, tap L, and choose the Moon.
+
+10:20   Find titanium and save four slices of Moon Cheese
+Walk along the edge of a crater. Can you spot those little blue flecks in the rock? Look up at the name. Titanium Ore. Mine it with a pickaxe, and it goes straight into your bag. There it is. Eight pieces, from two little patches in the rock. And what about the yellow ore? Let's try a block. It really is cheese. Save four slices for the next flight. Back at the rocket, move down to Mars. Check the three little numbers. Two cans, four slices of cheese and eight titanium. That's enough.
+
+11:09   Collect four Ember and wake the Mars Warden
+Four pieces of Ember will wake the warden. Look for the glowing red ore. Follow the blue beam and tap L at the altar. See the sparks? Get behind one of those pillars before the red rays come out. Did you spot it? That little gold star by the altar. Pick it up. For the trip home, just use the rocket. It’s free.
+
+12:00   Make the flight unit using a Star Core
+Back home, open Quick Craft and look for the section called Meka Gear. That's the flight unit, right at the bottom. There's our Star Core in the recipe.
+
+12:18   Charge on the side. Link on top.
+Use the unit on the side of a charged cube to fill it up. If you have an Ultimate Energy Cube, tap L on top. Look for the word linked. Keep power going into that cube at home. It'll charge you on the Moon, too. Wear all four pieces. Keep the flight unit in your inventory.
+
+12:41   Double-tap Jump and fly back to the garden
+Double-tap Jump to fly. Hold jump to go up, and use down to come back. Remember that wheat we started with? There it is. Now, where would you fly first?

@@ -1,8 +1,10 @@
 # Workshop 93 • Minecraft PS Vita
 
-**Try building a wall in one tap.** Press **Square**, then **Triangle** in a safe spot. In **Ideas**, choose **Raise a wall**. Press **Cross** for a guide or **Triangle** for the Stone Wand recipe. Spend **3 cobblestone and 2 sticks** with **Square** on the recipe. Hold **Circle** to return to play. If your system swaps Cross and Circle, follow its button icons.
+**Bring 9 cobblestone and 2 sticks.** The Stone Wand uses 3 of the blocks. The other 6 become your first wall.
 
-1. Lay three more cobblestone in a row. Carry three spare.
+Stand somewhere safe. Press **Square**, then **Triangle** for **Ideas**. Find **Raise a wall**. **Cross** shows how it works. **Triangle** opens the recipe. Press **Square** to make the wand, then hold **Circle** to return to play. These are the English controls. If your system swaps Cross and Circle, follow the icons on your screen.
+
+1. Place three cobblestone side by side. Keep the last three in your bag.
 2. Hold your Stone Wand, aim at the top of the middle block, then tap **L**. The second row comes from your bag.
 3. Sneak and tap **L** at the sky to undo. Try a 3×3 floor next, or use the wand to [build an oven](#1--heat-and-steel).
 
@@ -10,15 +12,21 @@ Use **L / R** in Ideas to browse 15 projects. Try growing lunch, connecting two 
 
 ## Choose a world and plan a trip
 
-Start a Survival world with the pack loaded. A fresh world gives you the best chance of finding osmium. Existing terrain keeps its original ores. Make a backup before changing the mod set. Keep the same plugins installed when you reload a modded world.
+Start a new local Survival world with all five mods loaded. Look for Osmium and Uranium Ore in new terrain. Areas you’ve already explored keep their old ores. Back up your saves before changing mods and keep the same set of plugins when you return.
 
 The [Survival route](WORKSHOP_ROUTE.html) opens offline in a browser. Choose a step and select **Through here** for cumulative costs. Include the quarry, count your starter pipe kit or subtract diamond gear you already own. The **Take flight** total includes the trip to the Moon and Mars. Tick **I already have a Star Core** if you have one. Choose **Include wireless charging** to price the Ultimate Cube upgrade too.
 
-Select **Find a recipe** at the top of that page. Try **redstone** in **Storage** for nine recipes, or **16k** for that disk. Each card gives the Quick Craft group and row. Set **Want** and **Have** to count just the shortfall. Select a part to carry that quantity into its own recipe. For example, ask for four Grids and enter one owned. Open the crafting table ingredient to see the twelve planks for the other three. Use the back button on the card to return. A material page lists the recipes that use it.
+Select **Find a recipe**. Try **redstone** in **Storage** or type **16k** to find that disk. A card tells you where to look in Quick Craft. Set **Want** and **Have** to count what’s missing.
+
+Try asking for four Storage Grids when you already have one. Select the crafting table in the ingredients. You’ll see that the other three tables need twelve planks. Use the arrow on the card to go back without losing your quantities. A material page shows what you can make with it.
 
 ## Your journal
 
-Press **Square** while playing and choose **Journal**, or hold **Select** and tap **R**. It opens on the guide you left, or on your next goal when that guide is done. Follow 28 main goals through **Heat → Storage → Power → Pipes → Crops → Ores → Fission → Flight**. Four more tabs come after them. **Beyond** shows the Moon, Mars and the dreams. **Food** goes from the first seed to pizza, burger and spaghetti. **Tools** shows the Smeltery, the Tool Forge and what each metal does. **Tips** explains the Extras switches, the Backpack, Waystones and Quick Craft. Their pages are always open and do not count as goals. Each tab is a picture, the open one also shows its name. Each chapter has a main route. Press Down where there are stars to try one of 31 optional projects. **After** suggests a good time to try a project. You can read any page and earn discoveries in any order.
+Hold **Select** and tap **R**, or press **Square** and choose **Journal**. The journal remembers the guide you left open. If you finished it, you’ll see your next goal. Find a safe spot to read. The world keeps running.
+
+**Follow the pictures.** The 28 main goals take you from **Heat → Storage → Power → Pipes → Crops → Ores → Fission → Flight**. Press **Down** at a star to try one of 31 optional projects. **After** tells you when you might have the parts. You can earn discoveries in any order.
+
+**Looking for a change?** Four more tabs are always open. Try **Beyond** for the Moon, Mars and dreams, **Food** for your first pizza, **Tools** for a pickaxe with two powers or **Tips** for Extras, Waystones, the Backpack and Quick Craft. These pages don’t count towards the 28 goals.
 
 | Control | What it does |
 |---|---|
@@ -35,30 +43,32 @@ Press **Square** while playing and choose **Journal**, or hold **Select** and ta
 
 ## Make something with Quick Craft
 
-Press **Square** while playing to choose **Crafting**, **Journal** or **Vanilla**. Use **Left / Right** to highlight a button, then **Cross** or **Square** to open it. **Circle** cancels. Tap Square twice to open the last one you chose. In Creative the buttons are **Items**, **Crafting** and **Journal**.
+To go straight to **Quick Craft**, hold **Select** and tap **Triangle**. There’s no need to stand by a crafting table. You can even make 3×3 recipes in the field.
 
-Using a **crafting table** opens the same list. So does holding **Select** and tapping **Triangle**. Every card works anywhere, including full 3×3 crafts. Counts are checked again every time you open it.
+Prefer the menu? Press **Square**, choose **Crafting**, **Journal** or **Vanilla** with **Left / Right**, then press **Cross** or **Square**. Press **Circle** to cancel. Tap Square twice to reopen your last choice. In Creative the buttons are **Items**, **Crafting** and **Journal**.
 
-**The game's own recipes are in there too**: 452 of them, in the groups **Building, Decoration, Redstone, Transport, Tools, Armor** and **Food**. These groups show pictures instead of lines. Move with the D-pad, the name and the parts of the selected thing stand below. A green field with a tick can be made right now. **Any planks** means any kind, mixed kinds too. A cake gives your buckets back.
+Using a crafting table also opens Quick Craft. Your ingredient counts refresh each time you open it. If you land on a recipe you were reading earlier, press **Select + Triangle** again to return to the list.
+
+**Looking for an ordinary Minecraft item?** Quick Craft includes 452 recipes in **Building, Decoration, Redstone, Transport, Tools, Armor** and **Food**. Move through the pictures with the D-pad. The name and ingredients appear below. A green tick means you have enough. **Any planks** accepts a mix of wood types. A cake gives your buckets back.
 
 **Banners, fireworks, dyed leather, tipped arrows and repairs** still need Minecraft's own menu. Crouch and use a crafting table **with an empty hand**.
 
 **In Creative**, Items shows everything the game has. **Cross** takes a stack, **Square** takes one.
 
-**Leaving never loses your place.** Tap **Circle** to go back one page. **Hold Circle** to go straight back to the game. Either way your next visit opens the page you left, with the same ingredient or machine step, even after restarting the same version.
+**Return to the game.** Tap **Circle** to go back one page. Hold **Circle** to close the whole menu. The next visit opens the same ingredient or machine step, even after restarting the same version.
 
-**The craft comes with you.** Leave a recipe that still needs parts and it becomes your current craft:
+**Track a missing part.** Close a recipe while you’re still short of ingredients. The game remembers what you were trying to make.
 
-* Look at a machine that makes a missing part and it tells you, for example **Make Steel Ingot 0/4 from Coal + Iron Ingot** at the Coke Oven. A Crafting Table, Storage Controller or Storage Grid shows the next missing part. Other blocks show nothing.
-* When you have the ingredients, the line becomes **Square: add 4 Coal**. Press **Square** and they go into the right slots, from your bag first and then from storage. When the machine is done, **Square** takes the result. At the Coke Oven it also moves the finished coke to the left for you.
+* Look at the machine that makes a missing part. The Coke Oven might show **Make Steel Ingot 0/4 from Coal + Iron Ingot**. A Crafting Table, Storage Controller or Storage Grid shows the next missing part.
+* When the prompt says **Square: add 4 Coal**, press **Square**. The coal moves into the right slot, from your bag first and then from storage. Press **Square** again when the job finishes to collect the result. At the Coke Oven this also moves the coke to the left.
 * Square opens the menu as usual everywhere else. Factories and the Fission Reactor are filled by hand.
-* When the last part is there you see **Steel Casing ready: press Square**. Press **Square** three times: the menu, the recipe, crafted.
+* When you see **Steel Casing ready**, press **Square** to open the menu. Use it again to open the recipe and once more to craft.
 * Parts in your bag count, and so do parts in storage within eight blocks of the controller.
 * Craft it, open another recipe, or leave from the list to drop the current craft.
 
-If you’ve reopened a recipe and want the list, press **Select + Triangle** again. You can also reach Quick Craft through **Select + L → Home**.
+You can also reach Quick Craft through **Select + L → Home**.
 
-**Know the name?** Press **Start** on the list for **Find**. It covers 147 items, from ores to the flight unit. Try **Crusher**.
+**Know the name?** Press **Start** on the recipe list to open **Find**. Try **Crusher**. You can also find raw materials, machine products and the flight unit.
 
 | In Find | What happens |
 |---|---|
@@ -70,9 +80,9 @@ If you’ve reopened a recipe and want the list, press **Select + Triangle** aga
 | Triangle | Jump to the result’s group when it has a recipe or a process. |
 | Circle | Retrace your steps. |
 
-**Already have the materials?** On the normal list press **Left** to step over to the groups, then **Up / Down** to walk through them. **Right** or **Cross** goes back to the items. **L / R** changes the group from anywhere. **Square** jumps to the next green check in that group. Press **Cross** for the card.
+**Know the group?** Press **L / R** to change groups. You can also move **Left** from the first column to the group list, choose with **Up / Down**, then press **Right** or **Cross** to return. In a crafting group, **Square** skips to the next green tick. **Cross** opens a card.
 
-**In Creative everything is free.** Every card can be crafted without parts. In a list, in **Find** and on a machine page **Square** takes the selected thing: a craft gives its usual amount, a material such as Titanium, Ember or Mars Steel a full stack. In Find press **Square** on any of the items, also those you would have to mine or make in a machine.
+**In Creative** you can take things for free. From a list, a Find result or a machine page, **Square** gives you the selected item. Recipes give one batch. Materials such as Titanium, Ember and Mars Steel give a full stack.
 
 1. Use what you carry or stand within **eight blocks of a Storage Controller**. Quick Craft uses your bag first, then takes any missing parts from connected chests and storage disks. There’s no need to open a Grid.
 2. Read the counts. **2/3** means you have two of the three needed. Move **Up / Down** to highlight a part. **Cross** on an arrow opens its recipe. On a gold bolt it shows machine slots. **Start** on an ingredient lists its uses.
@@ -81,11 +91,13 @@ If you’ve reopened a recipe and want the list, press **Select + Triangle** aga
 
 **What will it take?** With two glass in your bag and three or more in storage, the Garden Cloche shows **5/5 Glass** and **3 stored** in teal. The three are already included in the five. On long rows the short label **net** means the same thing. Your new item lands in your bag. Counts refresh for the next batch.
 
-The eight blocks are measured in a straight line from the block at your feet to the controller, including height. Only the nearest controller in your dimension is checked. Give each network exactly one controller. A loose chest or a second network cannot contribute. To craft from your bag alone, move more than eight blocks away. If a machine uses up a supply while you read, Quick Craft checks again before spending.
+**Can Quick Craft see my chests?** Stand within eight blocks of the nearest Storage Controller in this dimension. Distance is measured in a straight line from the block under your feet, including height. A chest needs a connection to that Controller.
+
+Use one Controller per network. Quick Craft can’t combine two networks. Move more than eight blocks away to use just your bag. If a machine takes an ingredient while you read, Quick Craft checks again before you spend anything.
 
 ### Read a machine screen
 
-Faint items in a machine show what belongs in each empty slot and what comes out. They change every moment, one example after the other. Put your own item in, and the result slot shows what it will become. Faint items are only pictures, so you cannot take them.
+The faint items in empty slots are examples. They cycle through recipes until you add something of your own. The right slot then previews what you’ll get. Wait for the real item before trying to take it.
 
 Press Triangle on coal while something else is in the centre, and it goes into the fuel slot.
 
@@ -97,7 +109,7 @@ Open **Workshop → Crusher**. Select **Basic Control Circuit** and press **Cros
 * **Up / Down** highlights a material and its slot or gauge. The bars show what a run consumes or produces. **L / R** switches between steps and a tip. Highlight the machine itself and press **Cross** for its recipe.
 * On a highlighted input, **Cross** follows its recipe when available. **Start** shows its uses. **Circle** returns one step. **Triangle** leaves the instructions. These pages never spend supplies. Use your machine in the world to run the job.
 * For a quest, open its guide with **Cross** and press **Square** when the footer reads **Slots**. The 23 examples use the quest amounts. **Triangle** on the map or guide goes straight to a related craft.
-* For one batch, press **Left** from the Workshop list for **Processing**. Its 39 products are alphabetical. **Square** advances a page. **Cross** opens the diagram and **Triangle** opens the machine recipe.
+* For a single batch, use **L / R** on the recipe list to find **Processing**. Its 39 products are alphabetical. **Square** advances a page. **Cross** opens the diagram and **Triangle** opens the machine recipe.
 
 ### Plan a production chain
 
@@ -105,7 +117,7 @@ Try **Industry → Builder** with one of the four Substrate already in your bag.
 
 1. Open **Bio Fuel**. The Crusher turns two wheat into eight Bio Fuel, leaving two spare.
 2. Go back and open **Hydrogen**. The Electrolytic Separator splits another 150 mB of water into 300 mB of hydrogen and 150 mB of oxygen. Its diagram shows where an optional water bucket goes and where the empty bucket comes out. A full bucket supplies 1,000 mB.
-3. Return to the Reaction Chamber. Use the same controller for water, gas and power. Leave space for the 300 mB of ethylene that the three runs produce.
+3. Return to the Reaction Chamber. Supply water, hydrogen and power. Use a shared controller or connect a Sink, Chemical Tank and Energy Cube directly. Leave room for the 300 mB of ethylene from the three runs.
 
 From a crafting card, the first diagram covers what you’re missing. If you have enough, it shows one example. Deeper steps start with empty reserves and round up to whole batches.
 
@@ -113,22 +125,24 @@ From a crafting card, the first diagram covers what you’re missing. If you hav
 
 A recipe with missing parts shows **Order the parts** when a Storage Controller is within eight blocks. Press **Square**. Storage sends the materials through the machines on its network, step by step, and does the crafting table steps in between itself. A Heat Generator, for example, turns iron and coal into steel and cobblestone into a furnace.
 
-* The card, and the line under a Storage Controller you look at, say what is going on: **Making 4 Steel Ingot**, **Bring 4 Glass**, **Connect: Crusher** or **Energized Smelter: Low power**.
-* You can walk away or close the journal. When everything is there, **ready: press Square** appears. The final craft stays yours.
+* Check the card or aim at a Storage Controller to see the next step. **Making 4 Steel Ingot** shows progress. **Bring 4 Glass** means you need to supply glass. **Connect: Crusher** asks for a machine. **Energized Smelter: Low power** means the Smelter needs energy.
+* Close the Journal and explore while you wait. When all the parts are ready, look for **ready: press Square**. You still make the final item yourself.
 * Press **Square** on the card again to stop. What has been made stays in storage.
 * One order runs at a time and only for one craft. It ends when you leave the world.
 * Machines need power and an item connection to the network, as usual. A machine the order needs leaves its own filter alone until that work is done.
 * Gases, crops and reactor products are not started for you. The card asks for them.
 
-**Tags protected** means a matching item carries extra data. Bring plain materials and undamaged gear. **Bag full** means there is no room for the result after spending the ingredients. Reopen the card to refresh its counts after changing your supplies. Quick Craft uses the local player’s 36 inventory and hotbar slots. Equipped armour stays equipped.
+**Tags protected** means a matching item carries extra data. Bring plain materials and undamaged gear. **Bag full** means the result won’t fit even after the ingredients are spent. Quick Craft uses the 36 slots in your bag and hotbar. Equipped armour stays on. Reopen the card to refresh the counts.
 
-The journal leaves the world running. Find a safe spot and land before reading. These are the default controls. Follow the on-screen button icons if your system reverses Cross and Circle. The journal remembers discoveries with your world. Hold new items in your inventory for half a second. A short notice confirms a new goal. Checkmarks stay when you spend those items. Some goals need a working machine, such as producing double dust or digging the first block with the Builder.
+**When does a goal count?** Keep a new item in your bag for half a second. Watch for a message. The tick stays after you use the item. Some goals need a machine to finish a job, like doubling an ore or digging the first block with a Builder.
+
+Discoveries stay with the world. Find a safe place to read. If you’re flying, land first.
 
 ## Kitchen: crops and cooking
 
-The **Food** tab of the journal shows all of this in pictures. The stations are also in Quick Craft under **Food, tools**, and **Select + L → Cookbook** opens the list of dishes anywhere, without the item.
+Open **Food** in the journal to see the recipes in pictures. Hold **Select**, tap **L** and choose **Cookbook** for the full dish list. You can open it anywhere, even without the book.
 
-Break **tall grass** to find seeds. Plant them on farmland near water, like wheat. Bone meal works, and so does L on a ripe plant with Harvest crops on.
+Break **tall grass** to find seeds. Use a hoe with **L** beside water, then plant on the same square with **L**. Wait for the crop to ripen or use bone meal. With **Harvest crops** on, tap **L** on the ripe plant and it will grow again.
 
 | Planted from seeds | Planted directly |
 |---|---|
@@ -136,7 +150,7 @@ Break **tall grass** to find seeds. Plant them on farmland near water, like whea
 
 Everything except rice and beans can be eaten raw, but raw food fills little. The Garden Cloche grows all of them, and each harvest is worth 4 Bio Fuel in the Crusher.
 
-Three stations turn crops into 41 dishes. Craft them at a crafting table in the **Food** tab: go to the first column, the golden apple, and scroll it with the **left stick**.
+**Three stations, 41 recipes.** Find the Cutting Board, Cooking Pot and Stove in **Quick Craft → Food, tools**. In the vanilla crafting menu, look in the first column of **Food**, under the golden apple. Scroll with the **left stick**.
 
 | Station | Crafted from | For |
 |---|---|---|
@@ -145,9 +159,11 @@ Three stations turn crops into 41 dishes. Craft them at a crafting table in the 
 | Stove | 5 bricks, furnace | Pizza, burgers, fries and roasts. It is always hot and needs no fuel. |
 | Cookbook | Book, wheat | Shows every dish and what you still need, anywhere |
 
-Press **L** on a station. Dishes you can make now are on top, the others say what is missing. Pick one and make one or up to eight. Ingredients come from your bag first, then from the storage network you are standing at. They are only used when a dish is done. The page shows a bar and the seconds left. What is done waits in the slot on the right until you pick the slot and press **Cross**. You can close the page, it stays in the station, also when you leave the world. With a full bag the rest stays there too. Walk more than 12 blocks away and cooking stops, nothing is lost.
+Press **L** on a station. Dishes you can make now appear first. Choose one and press **Cross**. Watch the timer, then select the finished dish on the right and press **Cross** to take it. To change dishes, collect the first one and reopen the station.
 
-A pizza is placed like a block. Press **L** to take a slice, four times. A slice gives Strength for 1:30, one with pineapple Extra hearts.
+You can cook up to eight portions. Each one spends ingredients when it finishes, from your bag first and then from nearby storage. Stay within 12 blocks to keep cooking. If you walk away, the timer pauses. Finished food stays at the station even if your bag is full or you leave the world.
+
+**Pizza for four.** In a heated pot, cook two tomatoes and one garlic into Tomato Sauce. Use a milk bucket to make cheese. Turn two wheat into dough at a Cutting Board. Combine one dough, one cheese and one sauce at a Stove. Place the pizza like a block and press **L** for a slice. There are four. Regular pizza gives 90 seconds of Strength. Pineapple pizza gives extra hearts.
 
 | Dish | Made on | From | Drumsticks | Effect |
 |---|---|---|---|---|
@@ -210,7 +226,9 @@ An axe fells the whole tree. The leaves wither within a minute or two and drop n
 
 ## Tools from the smeltery
 
-Tools made of two metals. The head decides how fast and how long a tool works, and each metal brings its own power. A stick makes a plain handle. A metal rod adds the power of a second metal, or doubles it when both are the same.
+**A pickaxe can do two jobs.** The head sets the speed, durability and first power. A stick gives you a plain handle. A metal rod adds a second power. Use the same metal twice to double its effect.
+
+For a pickaxe that smelts the ore it mines and brings the drops to you, try an **Ember Steel head** and an **iron rod**. Look for a flame and a magnet at the Tool Forge.
 
 | Block | Crafted from | For |
 |---|---|---|
@@ -219,7 +237,7 @@ Tools made of two metals. The head decides how fast and how long a tool works, a
 | Smeltery Bricks | 4 bricks, 4 gravel, 1 steel, makes 9 | The walls of the Big Smeltery, 26 of them. |
 | Tool Forge | 3 iron ingots over 3 oak planks | Joins a head and a handle. Mends worn tools. |
 
-Both recipes are in the **Tools and Weapons** tab: stay on the first column, the pickaxe, and scroll up once or twice with the **left stick**.
+Find both stations in **Quick Craft → Food, tools**. In the vanilla crafting menu, open the first column of **Tools and Weapons** and scroll up from the pickaxe with the **left stick**.
 
 | Metal | Power | On a pickaxe, axe, shovel or hammer | On a sword | Uses |
 |---|---|---|---|---|
@@ -233,15 +251,17 @@ Both recipes are in the **Tools and Weapons** tab: stay on the first column, the
 | Titanium | Swift | Digging makes you dig faster still. | Hits make you run faster. | 1500 |
 | Mars Steel | Fierce | Breaks very hard blocks up to four times as fast, and digs at full speed under water. | Each kill makes you stronger for a while. An axe does this too. | 1900 |
 
-A pickaxe or axe head takes 3 ingots, a blade 2, a hammer head 5, a shovel head 1 and a rod 1. Two powers differ: a gold axe gives more experience for kills, like the sword, and a gold shovel finds flint in gravel far more often. The new axes fell whole trees too. Four metals are melted from others in the Smeltery: Ember Steel (steel, 2 blaze powder), Rose Gold (iron, gold, glistering melon, makes 2), Slime Steel (steel, 2 slimeballs) and Mars Steel (2 steel, 1 Titanium, 1 Ember, makes 2). Titanium comes from the Moon, Embers from Mars.
+**How many ingots?** A shovel head or a metal rod uses one. A sword blade needs two, a pickaxe or axe head three and a hammer head five. An axe can fell a whole tree. A gold axe gives extra experience for kills, like the gold sword. A gold shovel finds more flint in gravel.
+
+**Try a new metal.** Melt one steel with two blaze powder for Ember Steel, or use two slimeballs instead for Slime Steel. One iron, one gold and a glistering melon give two Rose Gold. For two Mars Steel, mix two steel with one Titanium from the Moon and one Ember from Mars.
 
 ### Big Smeltery
 
-Build a solid 3x3x3 cube with lava or magma right below it: 26 Smeltery Bricks and the Big Smeltery in the middle of its front. It then becomes one machine and its windows show the molten metal. Press **L** on any of its blocks. Pipes fit anywhere on it, a hopper only on the block with the spout.
+Build a solid **3×3×3** cube over lava or magma. Use **26 Smeltery Bricks** and put the **Big Smeltery** in the centre of the front face. The windows show the molten metal when it forms. Press **L** on any block to open it. Pipes fit anywhere. A hopper needs the block with the spout.
 
-* **Put metal in** lists the four alloys first: one press puts a whole batch in, from your bag or from storage nearby. Below are the single metals.
+* Choose **Put metal in**. The four alloys appear first. One press adds a batch using ingredients from your bag or nearby storage. Scroll down for individual metals.
 * All parts melt into one tank for 32. As soon as everything for an alloy is in, it mixes by itself. The line at the bottom says what is missing.
-* Pick a metal in the tank to cast it: one ingot, all of it, ingots without end, or a tool part. The result waits in the slot, or goes into storage by pipe.
+* Choose the metal in the tank. Cast one ingot, all of it, a continuous supply of ingots or a tool part. Collect the result from its slot or use a pipe to send it to storage.
 * Iron, gold, steel and Titanium never mix without Blaze Powder, slime, a melon or an Ember. An extra one of those can be taken out again.
 * If you mine it, everything inside falls out.
 
@@ -249,11 +269,11 @@ The small Smeltery stays the quick way to a single part. The Grid's automatic cr
 
 A **hammer** digs 3 by 3 and lasts four times as long. Hold **D-pad Down** for a single block. It leaves chests, machines and anything harder than the block you hit alone.
 
-These tools never break. With the last use gone a tool stays in your bag, **worn out**: it digs nothing it was made for and does not hit. One ingot of the head's metal brings back a quarter of the uses at the Tool Forge, for iron half of them.
+**Worn out?** A worn tool stays in your bag, but it can’t dig or hit. Take it to the Tool Forge. One ingot of the same metal as the head restores a quarter of its durability. An iron head gets half back.
 
 ### Armour from Titanium and Mars Steel
 
-Made at the crafting table in the usual shapes: 5 ingots for a helmet, 8 for a chestplate, 7 for leggings, 4 for boots.
+Open **Quick Craft → Beyond** and look for the metal you want. A helmet needs 5 ingots, a chestplate 8, leggings 7 and boots 4.
 
 | Set | Protection | All four pieces |
 |---|---|---|
@@ -264,7 +284,9 @@ This armour never breaks. A piece that is nearly worn out comes off and goes int
 
 ## Extras and world settings
 
-**Select + L → Extras** shows every switch as a picture, sorted into seven groups. A lit picture is on, a dark one is off. Move with the D-pad, the line below says what it does, **Cross** flips it. Your choices count for all worlds. These switches start with the following settings.
+Hold **Select** and tap **L**. From Home, choose **Extras** with **Cross**. Use the D-pad to explore seven groups of switches. Read the line below a picture to see what it changes. **Cross** toggles the setting. A lit picture means on. **Circle** goes back. These choices apply to all your worlds.
+
+**Try a minimap.** Find **Minimap** at the bottom left. Switch it on, then tap **Circle** twice. Walk a few steps and check the upper right of your screen. The table shows the default settings.
 
 | Switch | Default | How it works |
 |---|---|---|
@@ -302,54 +324,68 @@ This armour never breaks. A piece that is nearly worn out comes off and goes int
 
 **Sneak while chopping** for a single log. Tree felling looks for a rooted trunk and a matching leafy crown. Unloaded terrain, oversized trees, buildings and neighbouring trunks may stop it early. A tree-shaped build can also match, so sneak or switch the feature off near your base. Leaves decay normally.
 
-**Mine a vein.** Hold **D-pad Down** and mine an ore with any pickaxe that can harvest it. Touching ore of the same kind follows, corners included, up to 64 blocks with the first one and no more than six blocks away from it in each direction. Without Down you mine one block as usual. Stone is never included. Let go of Down to stop. Stay nearby and keep the same pickaxe selected. All drops and XP land at your feet, wherever the ore was. Drops, XP and tool wear are the normal ones, and it stops before the last use of your pickaxe. Down also toggles sneaking, so tap it again if you end up crouched. Vein mining works either way.
+**Mine a vein.** Hold **D-pad Down** while mining ore. Use a pickaxe strong enough for that ore. Stay nearby with the same tool selected. Release Down to stop. Tap Down again if you want to stop crouching.
+
+The pick follows matching ore, even around corners. It leaves the stone alone. You can mine up to 64 blocks at once, within six blocks of the first ore along each axis. Drops and XP land at your feet. Normal tool wear applies. Vein mining stops before the last use of your pickaxe.
 
 **Use the magnet.** Items you throw yourself stay on the ground. Switch it off near farms or droppers whose items should land in a hopper.
 
 **Read your food.** The item description lists hunger and saturation. While you play, the gold outline around the drumsticks is your saturation. Each full outline is two points. Hold food you can eat now and the drumsticks and outlines it would add fade in and out.
 
-**Find your gravestone.** With Keep Inventory off, a gravestone appears where you die and holds everything you carried, armour and off hand included. The chat gives its position. Use it to put every item back in its old slot. Whatever finds no room stays inside. Breaking it drops the contents, but explosions leave it standing. After a fall into the void or a death in lava, it stands where you last had ground under your feet. XP drops as usual.
+**Find your gravestone.** With Keep Inventory off, check the chat for coordinates after you die. Your belongings are in the grave, including armour and the item in your off hand. If you died in lava or the void, look where you last stood on solid ground.
 
-**Sort your items.** Press **R** on the normal inventory screen to sort the 27 bag slots. The hotbar keeps its order. On a chest or shulker box screen, R sorts that box and leaves your bag alone. Sorting needs a solo local world. Items are grouped by type and matching stacks are combined. Named, enchanted and filled items move but never merge. R does not sort the Storage Grid, a Disk Drive, filters, the Creative inventory or other screens.
+Use the grave to put things back in their old slots. Anything that won’t fit stays inside. Breaking the grave drops the contents. Explosions leave it standing. XP drops as usual.
+
+**Sort your items.** In a solo local world, open your inventory and press **R** to sort the 27 bag slots. Your hotbar stays in order. With a chest or shulker box open, **R** sorts that box instead.
+
+Matching stacks combine. Named, enchanted or filled items can move but stay separate. Sorting skips the Storage Grid, Disk Drive, filters and Creative inventory.
 
 Extras can also set noon or midnight in a local world. The two actions change the sky clock and leave workshop timers alone. Use **Dev** actions only in a disposable world.
 
 The name of the block under your crosshair appears at the top of the screen. The label distinguishes variants such as Granite, Polished Granite, Red Sand and Dark Oak Logs. Beds and banners show the family name. Aim at a machine and use a regular book for a tip or an empty hand to open it.
 
-**Big Torch.** Four torches, two steel and a Coal Coke. No monster appears within 4 chunks of it, so 9 x 9 chunks around one torch are safe, dark corners and caves included. Animals still come and spawner blocks still work. Monsters from outside can still walk in. Press **L** on it to see that it works. One world can hold 64.
+**Big Torch.** Craft one with four torches, two steel ingots and one Coal Coke. Press **L** on it to check that it’s working. It stops natural monster spawns in a 9×9 square of chunks, including dark caves. Animals and monster spawners still work. Monsters can walk in from outside. You can have up to 64 Big Torches in one world.
 
 A smaller second line shows what the block is doing, such as **Working 45%**, **Add fuel or RF** or **Growth 42%**. It covers Mekanism and Workshop machines, tanks, cubes, the reactor, the energy stored in a Storage Controller and growing crops. Green means running or ready. Amber means it needs something from you.
 
 ## 1 • Heat and steel
 
-Find clay near water and smelt twelve clay balls into **bricks**. Take twelve cobblestone and three coal as well. Highlight **Heat → Oven** and press **Triangle**, then **Square** three times. That makes 27 Coke Oven Bricks.
+Find clay near water. Smelt **12 clay balls** into individual brick items in a furnace. Bring **12 cobblestone and 3 coal**. Save another **3 coal and 3 iron ingots** for the first batch of steel. You’ll also need fuel for your furnace.
+
+Hold **Select** and tap **R**. Choose **Heat → Oven**. **Cross** shows the layers. **Triangle** opens the recipe. Press **Square** three times on the card to make 27 Coke Oven Bricks.
 
 | Corners | Edges | Centre | Makes |
 |---|---|---|---|
 | Four individual bricks | Four cobblestone | Coal | 9 Coke Oven Bricks |
 
-**Build it.** Stack the 27 bricks into a solid cube, three blocks each way, without a hole in the middle. The last brick turns the cube into one Coke Oven, and its mouth faces you. The guide **Build a Coke Oven** in the journal has a picture of it. Press **L** on any of its blocks to open it. Pipes, chests and orders from storage work on every outer block too. If you mine one of its bricks, the oven falls back into plain bricks and drops what was inside.
+**Build it.** Lay out a solid 3×3 floor. Copy that layer twice. Fill all three centres too. The last brick turns the cube into one Coke Oven with its mouth facing you. If you still see plain bricks, check the hidden middle block.
+
+Press **L** on any brick to open the finished oven. Pipes, chests and orders from storage work on every outside face. Mining a brick dismantles the oven and drops its contents.
 
 **Wand shortcut.** Make the first 3×3 layer by hand. Stand two blocks up beside it, aim at the top of the centre brick and tap **L**. Aim again at the new centre brick and repeat. The completed oven stays together if you undo. Mine a brick to dismantle it.
 
 For single-block machines, stand where you want the front and place them on a floor or against a wall. The front faces you, like a furnace. Machines from older saves still face north. Empty a machine, drain its reserves and remove its upgrades before moving it.
 
-1. Put three coal in the middle of the oven. A big oven bakes up to three together in 90 seconds. Smelt five sand for storage while it runs.
+1. Highlight three more coal in your bag and press **Triangle** to load the centre slot. The oven bakes up to three together in 90 seconds. Smelt five sand into glass for storage while it runs.
 2. Select the finished coke on the right. Press **Cross**, move **Left** twice and press **Cross** to put it in the left slot. Highlight three iron ingots in your inventory and press **Triangle** to load the middle.
 3. Collect three steel after 60 seconds. Short of iron? Even a single pair works. Clear the output between batches. The Compact Coke Oven from the Moon takes eight seconds per item on each pass.
-4. Put one steel toward the Heat Generator. Keep the other two for the Infuser. Mine osmium below Y60 in new terrain and smelt it.
+4. Keep two steel ingots for the Infuser. Mine Osmium Ore below Y60 in new ground and smelt it. Open **Quick Craft → Workshop → Heat Generator**. Use your third steel with four iron ingots, two osmium ingots, one furnace and one redstone. Place the generator with room for two blocks beside it. We’ll connect it next.
 
 Press Down in Heat to visit **Casing** and **Osmium**. Save the Steel Casing for your first Enrichment Chamber. Spare osmium packs into a block at the table. Choose **Parts** in Quick Craft to unpack that block anywhere. Smelt ore for your first ingots.
 
 ## 2 • Connect storage
 
-The starter workshop through the Infuser costs **16 iron** (turn three into steel), **3 osmium**, **10 redstone**, **5 glass**, **1 gold ingot**, **6 coal**, **12 brick items**, **36 cobblestone** and **20 planks**. That includes two chests and the crafting table that goes into the Grid. Bring extra fuel, mining tools and a working furnace for smelting.
+**Shopping list for the oven, storage and Infuser.** This includes the generator, two chests and the crafting table used in the Grid. You’ll make three furnaces as ingredients. Keep a working furnace and some extra fuel.
 
-1. Open **Select + Triangle → Storage**. Make a Controller with iron corners, redstone edges and a gold ingot in the middle. Place it beside the generator. Put a chest against another side.
+Gather **16 iron ingots** (turn three into steel), **3 osmium ingots**, **10 redstone**, **5 glass**, **1 gold ingot**, **6 coal**, **12 brick items**, **36 cobblestone** and **20 planks** in total. If you’ve already built the oven and generator, you’ve spent part of this list.
+
+1. Hold **Select** and tap **Triangle**. Open **Storage**. Make a Storage Controller with four iron ingots in the corners, four redstone on the edges and a gold ingot in the middle. Place it beside the generator. Put a chest against the back of the Controller. Keep the face opposite the generator free for the Infuser.
 2. Make eight Storage Cables with two glass and one redstone. Run one from the controller to a second chest. Drop a stack into the second chest. Use the controller to check the network.
-3. Make a crafting table as an ingredient. Combine it with three glass, two redstone and three iron for a Storage Grid. Put the Grid against a cable. Open it empty-handed and take the stack back.
+3. Make a crafting table as an ingredient. Combine it with three glass, two redstone and three iron ingots for a Storage Grid. Put the Grid against a cable or the Controller. Open it empty-handed with **L**. Check for your stack. You can take it back or leave it there for Quick Craft.
 
-The Grid shows up to 53 kinds and leaves a slot for deposits. Flick the right stick vertically to scroll. Flick right to switch from the most plentiful to A–Z to the fewest. Reopening the Grid resets the sort. Rename paper to **iron** at an anvil and use it on the wired Grid to search. Keep named and enchanted items in a separate chest.
+**Try a craft from storage.** Put three cobblestone in one chest and two sticks in the other. Empty your bag of those ingredients. Stand within eight blocks of the Controller and open **Workshop → Stone Wand** in Quick Craft. The stored count includes both chests. Press **Square** on the card, then check the Grid. The blocks and sticks should be gone. A Disk Drive is optional.
+
+The Grid shows up to 53 kinds of item and leaves a slot for deposits. Flick the right stick vertically to scroll. Flick it right to cycle between most first, A–Z and fewest first. Reopening the Grid resets the sort. To search, rename paper to **iron** at an anvil and use it on the wired Grid. Keep named and enchanted items in a separate chest.
 
 From **Storage**, press **Down** to visit these projects. All six have their own guides and recipes.
 
@@ -362,7 +398,9 @@ From **Storage**, press **Down** to visit these projects. All six have their own
 | Craft | Put the wired Grid on a crafting table. Store two iron and one glass. Keep a free slot. Use an Item Pipe on the Grid for eight more pipes. You keep the sample. Or put iron, glass, iron in one row of a dropper beneath the table and use a stick on the Grid. |
 | Remote | Make a Wireless Grid with a spare Grid, six iron, a redstone and an Ender Pearl. Link it by using it on your controller. Move away and use it in the air. Opening the linked Grid completes the project. It also works across dimensions. |
 
-**Planning all six projects?** For both ports, a drive, one disk of each tier, a Wireless Grid and eight sample Item Pipes, keep two of your starter cables. Bring 35 iron ingots, 18 redstone, 12 glass, 20 planks, seven cobblestone, one gold ingot, one diamond, one emerald and one Ender Pearl. This covers the spare Grid and its table. Bring two separate chests for the ports and put another two iron and one glass in storage for the Grid crafting exercise.
+**Planning all six projects?** Keep two starter cables. To build both ports, a drive, one disk of each tier, a Wireless Grid and eight sample Item Pipes, gather 35 iron ingots, 18 redstone, 12 glass, 20 planks, seven cobblestone, one gold ingot, one diamond, one emerald and an Ender Pearl. This includes the spare Grid and its table.
+
+Add a separate chest for each port. For the Grid crafting exercise, put two more iron ingots and one glass in storage.
 
 Returning to an older world? Open the connected Grid for Controller and Grid credit. Use the cable itself for the Cable goal. Open a populated drive to earn both Drive and Disks. Use existing Importers and Exporters to rediscover them.
 
@@ -370,16 +408,22 @@ Returning to an older world? Open the connected Grid for Controller and Grid cre
 
 Reserve three raw osmium ore in your inventory for chemistry before setting an ore filter.
 
-* Use the two saved steel to build a Metallurgic Infuser. Put it against the controller opposite the generator or use a Storage Cable. Feed the generator fuel or place lava beside it.
+* Under **Workshop**, craft a **Metallurgic Infuser** with your two saved steel, two furnaces, two redstone, an osmium ingot and two iron ingots. Put it against the Controller opposite the generator, or join it with a Storage Cable. Give the generator fuel or place lava beside it.
 * Put redstone in the infusion slot. Infuse osmium for Basic Control Circuits and iron for Infused Alloy. An Advanced Control Circuit takes a basic circuit between two alloys.
 * Open **Power** and press Down for **Carbon**. Put one Coal Coke on the left and two iron ingots in the centre. Retrieve the Enriched Iron and put it back in the centre. The second pass completes the project. Smelt the two Steel Dust. One Coal Coke gives 40 carbon, enough for both passes.
 * Build an Enrichment Chamber. Each iron, gold or osmium ore now gives two dust. Enrich coal to get eight times the carbon from it. Try an Energized Smelter or a factory when your furnace falls behind.
 
 Start with one Speed and two Energy upgrades. A five-second job takes 3.75 seconds at the same 20 FE per tick. Each Muffling upgrade makes a machine quieter, and four make it silent.
 
-**Using the D-pad.** Press Down from the hotbar to reach the machine or Up from the first inventory row to reach its lower controls. In the Coke Oven, use Left and Right to move between Coke, Input and Output. In a factory, Up and Down keep you in the same lane. Follow the arrow below each input to see how close that lane is to finishing. Use the stick to hover over gauges.
+**Reach the slots.** Press **Down** from the hotbar to reach the machine. Press **Up** from the first inventory row to reach the lower controls. In the Coke Oven, **Left / Right** moves between Coke, Input and Output. Use the stick to point at a gauge.
 
-**Loading a machine.** Triangle puts a recipe ingredient in the middle or an upgrade in its own slot. Machines accept only ingredients they can use. In the Enrichment Chamber, coal is also an ingredient. Move coal into the left slot by hand to burn it as fuel. A factory fills matching lanes first and spreads the remaining work automatically. **Output blocked** can mean that a whole batch won’t fit. Leave space for two dust when doubling ore. **Add fuel or RF** means the job has paused and will resume when it has enough power.
+In a factory, **Up / Down** stays in the same lane. The arrow below each input shows that lane’s progress.
+
+**Load a machine.** Highlight an ingredient in your bag and press **Triangle**. It goes in the middle. An upgrade goes to its own slot. A factory fills matching lanes first, then shares out the rest. Machines only accept ingredients they can use.
+
+**Coal in the wrong slot?** The Enrichment Chamber can process coal as an ingredient. To burn it as fuel, move it into the left slot by hand.
+
+**Output blocked** can mean the batch won’t fit. Leave room for two piles of dust when doubling ore. **Add fuel or RF** means the job will resume once it has enough power.
 
 **Solar panels** need no fuel. Give them open sky and put them beside a Storage Controller or on a pipe that carries power.
 
@@ -393,7 +437,9 @@ Start with one Speed and two Energy upgrades. A five-second job takes 3.75 secon
 
 At home the first four make half in rain and nothing at night. On Mars they work day and night, on the Moon too and twice as strong.
 
-**The Space Drill** works for you on the Moon and Mars, also while you are at home. Give it power: a solar panel, an Energy Cube or a generator against its side, or an RF pipe. Leave, come back and press **L** on it. It holds 18 stacks. It never runs out and does not dig up the ground. Chests, hoppers and shulker boxes that touch it are filled by themselves.
+**Space Drill.** Leave one on the Moon or Mars to work while you’re at home. Set a solar panel, Energy Cube or generator against it, or use an RF Energy Pipe. When you return, tap **L** on the drill.
+
+It holds 18 stacks and fills adjacent chests, hoppers and shulker boxes automatically. The drill keeps finding materials without leaving holes in the ground.
 
 | Power beside it | One find every |
 |---|---|
@@ -402,37 +448,51 @@ At home the first four make half in rain and nothing at night. On Mars they work
 | 1 Elite Solar Panel | 9 seconds on the Moon, 19 on Mars |
 | 1 Titanium or Star Solar Panel | 6 seconds |
 
-On the Moon it finds quartz, redstone, glowstone dust, diamonds, Titanium and Moon Cheese, on Mars iron ore, osmium ore, gold ore, diamonds, Ember and emeralds. About one find in seven is a diamond, one in 400 a Star Core. It never brings rock or sand, and no coal: it needs power from you. Parts: 3 steel, 2 Titanium, 2 Osmium Crystals, 1 Advanced Circuit, 1 piston. The crystals come from the fivefold ore line.
+**On the Moon** the drill finds quartz, redstone, glowstone dust, diamonds, Titanium and Moon Cheese. **On Mars** it finds iron ore, osmium ore, gold ore, diamonds, Ember and emeralds. About one find in seven is a diamond and one in 400 is a Star Core. It skips rock and sand. Supply your own power because it won’t find coal.
 
-**Reading a generator.** The Heat Generator produces 80 FE per tick from fuel, enough for four basic processors. Each lava block touching it adds 4 FE per tick. The Bio-Generator produces 140 FE per tick for five seconds per Bio Fuel. Both show the power accepted by the controller or a directly connected Energy Cube. At **Grid full** they stop burning fuel. **Connect RF** means you need a path to a controller or an Energy Cube. Try an RF Cable or put the generator beside the cube.
+**To make a drill**, bring three steel ingots, two Titanium, two Osmium Crystals, one Advanced Control Circuit and a piston. You can make the crystals in the fivefold ore line.
+
+**Reading a generator.** The Heat Generator produces 80 FE per tick from fuel, enough for four basic processors. Each lava block touching it adds 4 FE per tick. The Bio-Generator produces 140 FE per tick for five seconds per Bio Fuel. Both show the power accepted by the controller or a directly connected Energy Cube. At **Grid full** they stop burning fuel. **Connect RF** means you need a path to a controller or an Energy Cube. Try an RF Energy Pipe or put the generator beside the cube.
 
 **Moving an old stack.** If a machine says **Remove old items**, take the contents out, close it and open it again. The normal screen returns once the unused slots are empty.
 
-**Where did the result go?** Connected machines can send products straight to storage if the connection allows item output and there’s room. Check the Grid first. Disks fill before chests. Iron can make both alloy and steel. Put the material you want on the left first. Changing material restarts the current job. Unused carbon, redstone and diamond are stored separately. The Infuser dissolves material when a powered recipe needs it. A stack still in the left slot has yet to be spent. The three coloured gauges show the dissolved balances. Move the pointer over a row to check its capacity. Idle redstone shows points. Iron takes 10 points per alloy and osmium takes 20 per circuit. Put one of them in to see how many operations your supply covers.
+**Where did the result go?** Look in the Storage Grid. If a connected machine allows item output and storage has space, it can send finished items there. Disks fill before chests.
+
+**Iron makes the wrong thing?** The Infuser can turn it into alloy or help make steel. Put the material you want in the left slot first. Changing it restarts the job. A stack still on the left hasn’t been spent. Material dissolves when a powered recipe needs it.
+
+**Read the gauges.** The three colours track unused carbon, redstone and diamond separately. Point at a row to check its capacity. Redstone shows points while idle. Try adding iron or osmium to see how many jobs you can run. One alloy needs 10 points and a circuit needs 20.
 
 ## 4 • Pipe controls
 
-Try two separate chests joined by an Item Pipe. Use the Configurator on the pipe and set the supply chest to **Pull**. Leave the other on **Push**. Try moving cobblestone before connecting machines.
+**Try moving cobblestone.** Leave a one-block gap between two chests. Put a few cobblestone in one. The goal is to move them into the empty chest without opening the first one again.
 
-* Open Transport at a crafting table. Put iron, glass and iron across a row. The row alone makes eight Item Pipes. Add redstone, a bucket, gold or a diamond under the glass for four RF, fluid, gas or Universal Pipes respectively. Save a Universal Pipe for the reactor floor.
-* **Item, RF, fluid and gas** lines carry separate channels. A Universal Pipe carries all four. The storage network’s cables also carry all channels, but only a Fluid or Universal Pipe can collect water from a nearby source. A single machine can use power from one line and a tank on another. A controller takes priority on each channel it can reach.
-* Craft a Configurator with iron at top left, top right and bottom centre, and redstone in the centre. Use it on an Item, Universal, Extracting or Filtered Pipe. The page shows the pipe in the middle and its six neighbours the way you face them: Front, Behind, Left, Right, Above and Below. Pick a chest or machine with the D-pad and press Cross. The dots show which way things move. **Pull** takes from that neighbor. **Push** delivers there. Pipe links work both ways. Circle closes the panel.
-* Use the Configurator directly on a machine face to cycle automatic routing, item input, item output, RF, fluid, gas, disabled and back to automatic. Check both ends of a direct connection. A disabled face also blocks a tank or cube. A hopper above a single machine can supply recipe ingredients. It leaves hidden slots, outputs and filter samples alone. Use the controller to feed factory lanes.
-* Move named, enchanted and filled items directly between chests. The storage network handles ordinary stacks and keeps special items out of its generic disk slots.
-* Empty a controller’s energy and gas buffers before breaking it. Removing the block releases its network slot.
-* A filtered extractor needs a sample. Leave room for the items at the destination, either in a matching stack or a free slot. Check for a redstone stop signal if nothing moves.
+* Hold **Select** and tap **Triangle** for Quick Craft. Choose **Pipes → Item Pipe**. Two iron ingots and one glass make eight. Press **Square** on the recipe. Place one pipe in the gap.
+* Under **Pipes**, make the **Configurator**. It’s the wrench. It costs three iron ingots and one redstone. Hold it and tap **L** on the **pipe**. The six positions on the page match the direction you’re facing.
+* Use the D-pad to highlight the chest that holds your blocks. If it says **Push**, press **Cross** once. Stop on **Pull**. The yellow arrow should point away from this chest.
+* Check the other chest. Leave it on **Push** with a blue arrow pointing in. Press **Circle** to close the panel. Open the receiving chest and look for the blocks.
+* **Ready for gold?** Try the same setup with two Gold Ore in the supply chest and a powered Enrichment Chamber at the other end. Four Gold Dust should arrive in the output slot. Check the Storage Grid too if the machine can export to storage.
+* If the Chamber has no power, run a red RF Energy Pipe to it from the Controller or a charged Energy Cube. One line for items and another for power is enough.
+* A Filtered Extracting Pipe needs a sample. Leave room at the destination, either in a matching stack or a free slot. Check for a redstone stop signal if nothing moves.
+
+**Use the wrench on a machine face.** Stand high enough to see the top of the Chamber. Tap **L** there with the Configurator. Read the newest message after each tap and stop at **Item output**. Crouch and place an Energized Smelter directly above it. Leave the underside of the Smelter on **Auto**. Give the Smelter its own connection to the red power line. Four dust become four ingots.
+
+Each tap changes only the face you touched. The settings cycle through Auto, item input, item output, RF, fluid, gas, disabled and back to Auto. A disabled face also blocks a tank or cube. Check both ends. A hopper above a single machine can feed ingredients. Use a controller for factory lanes.
+
+**Which pipe do I need?** Item Pipes carry stacks. Add redstone, a bucket, gold or a diamond under the glass in the Item Pipe recipe to get four RF, Fluid, Gas or Universal Pipes respectively. Red RF pipes carry power. Blue Fluid Pipes carry liquids. Purple Gas Pipes carry gases. Universal Pipes and Storage Cables can carry all four channels. Only a Fluid or Universal Pipe can collect water directly from a source block.
+
+One machine can draw power from a cube on one line and gas from a tank on another. A controller takes priority on each channel it can reach. Empty its energy and gas buffers before breaking it to free up its network slot. Move named, enchanted and filled items directly between chests. The storage network keeps special items out of its generic disk slots.
 
 ## 5 • Crops, chemistry and automation
 
-Crush one wheat into four Bio Fuel. A Bio-Generator burns that batch for 20 seconds at 140 FE/t. One Cloche runs about 80 FE/t that way, day and night, and about 110 if a Reaction Chamber turns the Bio Fuel into gas first. Coal, lava and later fission can also power your base.
+A Crusher turns one wheat into four Bio Fuel. A Bio-Generator burns that batch for 20 seconds at 140 FE/t. Save some fuel if you’re planning a Moon trip.
 
 ### Grow fuel automatically
 
 1. In **Quick Craft → Chemistry → Garden Cloche**, use five glass blocks, a Basic Control Circuit, two Steel Ingots and an empty bucket. Find the illustrated guide in **Crops → Cloche**.
-2. Connect a Cloche, Crusher and Bio-Generator to one Storage Controller with a chest or disk. Run a Heat Generator on coal to start them. Put a Sink or a still water source beside the Cloche. A Fluid Pipe or connected water tank works too.
-   **The short way needs no storage:** put the Cloche right beside the Crusher and the Crusher right beside the Bio-Generator. The harvest and the Bio Fuel move along by themselves. An Item Pipe between them works too, from any side: **Pull** at the Cloche, **Push** at the Crusher. Other machines pass their result to a neighbour once you set that face to item output with the Configurator.
+2. **Start with a row of four blocks.** Place a Sink, Garden Cloche, Crusher and Bio-Generator in that order, touching side by side. Connect the three machines to a charged Energy Cube with red RF Energy Pipes. A Heat Generator can charge the cube to get you started.
+   The Cloche passes wheat straight to the Crusher. The Crusher feeds the generator. If you spread the machines out, put an Item Pipe between each pair. Use **Pull** at the source and **Push** at the destination. You don’t need a storage network for this row.
 3. Pick a plant from the table below. Wheat Seeds come from tall grass. Highlight the stack in the Cloche and press **Triangle**. One stays in the centre. Each harvest uses 100 mB water and 4,800 FE over 30 seconds. There’s no need to replant.
-4. Leave one of the harvested crop in a Crusher filter. The Crusher pulls the next harvest and sends four Bio Fuel back to storage. Put one Bio Fuel in the Bio-Generator filter. The other three can start running the farm. Leave both samples in place.
+4. **Using storage instead?** Link all three machines to one Storage Controller and a chest or disk. Place a Sink beside the Cloche. Put one sample of the crop in a Crusher filter and one Bio Fuel in a Bio-Generator filter. Leave the samples there so the machines can pull the next batch from storage.
 
 **Stocked up?** If the Cloche can export to storage, it pauses new crops when there are at least 64 of that crop or 64 Bio Fuel in that network. Nether wart ignores the Bio Fuel limit. It checks again every ten seconds. Jobs already underway can finish. For manual harvests, give the Cloche power and water and leave its item output disconnected.
 
@@ -454,7 +514,11 @@ Crush one wheat into four Bio Fuel. A Bio-Generator burns that batch for 20 seco
 
 The journal has a **Beyond** tab with a picture page for each place.
 
-**Rocket.** 2 Blocks of Steel (9 Steel each), 2 Steel Casings, an Advanced Circuit, a glass block and a furnace. Place it, press **L**, pick where to go. It flies on **Rocket Fuel**: 6 Bio Fuel, 1 Substrate, 1 Coal Coke and 1 Steel make one can. The Moon costs one can, Mars two and 4 Moon Cheese. The first flight to Mars also takes 8 Titanium from the Moon for a heat shield. Flying home is free, and in Creative everything is. A rocket waits for you wherever you land. Bring a pickaxe. Endermen live on Mars.
+**Pack for the Moon.** Find **Rocket** in **Quick Craft → Beyond**. You need 2 Blocks of Steel (9 ingots each), 2 Steel Casings, 1 Advanced Control Circuit, 1 glass and 1 furnace. Each can of **Rocket Fuel** needs 6 Bio Fuel, 1 Substrate, 1 Coal Coke and 1 steel ingot. Bring one can for a Moon trip or three to continue to Mars. Pack a pickaxe, food and equipment for a fight.
+
+Place the Rocket, open it with **L** and choose the Moon with **Cross**. The trip uses one can. Look for pale blue flecks in the walls of craters. Aim until you see **Titanium Ore**. Mine eight Titanium for a heat shield. The yellow flecks are Cheese Ore. Collect at least four Moon Cheese.
+
+**Ready for Mars?** Return to the Rocket and choose Mars. The trip costs two cans and four Moon Cheese. The first trip also uses the eight Titanium. A Rocket waits wherever you land. Choose **Home** for a free return. All trips are free in Creative.
 
 | Place | What you find | What it is for |
 |---|---|---|
@@ -476,23 +540,29 @@ You get none of the first six twice before you have them all.
 
 **Compact Coke Oven.** Four Titanium, four Coke Oven Bricks and a furnace make one that is a single block and needs 8 seconds. Coke Ovens you placed before Workshop 89 are Compact ones now and stay as they are.
 
-**The Mars Warden** sleeps in an arena under the **blue light** on Mars. Use its altar with four Ember to wake it. Two aliens come with it, and two more once it is down to half its health. Yellow sparks show where it fires next, red rays hurt: step aside or stand behind a wall. Far away from it, it goes back to sleep. It drops the **Warden's Eye** (keep it in your bag: the blaster hits twice as hard and you take less damage), Mars Steel, Ember and a Star Core. Four more Ember wake it again.
+**The Mars Warden** sleeps under the **blue beam**. Collect four Ember from red ore. Prepare food, ready a weapon and find cover before you use **L** on the altar. Two guards appear with the Warden and two more when its health drops to half. Yellow sparks warn you where the red rays will strike. Step aside or take cover. If you go too far away, the Warden goes back to sleep.
+
+Collect your **Star Core** before heading home. The Warden also drops Ember, Mars Steel and the **Warden’s Eye**. Keep the Eye in your bag to double the blaster’s damage and reduce the damage you take. Four more Ember wake the Warden again.
 
 **Aliens** live on the Moon and guard the wrecks. They do nothing to you until you hit one. Then they all come. They drop glowstone dust, cheese and sometimes a Star Map.
 
-**Dreams.** Some nights you do not wake up in your bed. There are three dreams, and a gift lies in each: an umbrella to float down, a Paper Eye to see in the dark and a Red Key that takes you home. The red door wakes you. So does waiting. You cannot die in a dream: you wake up with all your things. No dreams wanted? Switch off **Strange dreams** in Extras.
+**Dreams.** Some nights you wake up somewhere else. Look for an umbrella to slow a fall, a Paper Eye to see in the dark or a Red Key to take you home. Each dream has its own gift.
 
-These places need a world made with the newer, large End. In very old worlds the rocket tells you so and stays.
+Use the red door or wait to wake up. If you die in a dream, you wake with your belongings. Prefer an ordinary night? Switch off **Strange dreams** in Extras.
+
+The Moon, Mars and dreams need a world with the larger End. If an old world is too small, the Rocket will tell you before takeoff.
 
 ### Travel and carry more
 
-**Waystones** come in pairs and stand two blocks tall. Use one to see all the others with their distance and where they lie on a small compass, north at the top. Press **Cross** to go there. Waystones in another dimension show its name, but you have to be in that dimension to travel to them. The last two lines change its name, and every name has its own picture. Leave some free room beside each one.
+**Waystones** come in pairs. Give each one two blocks of height and room to stand beside it. Open one to see the rest on a small compass. North is at the top. Check the distance, select a destination and press **Cross** to travel.
+
+You can see stones in other dimensions. To travel to one, you need to be in its dimension. Use the last two lines to rename a stone. Each name has its own picture.
 
 The **Backpack** holds 27 stacks. Hold it and press **L** to open it. **R** sorts it. The contents stay inside when you drop it or put it in a chest. Backpacks, shulker boxes and Storage Disks do not fit. While you sneak, **L** opens the Backpack instead of the block in front of you.
 
 The **Stone Wand** copies a patch up to 3×3 centred on the block you aim at. It takes matching blocks from your bag. Make one with three cobblestone and two sticks. The same undo works with either wand.
 
-The **Builder's Wand** copies blocks a layer at a time. Look at one side of a wall or floor and press **L**: every touching block of the same kind on that side gets one more in front of it, nearest first, up to 64. It is made from 2 gold ingots, 1 ender pearl and 2 sticks.
+**Builder’s Wand.** Make one with two gold ingots, an Ender Pearl and two sticks. Aim at a wall or floor and tap **L**. The wand adds a layer to that face. It starts with the nearest block, copies touching blocks of the same kind and stops at 64.
 
 * It takes blocks from your bag first. Use it once on a **Storage Controller** to link it, and it takes the rest from that storage. Range and dimension don't matter.
 * The line at the top of the screen shows how many it will place and how many you have.
@@ -514,10 +584,10 @@ The **Mob Farm** makes the drops of a mob you have fought yourself. No mobs are 
 
 The machine ranks the card up too, one point for every four kills. Speed and Energy Upgrades fit. It pauses while no player is in its dimension.
 
-* Mob Farm: 3 glass, 2 Infused Alloy, 2 steel ingots, 1 Steel Casing and 1 Advanced Control Circuit.
-* Mob Card: 2 string, 2 leather and 1 Basic Control Circuit.
+* To build a **Mob Farm**, gather three glass, two Infused Alloys, two steel ingots, a Steel Casing and an Advanced Control Circuit.
+* A **Mob Card** takes two string, two leather and one Basic Control Circuit.
 
-All five recipes are in **Quick Craft**. In a crafting table they share the Garden Cloche column under **Armor**. Push the left stick down once for the Waystone, twice for the Backpack, three times for the Builder's Wand, four times for the Mob Farm or five times for the Mob Card.
+Look in **Quick Craft → Workshop** for the Waystone, Backpack, Builder’s Wand, Mob Farm and Mob Card. The cheaper **Stone Wand** is in the same group.
 
 ### Split water for chemistry
 
@@ -530,11 +600,17 @@ All five recipes are in **Quick Craft**. In a crafting table they share the Gard
 
 **Sharing a base**
 
-Run a Universal Pipe to a Storage Controller to share power and gases. A Disk Drive is optional. Its disks hold items. Use the controller to read power, water and gas totals. Connect a tank to the same channel for more room. A single direct line can access up to four tanks of each type and uses the first available Energy Cube. Use a controller for a larger bank.
+**Want to share the gases?** Run a Universal Pipe to a Storage Controller to share power and gases. Read power, water and gas totals on the Controller. A Disk Drive is optional. Its disks hold items.
 
-Give a Pressurized Reaction Chamber two Bio Fuel, 100 mB hydrogen and 100 mB water. It uses 2,000 FE and makes one Substrate and 100 mB ethylene. A Gas-Burning Generator prefers ethylene and returns 40,000 FE from that batch, more than the 28,000 FE of burning the Bio Fuel. The Separator and Crusher also use power. Empty the chamber output and keep room for gases.
+Add a tank on the same line for more room. A direct line reaches up to four tanks of each type and uses the first available Energy Cube. For a larger bank, use a Controller.
 
-**Read the gauges.** The red bar on a powered processor shows energy. Below the slots, the Separator shows water, hydrogen and oxygen. The Reaction Chamber shows water, hydrogen and ethylene. Read the exact amount at the right of each bar. Point at the row for the source, capacity and a tip about its use. Small amounts leave a visible sliver. Use the number to plan a batch.
+**Try one batch of Substrate.** Give the Pressurized Reaction Chamber two Bio Fuel, 100 mB of hydrogen and 100 mB of water. For 2,000 FE you get one Substrate and 100 mB of ethylene. Take the item out and leave room for gas.
+
+The Gas-Burning Generator uses ethylene first. It produces 40,000 FE from that gas. Burning the two Bio Fuel directly gives 28,000 FE. Remember to budget power for the Separator, Crusher and Reaction Chamber.
+
+**Read the gauges.** Red shows stored energy. Below the slots, the Separator shows water, hydrogen and oxygen. The Reaction Chamber shows water, hydrogen and ethylene.
+
+For a precise amount, read the number on the right. Even a small amount leaves a sliver of colour. Point at a row to check the source, capacity and a tip.
 
 * **Source** means renewable water. In a cold biome put a solid roof over exposed water so it won’t freeze. The Separator and reactor can also draw from a bucket (1,000 mB) or from the connected network (8,000 mB). They use any remaining bucket water before drawing from the pipe.
 * **No link** means the machine cannot reach that resource. A connected line can be empty and show 0 mB. The power bar still works when gas is missing.
@@ -573,23 +649,31 @@ On chemistry machines, put manual input in the centre. An exact sample on the le
 
 ## 7 • Fission and the final kit
 
-Build a hollow **3 wide × 4 high × 3 deep** shell. Each plan below is one layer viewed from above. The front faces you. C is a Reactor Casing, R the reactor and W water. The last block turns the shell into **one machine**: **L** opens it from any side, and pipes and cubes work on every outer place. Its windows glow blue while fuel burns. If you mine one casing, the others turn back into plain casings. Reactors you built before Workshop 91 change by themselves, also those with a pipe in the floor.
+Build a **3 wide × 4 high × 3 deep** reactor. Gather **1 Fission Reactor, 33 Reactor Casings and 2 water buckets**. Quick Craft makes six casings at a time under **Industry**. Make six batches. You’ll have three left over.
+
+Read each layer from above. The bottom row is the front. **C** means Reactor Casing, **R** means Fission Reactor and **W** means a water source.
 
 | Floor | Second | Third | Roof |
 |---|---|---|---|
-| CCC | CCC | CCC | CCC |
-| CCC | CWC | CWC | CCC |
-| CCC | CRC | CCC | CCC |
+| `CCC` | `CCC` | `CCC` | `CCC` |
+| `CCC` | `CWC` | `CWC` | `CCC` |
+| `CCC` | `CRC` | `CCC` | `CCC` |
 
-Use 33 casings. To put a pipe against it, sneak with **D-pad Down**. Attach a Waste Barrel and an empty cube first. The reactor takes Fissile Fuel from connected storage automatically. Enrich one uranium ore for two Fissile Fuel. You can also craft uranium ore from two Osmium Dust and an Enriched Diamond. Leave room for output. One fuel burns for 30 seconds at 3,200 FE/t. That is 1,920,000 FE and six Nuclear Waste. A full network pauses the burn. Run machinery or charge cubes to keep it moving. Losing coolant stops production.
+**Build from the floor up.** Fill the first layer with nine casings. On the second layer, put the reactor in the middle of the front row, complete the ring with seven casings and pour water into the centre. Make the third ring with eight casings and pour in the second bucket. Add a solid roof of nine casings. The shell should now have windows. An older reactor with a pipe in the floor can still work. For a new one, use the solid floor shown here.
 
-**Power reserve high** means the reactor has nowhere to send the next burst of energy. It makes one waste for every 320,000 FE, twice what an empty controller can hold. Keep a quarry or processing line running, or connect empty cubes. With other generators off, one empty Advanced Cube has room for the power of two waste, an Elite Cube for all eight. On a controller an Advanced Cube takes in 800 FE/t, an Elite 1,600 and an Ultimate all 3,200. A cube right beside the reactor or on its RF pipe, without a controller, takes everything. Leave space in the Waste Barrel or its output chest. Each barrel draws one waste at a time. Put two on the same network to process eight waste in four minutes once the fuel has burned.
+**Before adding fuel**, press **L** on any face and check that the water line reads **Source**. Connect an Energy Cube with room to spare. Add a Waste Barrel. Hold **D-pad Down** while placing a pipe against the shell. If you mine a casing the structure comes apart. Losing coolant stops production.
 
-**The reactor burns only while something uses its power.** Full stores mean no waste, so give it work or empty cubes.
+**Try one fuel.** Enrich one Uranium Ore to get two Fissile Fuel. Mine the ore below Y40 in new ground or craft it from two Osmium Dust and one Enriched Diamond. Load one fuel by hand or let the reactor draw from connected storage. The windows glow blue when it runs. A 30-second burn at 3,200 FE/t produces 1,920,000 FE and six Nuclear Waste.
 
-**While the reactor runs**, start making cubes and alloys for the kit. Put fresh iron and osmium through the fivefold line or let the Builder dig in a clear area. These use the excess energy and let the next waste item finish. Keep working on parts for the flight unit as cores arrive.
+**Power reserve high** means the next burst of energy has nowhere to go. The reactor pauses. Run a quarry or a processing line, or connect an empty cube. Every 320,000 FE produces one Nuclear Waste. An empty Advanced Cube can take two waste items’ worth of power and an Elite Cube can take eight.
 
-A Waste Barrel takes one minute per Decay Core. One uranium ore yields two fuel and twelve waste. Eight are enough for six pieces of gear and a flight module. Turn Infused Alloy into Reinforced Alloy with diamond in the Infuser. One Enriched Diamond supplies four such upgrades.
+Through a controller, an Advanced Cube takes 800 FE/t, an Elite takes 1,600 and an Ultimate takes 3,200. A cube directly beside the reactor or on its RF pipe without a controller can take the whole output.
+
+**Make the first core.** Move one Nuclear Waste to the left slot of a Waste Barrel with **Triangle**. Wait a minute for one Decay Core. On a shared network the barrel draws waste one at a time. Leave room in the barrel or its output chest. Two barrels can process eight waste in four minutes once the fuel has burned.
+
+**How many cores?** Save six to fly. The four pieces of the suit take one each and the flight unit needs two. Add one for the Meka Pickaxe and one for the Meka Blade if you want both tools. A complete burn of one Fissile Fuel gives enough waste for the first six.
+
+**While you wait**, make cubes and alloys. Turn Infused Alloy into Reinforced Alloy with diamond in the Infuser. One Enriched Diamond supplies four such upgrades. Running machines also gives the reactor somewhere to send its power.
 
 ## 8 • Meka gear and flight
 
@@ -613,23 +697,27 @@ The six pieces use native durability and enchantments. Every piece has a power o
 | Leggings | Walk and run 20% faster |
 | Boots | Walk up full blocks without jumping. Cushion six extra blocks of a fall. Sneak to stay on an edge |
 
-Big drops can still kill you. **Suit night vision** and **Suit speed and step** in Extras switch the helmet, leggings and climbing off. The suit can fly with a separate **Gravitational Modulating Unit**. The two tools complete the kit and can be made before or after you fly.
+Big drops can still kill you. **Suit night vision** and **Suit speed and step** in Extras control the helmet’s vision, the speed boost and automatic climbing. Flight requires all four armour pieces and a separate **Gravitational Modulating Unit**. The tools are optional.
 
 1. Make an Elite Cube by surrounding an Advanced Cube with four Reinforced Alloys in the corners and four Advanced Control Circuits on the edges. Keep a second cube placed on a powered network for charging.
 2. Choose the last recipe in **Meka gear**. The flight unit uses the Elite Cube, 2 Reinforced Alloys, 2 Decay Cores, 2 Substrate and a **Star Core**. The Mars Warden always drops one. For the [journey](#beyond-the-moon-mars-and-strange-nights), pack three Rocket Fuel. Collect eight Titanium and four Moon Cheese on the Moon. On Mars, take four Ember to the blue light.
-3. Hold the module and use it on a charged Energy Cube. A Basic Cube holds 160,000 FE, enough for 80 seconds. An Advanced Cube can fill the entire 640,000 FE module in one use. The recipe produces an empty unit.
+3. The unit starts empty. Hold it and tap **L** on the **side** of a charged Energy Cube. A full Basic Cube holds 160 kFE, enough for 80 seconds. A full Advanced Cube or better can fill all 640 kFE in one use.
 4. Equip the whole suit and keep the module in your main inventory or hotbar. Tap **Jump** twice quickly and release to hover. Then hold **Jump** to rise or **D-pad Down** to descend. Double-tap Jump again to stop.
 5. A full charge lasts 5 minutes and 20 seconds of flight. Walking uses no flight power. The gauge turns amber at 30 seconds left and red at 10. Plan to land on solid ground before it runs out. Land before saving too. On reload the suit can fly again, but you start with flight switched off.
 
 ### Wireless suit charging
 
-You can link a charger even before your first flight. The optional Wireless project counts the first time your suit receives power over the link. Build an **Ultimate Energy Cube**. Put an Elite Cube in the centre, four Enriched Diamonds in the corners and four Advanced Control Circuits on the edges. Triangle on **Flight → Wireless** shows the grid.
+**Link a charger before takeoff.** Open **Flight → Wireless** and press **Triangle** for the Ultimate Energy Cube recipe. Put an Elite Cube in the middle, four Enriched Diamonds in the corners and four Advanced Control Circuits on the edges.
+
+The Wireless project counts the first time your suit receives power over the link.
 
 Upgrading your empty Basic charger through Advanced, Elite and Ultimate takes **32 iron, 12 osmium, 7 redstone and 5 diamonds** if you enrich the redstone and diamonds and reuse the Infuser's leftovers. Before you pick up the Basic Cube, spend its stored power.
 
-1. Supply the cube with power. Leave space to reach its top.
-2. Hold the flight unit and **use it on the top** of the Ultimate Cube. This links one cube for the whole local world. Tap the top again with the unit to disconnect. Use a side for instant manual charging.
+1. Power the Ultimate Energy Cube. Leave the top and one side clear.
+2. Hold the flight unit, aim at the **top** of the cube and press **L**. Look for **Linked**. The link works across dimensions. You can have one linked cube for the local world. Tap the top again to disconnect. Use a side for an instant charge without changing the link.
 3. Wear all four MekaSuit pieces and carry the flight unit. If the unit is full, fly a little. The project completes when the cube actually sends energy.
 4. Watch the normal flight gauge for your unit's charge. The radio symbol shows how many kFE the cube has left. The link sends up to 4 kFE every half-second, enough to refill an empty unit in 80 seconds while standing. Flight uses 2 kFE a second.
 
-The link works at any distance in the Overworld, Nether and End. An unloaded base can send stored power. Its machines need their chunks active to produce more. A full Ultimate Cube holds 10,240 kFE, or sixteen full charges. Other machines can use that energy too. When the cube empties the unit still works until its own charge runs out. Breaking the cube drops the link and loses its remaining power.
+**Will it keep charging far from home?** Yes. The link works at any distance in the Overworld, Nether and End. Even an unloaded base can send stored power. Its machines need their chunks active to make more.
+
+A full Ultimate Cube holds 10,240 kFE, enough for sixteen full charges if nothing else draws power. An empty cube leaves you with the charge in your flight unit. Breaking the cube disconnects it and loses any power left in it.

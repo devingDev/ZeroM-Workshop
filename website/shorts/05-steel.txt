@@ -1,0 +1,2 @@
+00:00   Your first steel
+Let's turn three iron ingots into three steel ingots. We'll need a Coke Oven and three coal. Press Triangle to move the three coal into the oven. On the right, that's Coal Coke. We need it on the left. Pick it up with Cross. Move left twice. Cross again to put it down. Now put three iron ingots in the middle. Triangle will do that for us. A minute later, there's our first batch of steel. Three ingots. One for a generator, and two for a machine called an infuser.

@@ -246,3 +246,35 @@
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modal.close();
   });
 })();
+
+// The question and its answer use two frames from the same pipe on the same save.
+(() => {
+  const panel = document.getElementById("choices");
+  const photo = document.getElementById("puzzle");
+  const zoom = document.getElementById("pipeZoom");
+  const supply = document.getElementById("supply");
+  const receive = document.getElementById("receive");
+  const again = document.getElementById("again");
+  const verdict = document.getElementById("verdict");
+  const initial = {src:photo.getAttribute("src"),alt:photo.alt};
+  panel.hidden = false;
+  function showResult(done, words) {
+    zoom.href = photo.src = done ? "images/lessons/pipe-pull.png" : initial.src;
+    photo.alt = done ? "The chest now says Pull. The yellow arrow goes from the chest into the pipe. The blue arrow goes from the pipe into the machine." : initial.alt;
+    verdict.textContent = words;
+    verdict.classList.toggle("correct", done);
+    supply.hidden = receive.hidden = done;
+    again.hidden = !done;
+  }
+  supply.addEventListener("click", () => {
+    showResult(true, "Yes! Switch the chest from Push to Pull. The yellow arrow now leads out of the chest. Follow it through the pipe to the blue arrow going into the machine.");
+    again.focus({preventScroll:true});
+  });
+  receive.addEventListener("click", () => {
+    showResult(false, "The machine is already set to receive the gold. Take a look at the other arrow. Which way would the ore need to leave the chest?");
+  });
+  again.addEventListener("click", () => {
+    showResult(false, "");
+    supply.focus({preventScroll:true});
+  });
+})();

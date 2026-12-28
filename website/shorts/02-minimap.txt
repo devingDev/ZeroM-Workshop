@@ -1,0 +1,2 @@
+00:00   Add a minimap
+Here's how to get a minimap on your Vita. You'll find the settings by holding Select and tapping L. Choose Extras, and press Cross. The little pictures are all switches you can try. For a map, go down to the bottom left. Press Cross to turn it on. Press Circle twice to get back to the game. There it is. Under the map, you can see your coordinates, and the time of day.

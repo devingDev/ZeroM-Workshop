@@ -1,0 +1,2 @@
+00:00   No power yet?
+We've got coal in the generator. Why's it still showing zero? Hold Select, and tap Triangle to open Quick Craft. Open Storage in Quick Craft. The first recipe is the one we want. A controller is a bit like a battery. The generator fills it, and our machines can use that power. Put the controller right next to the generator. Can you see what's changed? We're up to eighty. This is how fast the controller's charging.

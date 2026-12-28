@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1821">
+  <title>Play along with Workshop 93 • Minecraft on PS Vita</title>
+  <meta name="description" content="Grow a tomato, make steel and learn Pipez in Minecraft on PS Vita. Watch two beginner guides and ten quick lessons with captions, replay and step-by-step notes.">
+  <link rel="canonical" href="https://psvita.xyz/projects/psvita/workshop/learn.html">
+  <meta property="og:title" content="Your first factory on PS Vita • Workshop 93">
+  <meta property="og:description" content="Start in a garden. Send gold from a chest into a machine. Then take the rocket to the Moon.">
+  <meta property="og:image" content="https://psvita.xyz/projects/psvita/workshop/images/lessons/factory.jpg">
+  <meta property="og:image:alt" content="A chest connected to machines in Workshop 93 on PS Vita.">
+  <meta property="og:url" content="https://psvita.xyz/projects/psvita/workshop/learn.html">
+  <link rel="icon" href="star.png">
+  <link rel="stylesheet" href="learn.css">
+  <script defer src="learn-data.js"></script>
+  <script defer src="learn.js"></script>
+</head>
+<body>
+<a class="skip" href="#lessons">Skip to lessons</a>
+<header><nav class="wrap" aria-label="Workshop">
+  <a class="brand" href="index.html"><img src="star.png" width="32" height="32" alt=""> Workshop <b>93</b></a>
+  <div class="links"><a href="index.html">About<span> the pack</span></a><a href="guide.html">Handbook</a><a href="planner.html#recipes">Recipes</a><a href="index.html#install">Install</a></div>
+</nav></header>
+<main class="wrap" id="lessons">
+  <div class="mast">
+    <div><p class="label"><i></i> Modded Minecraft <span> / </span> PS Vita</p>
+      <h1>Play along</h1></div>
+    <p>Watch a step, try it in your world and check the result. <strong>New here?</strong> <a href="#shorts/01-tomato">Start with one tomato.</a></p>
+  </div>
+  <div id="fallback">
+    <h2>Choose a guide</h2>
+    <p>Open the video files directly, or turn on JavaScript for chapters, notes and replay.</p>
+    <ul><!-- files -->
+      <li><a href="workshop-guide.mp4">Your First Factory</a> (9:59) · <a href="workshop-guide.txt">Transcript</a></li>
+      <li><a href="workshop-beyond.mp4">From Wheat to the Moon</a> (13:08) · <a href="workshop-beyond.txt">Transcript</a></li>
+      <li><a href="workshop-gameplay.mp4?v=93x1">Gameplay tour</a> (2:38) · <a href="Transcript.txt">Transcript</a></li>
+      <li><a href="shorts/01-tomato.mp4">Grow a tomato</a> (0:43) · <a href="shorts/01-tomato.txt">Transcript</a></li>
+      <li><a href="shorts/02-minimap.mp4">Add a minimap</a> (0:36) · <a href="shorts/02-minimap.txt">Transcript</a></li>
+      <li><a href="shorts/03-stone-wand.mp4">A wall in one tap</a> (0:45) · <a href="shorts/03-stone-wand.txt">Transcript</a></li>
+      <li><a href="shorts/04-coke-oven.mp4">Build a Coke Oven</a> (0:58) · <a href="shorts/04-coke-oven.txt">Transcript</a></li>
+      <li><a href="shorts/05-steel.mp4">Your first steel</a> (0:48) · <a href="shorts/05-steel.txt">Transcript</a></li>
+      <li><a href="shorts/06-power.mp4">No power yet?</a> (0:43) · <a href="shorts/06-power.txt">Transcript</a></li>
+      <li><a href="shorts/07-pipez.mp4">Empty that chest</a> (0:59) · <a href="shorts/07-pipez.txt">Transcript</a></li>
+      <li><a href="shorts/08-smelter.mp4">Send dust up</a> (0:55) · <a href="shorts/08-smelter.txt">Transcript</a></li>
+      <li><a href="shorts/09-storage.mp4">Link two chests</a> (0:54) · <a href="shorts/09-storage.txt">Transcript</a></li>
+      <li><a href="shorts/10-titanium.mp4">Find titanium</a> (0:50) · <a href="shorts/10-titanium.txt">Transcript</a></li>
+    <!-- /files --></ul>
+  </div>
+  <div id="live" hidden>
+    <nav id="collections" aria-label="Choose a video">
+      <a href="#factory" data-pick="factory"><b>01</b><span>Your First Factory<small>9:59 · 16 chapters</small></span></a>
+      <a href="#moon" data-pick="moon"><b>02</b><span>From Wheat to the Moon<small>13:08 · 18 chapters</small></span></a>
+      <a href="#shorts" data-pick="shorts"><b class="strip" aria-hidden="true">▮</b><span>Shorts<small>10 quick jobs</small></span></a>
+      <a href="#tour" data-pick="tour"><b class="play" aria-hidden="true"></b><span>Tour<small>2:38 · Overview</small></span></a>
+    </nav>
+    <div id="study">
+      <section id="cinema" aria-label="Guide player">
+        <div id="player">
+          <video id="film" controls playsinline preload="none" aria-label="Selected lesson" aria-describedby="filmNote"></video>
+          <div class="still" id="still" hidden>
+            <img id="cover" alt="">
+            <button type="button" id="start"><span class="play"></span><span id="startLabel">Play video</span></button>
+          </div>
+          <p id="cantPlay" hidden>Couldn’t play here. <a id="openSource">Open the MP4</a> or use the written steps below.</p>
+        </div>
+        <div class="tools">
+          <button type="button" id="back" title="Go back ten seconds"><span aria-hidden="true">↶ </span>10 s</button>
+          <button type="button" id="again">Replay chapter</button>
+          <button type="button" id="next">Next <span aria-hidden="true">→</span></button>
+          <label for="pacing" id="control"><span>At the end of a chapter</span><select id="pacing" aria-label="At the end of each chapter">
+            <option value="all">Keep going</option>
+            <option value="one">Pause here</option>
+            <option value="loop">Repeat</option>
+          </select></label>
+        </div>
+        <p id="feedback" aria-live="polite" hidden></p>
+      </section>
+      <section id="navigator" aria-label="Find a lesson">
+        <div class="find"><label for="lookup" class="sr">Search every video</label>
+          <span class="glass" aria-hidden="true"></span>
+          <input id="lookup" type="search" autocapitalize="off" placeholder="Search all videos" autocomplete="off">
+          <button type="button" id="clear" hidden>Clear</button>
+        </div>
+        <div class="topline"><h2 id="indexName">Chapters</h2><span id="count" aria-live="polite"></span></div>
+        <ol id="list"></ol>
+        <p id="none" hidden>No matches. Try <button type="button" data-search="steel">steel</button>, <button type="button" data-search="pipe">pipe</button> or <button type="button" data-search="titanium">titanium</button>.</p>
+      </section>
+    </div>
+    <div class="topics"><span>Quick finds</span>
+      <a href="#factory/oven">Coke Oven</a><a href="#factory/pipe">Stuck pipe</a><a href="#factory/side">Side settings</a><a href="#factory/store">Storage</a><a href="#moon/gases">No link</a><a href="#moon/layers">Reactor</a><a href="#moon/ti">Titanium</a><a href="#moon/link">Wireless</a>
+    </div>
+    <section id="notes" aria-labelledby="jobTitle">
+      <div>
+        <p class="label"><i></i><span id="position"></span></p>
+        <h2 id="jobTitle"></h2>
+        <p class="hint">Select a time to see that step again.</p>
+        <ol id="steps"></ol>
+      </div>
+      <div class="side">
+        <aside class="tip">
+          <p class="label" id="tipTitle">Check your build</p>
+          <p id="check"></p>
+          <a id="more" hidden></a>
+          <a id="reference" hidden></a>
+          <a id="buildList" href="factory.html" hidden>Open the build checklist ↗</a>
+        </aside>
+        <aside class="controls">
+          <h3>On the Vita</h3>
+          <p><kbd class="x">×</kbd> Cross selects. <kbd class="o">○</kbd> Circle goes back.</p>
+          <p><kbd>Select</kbd> + <kbd>R</kbd> Journal<br>
+            <kbd>Select</kbd> + <kbd>△</kbd> Quick Craft<br>
+            <kbd>Select</kbd> + <kbd>L</kbd> Home and Extras</p>
+          <p>Follow your own icons if your Vita swaps Cross and Circle. Find somewhere safe first. The world keeps running while you read.</p>
+        </aside>
+      </div>
+    </section>
+    <details id="transcript">
+      <summary>Read along <small id="readTitle"></small></summary>
+      <div id="words"></div>
+    </details>
+    <div class="details">
+      <p id="filmNote">Recorded on Vita3K in prepared Survival worlds with gear and materials supplied for the demonstrations.</p>
+      <p class="files"><a id="getVideo" download>Video</a><a id="getCaps" download>English captions</a><a id="getText">Transcript</a></p>
+    </div>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Workshop 93 • <a href="index.html#install">Install the EU 1.84 beta</a> • <a href="index.html#trailer">Credits</a></p>
+  <a href="Workshop-93-Field-Guide.pdf" download>Print the field guide · PDF</a>
+  <a href="#lessons">Back to the videos ↑</a>
+</footer>
+</body>
+</html>

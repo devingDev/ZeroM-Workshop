@@ -1,0 +1,47 @@
+00:00   A look around the workshop
+Welcome to Workshop 93. Five mods for Minecraft on the PlayStation Vita. There's a working reactor by the house. And just along here, a little factory. See if you can spot the vegetable garden.
+
+00:24   Grow a tomato and make pizza
+We'll come back to the factory. For now, let's start with a single seed. These are Tomato Seeds. You can find them by breaking tall grass. With a hoe in your hand, tap L to make a patch of farmland. Now pick the seeds. Aim at the same spot, and tap L again. There's our little plant. You can leave it to grow, or give it some bone meal. Red tomatoes. Tap L with an empty hand. There. It's planted the next one for us. A couple of those, some garlic... and we've got the sauce for a pizza.
+
+01:12   Always Day, Keep Inventory and your minimap
+Hold Select, tap L, and open Extras with Cross. Always Day is lovely for building. I like to keep these two separate. Auto sprint on, auto jump off. Keep Inventory saves your things when you die. For a map, go down to the bottom left. Press Cross to turn it on. Press Circle twice to get back to the game.
+
+01:49   Make a Stone Wand and undo a row
+Let’s build a wall we can undo. Press Square. See Ideas at the bottom? Tap Triangle. Find Raise a wall. Press Triangle again for the recipe. Square to make it. Hold Circle to leave. I'll put three down, between the posts. With the wand, point at the top of the middle block. Tap L. Changed your mind? Look up at the sky, crouch, and tap L again.
+
+02:27   Use the Journal to build a Coke Oven
+Hold Select and tap R. That's the Workshop Journal. The first picture is the oven. Cross shows you how to build it. Those little red bricks come from cooking clay in a furnace. Look for clay in shallow water. We need twenty-seven of these blocks. The recipe gives us nine, so we'll make it three times. Line up three bricks. Now two more rows, just like that one. With the wand, aim at the top of the middle brick. Tap L twice. You can place every brick by hand, too. Just make sure the middle's filled in. There's the vent. The whole cube is now one big oven.
+
+03:15   Move the coke and make three steel ingots
+Press Triangle to move the three coal into the oven. A minute and a half later, we've got Coal Coke. Pick it up with Cross. Move left twice. Cross again to put it down. Now put three iron ingots in the middle. Triangle will do that for us. Three steel. That's enough for our first two machines.
+
+03:52   Give the generator somewhere to send power
+Hold Select, and tap Triangle to open Quick Craft. Under Workshop, find the Heat Generator. The infuser's just below it. Mine osmium below level sixty, and smelt it in a furnace. Leave one space here, between the two machines. Let's give the generator some coal. That number's still at zero. Can you see what's missing? The first recipe in Storage is a controller. Put one between them. Eighty. Now we've got power.
+
+04:43   Read a machine recipe and make two circuits
+Let's double our gold. First, we'll need an Enrichment Chamber. The bolt beside a part means you make it in a machine. Try pressing Cross. It's a picture of the slots. We'll put the same things into the real machine. For two circuits, put four redstone on the left. Two osmium ingots go in the middle. Both circuits are on the right. Take them out. For the casing, we'll need four more steel ingots.
+
+05:30   Connect the Enrichment Chamber to power
+These red pipes carry power. We'll make four. Lay two of them in a line, coming straight out of the controller. Put the chamber beside the second pipe. That's all it needs for power. See the red bar? The chamber's ready to use.
+
+05:55   Make an Item Pipe and a Configurator
+In Quick Craft, go across to Pipes. Open Item Pipe with Cross. Move one card left. This little wrench is the Configurator.
+
+06:11   Pull from a chest and push into a machine
+Leave one space between the chest and the machine. That's where our pipe goes. Open the chest, and press Triangle on the gold ore to put it inside. With the wrench in your hand, aim at the pipe, just here in the middle. Now, tap L. Use the D-pad to select the chest. Mine's here on the left. Look for a blue arrow into the machine. That's push. See the arrow by the chest? Which way is it pointing? Back into the chest. See where it says Push? Press Cross once. Stop when it says Pull. Now the arrow points out of the chest. That's pull. Leave the machine on push. Four piles of gold dust. That's two for each block we put in.
+
+07:23   Set the top face and smelt the dust
+You can use a furnace. Or give the gold a floor of its own. Use the same wrench, this time on top of the chamber. Tap L, and look down here. Mine says Item input. That's the wrong way round. One more tap. Item output. That's the one we want. Pick the Energized Smelter. Crouch, and tap L to set it on top. Look, the dust's already inside. All it needs now is power. Bring the red pipe up one block, so it touches the smelter. And there they are. Four gold ingots, from the two blocks we left in the chest.
+
+08:19   Connect two chests and craft from both
+The first three recipes in Storage are all we'll need. Bring two ordinary chests as well. Start with the controller in the middle. Put a short blue cable on either side. Two chests. One for cobblestone, and one for sticks. Crouch, aim at the top of the controller, and tap L to put the grid there. Open the grid. There's everything from both chests. See the word stored? We can use everything in these chests from up to eight blocks away. The ingredients came straight out of the chests.
+
+09:04   Game break • Felzi on Steam
+Here, we fill boxes. In Felzi, you roll straight through them. That's Felzi, our little panda game on Steam.
+
+09:14   Where to mine titanium
+To find titanium, we'll need a ticket to the Moon. That rocket only needs one can to get there. The flight home is free. Walk along the edge of a crater. Can you spot those little blue flecks in the rock? Look up at the name. Titanium Ore. Mine it with a pickaxe, and it goes straight into your bag.
+
+09:44   Where your factory can take you
+That Star Core goes in the flight unit. With the full suit on, double-tap Jump. Would you start with the garden, or go straight for the machines? Tell me in the comments.

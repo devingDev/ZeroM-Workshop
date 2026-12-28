@@ -279,3 +279,80 @@ footer p:last-child { flex-wrap: wrap }
 @media (min-width: 1011px) and (max-height: 705px) {
   #begin { align-items: flex-start; background: linear-gradient(180deg,#0613214d 0%,transparent 34%) }
 }
+
+/* The guides and the pipe puzzle use the same in-game frames as the videos. */
+.menus a.learn-link { color: var(--lime) }
+.editions,.challenge { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px }
+.editions { margin: 24px auto 30px }
+.editions article { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); min-width: 0 }
+.editions article>div { display: flex; flex-direction: column; flex: 1; align-items: start; padding: 22px 24px }
+.editions .still { display: block; position: relative; border-radius: var(--radius) var(--radius) 0 0 }
+.editions .still:hover span { background: var(--lime); color: var(--bg) }
+.editions .still img { width: 100%; height: auto; aspect-ratio: 720/408; object-fit: cover; border-radius: 14px 14px 0 0 }
+.editions .still span { display: flex; align-items: center; gap: .55em; position:absolute; bottom: 13px; left: 14px; padding: 9px 14px; border-radius: 8px; background: #05131ddb; font: bold 1.02em var(--mono); color: white }
+.editions .mod-tag { color: var(--mint) }
+.editions article+article .mod-tag { color: var(--lime) }
+.editions h3 { font-size: clamp(1.48rem,2.4vw,1.88rem); margin: .39rem 0 .76rem }
+.editions h3 a { text-decoration: none; color: var(--ink) }
+.editions h3 a:hover { color: var(--mint) }
+.editions p:not([class]) { margin-bottom: 16px }
+.editions .paths { margin-top: auto; gap: .52rem 1rem }
+#shorts .row { margin-bottom: 15px; flex-wrap: wrap }
+#shorts .row a { font-size: .99rem; font-weight: 640 }
+.quick-lessons { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px }
+.quick-lessons a { display: flex; gap: 9px; align-items: center; color: var(--ink); background: var(--panel); border-radius: 9px; font-size: .96rem; font-weight: 630; line-height: 1.22; text-decoration: none; padding: 11px 14px; min-height: 64px }
+.quick-lessons a:hover { background: #1d3e48; color: var(--mint) }
+.quick-lessons time { font: .9rem var(--mono); color: var(--muted); margin-left: auto }
+.quick-lessons img { width: 32px; height: 32px; image-rendering: pixelated }
+.challenge { align-items: center; grid-template-columns: .87fr 1.13fr; gap: 5% }
+.challenge h2 { margin-bottom: .7rem }
+.challenge figure { padding: 12px; background: var(--panel); border-radius: 14px }
+.challenge figure>a { display: block; border-radius: 6px }
+.challenge figure img { border-radius: 6px; height: auto; width: 100% }
+.challenge figcaption { margin: 11px 6px 6px; font-size: .97rem; color: var(--muted) }
+.choices,.challenge .paths { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 20px }
+.choices button { min-height: 45px; font: bold 1rem "Segoe UI",system-ui,sans-serif; padding: 9px 18px; border: 1px solid #65f1d8; background: #122e36; color: var(--mint); border-radius: 8px }
+.choices button:hover { color: #0a1620; background: var(--mint) }
+#verdict:not(:empty) { margin-top: 16px; color: #ffc96e; line-height: 1.46 }
+#verdict.correct:not(:empty) { color: var(--lime) }
+.break { margin: 48px 0 0 }
+.promo { display: grid; align-items: center; grid-template-columns: 252px 1fr; gap: 25px; padding: 14px 24px 14px 14px; background: #251f38; border-radius: var(--radius); color: #e6deed; text-decoration: none; border: 1px solid #534776 }
+.promo img { width: 100%; height: auto; border-radius: 9px }
+.promo .mod-tag { color: #d3bfff }
+.promo h3 { margin: .35rem 0 .4rem; font-size: 1.32rem }
+.promo p:last-child { font-size: .98rem }
+.promo span { font-weight: 660; color: var(--lime); white-space: nowrap }
+.promo:hover span { text-decoration: underline }
+@media (max-width: 1180px) {
+  .quick-lessons { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .menus { gap: .8rem; font-size: .89rem }
+  .challenge { gap: 23px }
+}
+@media (max-width: 1010px) {
+  .quick-lessons { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .editions article>div { padding: 18px }
+  .menus { gap: .6rem; font-size: .86rem }
+  .promo { grid-template-columns: 200px 1fr; gap: 18px }
+}
+@media (max-width: 860px) {
+  .challenge { grid-template-columns: minmax(0,1fr); gap: 16px; align-items: start }
+  .challenge figure { order: -1 }
+  .challenge figure img { max-width: 620px; margin-inline: auto }
+  .challenge figcaption { max-width: 64ch; margin-inline: auto }
+  .menus { font-size: .99rem }
+}
+@media (max-width: 690px) {
+  .editions { grid-template-columns: minmax(0,1fr); margin: 18px 0 25px }
+  .quick-lessons { gap: 7px }
+  .quick-lessons a { display: grid; grid-template-columns: 31px 1fr; grid-template-rows: 1fr auto; gap: 5px 8px; padding: 10px 9px; align-items: center; font-size: .93rem }
+  .quick-lessons img { grid-row: span 2; width: 29px; height: 29px }
+  .quick-lessons time { margin-left: 0; font-size: .85rem }
+  .challenge figure { padding: 9px }
+  .challenge figcaption { font-size: .92rem }
+  .break { margin-top: 34px }
+  .promo { grid-template-columns: minmax(0,1fr); padding: 13px; gap: 14px }
+  .promo div { padding: 0 4px 5px }
+  .promo img { width: min(100%,460px); justify-self: center }
+  .menus { font-size: .93rem }
+  .choices button { padding: 8px 14px; font-size: .95rem }
+}

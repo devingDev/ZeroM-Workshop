@@ -1,38 +1,74 @@
 # ZeroM Workshop 93 · Modded Minecraft on PS Vita
 
-**Workshop 93 adds five Survival mods to your copy of Minecraft: PlayStation Vita Edition.** Build a factory that turns one iron ore into two ingots and runs on fuel from your farm. Take a rocket to the Moon and Mars, then bring home a Star Core to finish a MekaSuit that lets you fly in Survival.
+**What would you build if your wheat farm could fuel a rocket?** Workshop 93 adds five mods to Survival in *Minecraft: PlayStation Vita Edition*. Pick your first tomato, build machines that turn two gold ore into four ingots, then take a trip to the Moon. The last part of your flying suit is waiting on Mars.
 
-[![Watch 2 minutes and 38 seconds of Workshop gameplay. An Enrichment Chamber doubles iron, a garden grows 16 crops, and a player takes off in a MekaSuit.](website/images/watch.jpg)](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4)
+[![Watch 2 minutes and 38 seconds of gameplay. An Enrichment Chamber doubles iron, a garden grows 16 crops, and a player flies over the workshop.](website/images/watch.jpg)](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4)
 
-**[Gameplay tour · 2:38 · MP4 · 41 MB](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4)** · [Transcript](website/Transcript.txt) · [Project website](https://psvita.xyz/projects/psvita/workshop/) · [Player handbook](ZeroM/docs/WORKSHOP.md) · [Recipe finder](https://psvita.xyz/projects/psvita/workshop/planner.html#recipes) · [Survival planner](https://psvita.xyz/projects/psvita/workshop/planner.html)
+**[Watch the tour · 2:38 · MP4](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4)** · [Read the transcript](website/Transcript.txt) · [Project website](https://psvita.xyz/projects/psvita/workshop/) · [Player handbook](ZeroM/docs/WORKSHOP.md) · [Recipe finder](https://psvita.xyz/projects/psvita/workshop/planner.html#recipes) · [Discord](https://discord.gg/s3TM6kWaQp)
 
-**[Download Beta 1](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1)** · Local play on **EU 1.84 only** (`PCSB00560`). You need a Vita with taiHEN, ioPlus and your own game. The ZIP contains the ZeroM loader and five Vita plugins. Back up saves, plugins and `ur0:tai/config.txt` before installing. Use a fresh world for the beta.
+**[Download Workshop-93-Tester.zip · 1.3 MB](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.1/Workshop-93-Tester.zip)** · [Install the beta](#install-the-beta) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1)
+
+Local play on **EU 1.84 only** (`PCSB00560`). You need a Vita with taiHEN, ioPlus and your own game. Back up your saves, plugins and `ur0:tai/config.txt` before installing. Start a new world for the beta.
 
 ## What changes in Survival?
 
-| Mod | What you can do | In the video |
+| Mod | Try this | See it in the tour |
 | --- | --- | --- |
-| **Mekanism** | Make steel in a Coke Oven. Turn one iron ore into two piles of dust, smelt both and build a powered factory. Later, run a quarry and a fission reactor. | [Machines · 0:27](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=27.167) |
-| **Pipez** | Pull gold from a chest into a machine. Connect storage to search it from one Grid. Quick Craft can spend stored parts within eight blocks of the Controller. | [Pipes and storage · 0:48](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=48.050) |
-| **Kitchen** | Grow 16 crops and four kinds of fruit. Try [41 recipes](https://psvita.xyz/projects/psvita/workshop/guide.html#kitchen-crops-and-cooking), from tomato sauce to pizza. Combine a tool head and handle for two useful effects. | [Food · 1:06](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=66.667) · [Tools · 1:22](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=82.833) |
-| **Extras** | Mine a whole vein, bring up the item wheel or turn on the minimap. Choose your shortcuts in **Select + L → Extras**. | [Shortcuts · 1:32](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=92.983) |
-| **Beyond** | Mine Titanium on the Moon. Use it for a heat shield, head to Mars and challenge the Warden for a Star Core. | [Space · 1:57](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=117.950) |
+| **Mekanism** | Build a Coke Oven for steel. Double an ore in an Enrichment Chamber, grow fuel in a little greenhouse and power a quarry. Save the waste from your reactor for your suit. | [Machines · 0:27](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=27.167) · [Fission · 1:45](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=105.967) |
+| **Pipez** | Teach a pipe which chest to empty. Join other chests to one Grid and use their contents in Quick Craft within eight blocks of the Controller. | [Pipes and storage · 0:48](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=48.050) |
+| **Kitchen** | Grow 16 crops and four kinds of fruit. Cook [41 recipes](ZeroM/docs/WORKSHOP.md#kitchen-crops-and-cooking) or make a pickaxe that smelts the ore it mines and pulls the drops towards you. | [Cooking · 1:06](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=66.667) · [Tool Forge · 1:22](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=82.833) |
+| **Extras** | Put a minimap on the screen, fell a tree or mine a whole vein. Pick your settings under **Select + L → Extras**. | [Shortcuts · 1:32](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=92.983) |
+| **Beyond** | Look for Titanium in lunar craters. Make a heat shield, head to Mars and challenge the Warden for the Star Core that powers your flight unit. | [Space · 1:57](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=117.950) · [Flight · 2:20](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=140.383) |
 
-**How do they fit together?** A Garden Cloche grows crops. A Crusher turns them into Bio Fuel for a generator. Pipes carry the surplus to storage. Later, [Decay Cores from fission](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=105.967) and the Star Core from Mars go into the [flight unit for your MekaSuit](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=140.383).
+## Play along
+
+| [![Your First Factory. A chest feeds a gold processing line.](website/images/lessons/factory.jpg)](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4) | [![From Wheat to the Moon. A garden and a lunar landing.](website/images/lessons/moon.jpg)](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-beyond.mp4) |
+| --- | --- |
+| **[Your First Factory · 9:59](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4)** | **[From Wheat to the Moon · 13:08](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-beyond.mp4)** |
+| Pick a tomato, make steel and set the arrows on a pipe. By the end you can put two gold ore in a chest and collect four ingots. | Bake a pizza. Turn more wheat into rocket fuel. Learn what goes inside a reactor, where to find Titanium and how to fly home. |
+| [Transcript](website/workshop-guide.txt) · [Captions](website/workshop-guide.en.vtt) | [Transcript](website/workshop-beyond.txt) · [Captions](website/workshop-beyond.en.vtt) |
+
+Have a minute? [Grow a tomato · 0:43](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/01-tomato.mp4) · [Stack an oven · 0:58](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/04-coke-oven.mp4) · [Fix a pipe · 0:59](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/07-pipez.mp4) · **[All ten Shorts and the illustrated build](FIRST-FACTORY.md)**
+
+[See all six building plans](website/images/lessons/factory-plan.png) · [Print the four-page field guide](website/Workshop-93-Field-Guide.pdf) · [Check off your first build](https://psvita.xyz/projects/psvita/workshop/factory.html)
+
+The [video player](https://psvita.xyz/projects/psvita/workshop/learn.html) can pause after each chapter or repeat it while you play. The MP4 links above open the video files directly. If your browser downloads one, use the timestamps to find your place.
 
 ## Try a wall you can undo
 
-After [installation](#install-the-beta), gather **9 cobblestone and 2 sticks**.
+Gather **9 cobblestone and 2 sticks**. Work somewhere safe. The game keeps running while you read.
 
-1. Stand somewhere safe. Press **Square**, then **Triangle** for **Ideas**. Pick **Raise a wall** and press **Triangle** for the Stone Wand recipe.
-2. Press **Square** to spend three cobblestone and the two sticks. Hold the button shown for Back to return to play. Follow the icons if Cross and Circle are swapped.
-3. Lay three cobblestone side by side and keep the last three in your bag. Aim the wand at the **top of the middle block** and tap **L**. To undo, sneak and tap **L** at the sky while the new blocks are still unchanged.
+1. Press **Square**, then **Triangle** for **Ideas**. Choose **Raise a wall**. **Cross** shows a guide and **Triangle** opens the recipe.
+2. Press **Square** on the recipe to spend three cobblestone and both sticks. Hold **Circle** to return to the world.
+3. Lay three blocks side by side. Keep the last three in your bag. Aim the Stone Wand at the **top of the middle block** and tap **L**. To undo, sneak and tap **L** at the sky before changing the new blocks.
 
-Press **Select + R** for the journal. It has **28 main goals and 31 optional projects**, with recipes and machine diagrams. The world keeps running while you read. [See the menus in action](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4#t=15.567) or [start making steel](ZeroM/docs/WORKSHOP.md#1--heat-and-steel).
+| I want to… | On the Vita |
+| --- | --- |
+| Pick my next project | Hold **Select** and tap **R** for the Journal. It has 28 main goals and 31 optional projects. |
+| Craft away from a table | Hold **Select** and tap **Triangle**. **L / R** switches groups. Press **Start** on the list to find an item. |
+| Make a missing part | Highlight it on a recipe and press **Cross**. A lightning bolt opens a diagram of the machine slots. |
+| Go back | Tap **Circle**. Hold **Circle** to leave the Journal or Quick Craft. Follow your system’s icons if it swaps Cross and Circle. |
+
+## Can you spot the problem?
+
+The chest on the left has gold in it. The powered machine on the right is hungry. **Which end would you change?**
+
+![Pipez menu. The left chest is on Push, with a blue arrow pointing back into it. The right arrow points into the machine.](website/images/lessons/pipe-push.png)
+
+<details>
+<summary>Show the fix</summary>
+
+**Change the chest.** Hold the Configurator and tap **L** on the pipe. Pick the chest with the D-pad. If it says **Push**, press **Cross** once. Stop on **Pull**. Leave the machine on **Push** and press **Circle** to close.
+
+![The yellow arrow now leads out of the chest and the blue one leads into the machine.](website/images/lessons/pipe-pull.png)
+
+[Watch both ends · 6:11](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4#t=371.783) · [Send the dust up to a smelter · 7:23](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4#t=443.867)
+
+</details>
 
 ## Install the beta
 
-1. Close Minecraft. [Open the release](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1) and download **Workshop-93-Tester.zip** under Assets. The automatic source archives do not contain the compiled plugins.
+1. Close Minecraft. [Open the release](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1) and choose **Workshop-93-Tester.zip** under **Assets**. The file labelled “previous-repack” is an older backup. The automatic source archives do not contain the compiled plugins.
 2. Extract the ZIP and open the folder containing `ur0` and `ux0`. Back up any existing mods and start with an empty `ux0:zerom/` folder.
 3. Copy `ZeroM.suprx` to `ur0:tai/` and all five files from `ux0/zerom/` to `ux0:zerom/`. Keep the six plugins together.
 4. For a fresh install, put the loader under the game’s section in `ur0:tai/config.txt`. Add the section if missing. Avoid duplicate entries or loading ZeroM twice through PluginReload.
@@ -68,13 +104,13 @@ This snapshot omits the remote command processor and controller automation. The 
 
 **Development note** · Vibecoded ✅
 
-## Website
+## Website and videos
 
-The [project website files](website/) are self-contained. Serve the contents of that folder together so the video, captions, handbook and planner work at the same path. No build step is required.
+The [website](website/) includes a [handbook](https://psvita.xyz/projects/psvita/workshop/guide.html), a [Survival planner](https://psvita.xyz/projects/psvita/workshop/planner.html), a recipe finder and a video player. Serve the folder as static files, keeping its subfolders together. The player uses standard MP4 byte ranges for seeking and English WebVTT captions. There’s no build step.
 
-## Videos
+The tour, both guides and the ten Shorts show real Workshop gameplay in prepared local Survival worlds on Vita3K. A development build supplied materials and gear for the demonstrations. The videos use synthetic narration and game sounds. The guides and Shorts also use quiet, original music. The first guide has a short ad for our own game, [Felzi on Steam](https://store.steampowered.com/app/4922110/Felzi/), between storage and the Moon.
 
-The [gameplay tour](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4) shows Workshop 93 in a prepared local Survival world on Vita3K. It uses a development build, supplied materials and gear, synthetic narration and in-game sound. If your browser downloads the video, use the timestamps in the table to skip to a topic. [English captions](website/workshop-gameplay.en.vtt) · [Mekanism sound license](website/LICENSE-Mekanism.txt).
+[Tour captions](website/workshop-gameplay.en.vtt) · [Mekanism sound license](website/LICENSE-Mekanism.txt)
 
 <details>
 <summary>Earlier cinematic trailer and credits</summary>
@@ -95,4 +131,4 @@ Not connected with Mojang, Microsoft, Sony or the authors of the Java mods whose
 
 The project author's original software in this repository is dedicated to the public domain under [The Unlicense](LICENSE). Use it, change it, port it or build your own modpack with it.
 
-This dedication applies only to software the author owns. Third-party contributions and dependencies retain their own terms, including [Mekanism sounds](ZeroM/MekanismMod/sounds/LICENSE.txt) and [vita-rss-libdl](ZeroM/vita-rss-libdl/LICENSE.md). It does not cover Minecraft or Sony content, trademarks, artwork, screenshots, either video or the trailer soundtrack.
+This dedication applies only to software the author owns. Third-party contributions and dependencies retain their own terms, including [Mekanism sounds](ZeroM/MekanismMod/sounds/LICENSE.txt) and [vita-rss-libdl](ZeroM/vita-rss-libdl/LICENSE.md). It does not cover Minecraft or Sony content, trademarks, artwork, screenshots, videos or soundtracks.
