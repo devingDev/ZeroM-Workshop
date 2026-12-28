@@ -4,7 +4,7 @@
 
 [![The processing line beside a working reactor. The little line on the left is today’s project.](website/images/lessons/yard.png)](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4)
 
-[Watch the 9:59 guide](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4) · [Interactive guidebook · 16.6 MB](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/ZeroM/docs/Workshop-93-Guidebook.zip) · [See the six layouts](website/images/lessons/factory-plan.png) · [Printable PDF](ZeroM/docs/Workshop-93-Field-Guide.pdf) · [Ten quick lessons](#ten-quick-lessons) · [Install Workshop 93](README.md#install-the-beta)
+[Watch the 9:59 guide](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-guide.mp4) · [Interactive guidebook · 16.6 MB](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/ZeroM/docs/Workshop-93-Guidebook.zip) · [See the six layouts](website/images/lessons/factory-plan.png) · [Printable PDF](ZeroM/docs/Workshop-93-Field-Guide.pdf) · [Ten quick lessons](#ten-quick-lessons) · [Install Workshop 93 with ioPlus](README.md#install-the-beta)
 
 The video uses prepared supplies. In your own Survival world, gather one step at a time. Stop after the fourth job if you want to smelt the dust in a normal furnace.
 

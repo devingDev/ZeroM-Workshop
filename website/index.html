@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="A player in a MekaSuit stands between a rocket and a reactor in Minecraft on PS Vita.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="star.png">
-  <link rel="stylesheet" href="overview.css?v=93x1">
-  <script src="overview.js?v=93x1" defer></script>
+  <link rel="stylesheet" href="overview.css?v=93io2">
+  <script src="overview.js?v=93io2" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#watch">Skip to gameplay</a>
@@ -41,9 +41,10 @@
       <p class="lead">Workshop 93 adds <strong>five Survival mods</strong> to your game. Build a wall in one tap. Turn a wheat farm into a power station. Take a rocket to Mars and bring home the last part you need to fly.</p>
     </div>
     <div class="download">
-      <a class="btn" href="https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1">Download Beta 1 <span aria-hidden="true">↗</span></a>
-      <p><strong>EU 1.84 only</strong> · PCSB00560<br>Requires taiHEN and ioPlus.</p>
-      <a href="#install">How to install <span aria-hidden="true">↓</span></a>
+      <p id="requirements"><strong>EU 1.84 only</strong> · PCSB00560 · taiHEN</p>
+      <a class="io-first" href="#ioplus" id="io-first"><strong>ioPlus is required and included</strong><span>Enable it in step 2</span></a>
+      <a class="btn" href="https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip" download="Workshop-93-with-ioPlus.zip" aria-describedby="requirements io-first">Download Workshop 93 <span aria-hidden="true">↓</span></a>
+      <div class="setup-nav"><a href="#install">How to install</a> · <a href="#zero-mods">I see 0 mods</a></div>
     </div>
   </div>
 
@@ -100,7 +101,7 @@
   <section class="section" id="guides" aria-labelledby="guides-title">
     <p class="eyebrow"><span class="pixel"></span>Play along</p>
     <h2 id="guides-title">What will you build first?</h2>
-    <p class="description">Try one small job or follow a whole build. Each guide has English captions and steps you can replay. Choose <strong>Pause here</strong> in the player to stop at the end of each chapter. Keep the <a href="Workshop-93-Field-Guide.pdf" download>four-page field guide (PDF)</a> beside your Vita as you play.</p>
+    <p class="description">Try one small job or follow a whole build. Each guide has English captions and steps you can replay. Choose <strong>Pause here</strong> in the player to stop at the end of each chapter. Take the <a href="https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Guidebook.zip" download>interactive guidebook (ZIP)</a> or <a href="Workshop-93-Field-Guide.pdf" download>print four pages (PDF)</a>.</p>
     <div class="editions">
       <article>
         <a class="still" href="learn.html#factory">
@@ -340,47 +341,103 @@
   </section>
 
   <section class="section" id="install" aria-labelledby="install-title">
-    <p class="eyebrow"><span class="pixel"></span>Beta 1</p>
-    <h2 id="install-title">Install on your Vita</h2>
-    <div class="install-columns">
-      <div>
-        <p>Use your own copy of <strong>Minecraft: PlayStation Vita Edition, EU 1.84</strong> (<code>PCSB00560</code>) on a Vita with taiHEN and ioPlus. Workshop runs locally. The download contains the ZeroM loader and five Vita plugins.</p>
-        <ol class="steps">
-          <li>Close Minecraft. Back up your saves, plugins and <code>ur0:tai/config.txt</code>. Move existing mods into the backup.</li>
-          <li>Open <a href="https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1">Beta 1 on GitHub</a>. Under <strong>Assets</strong>, choose <a href="https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.1/Workshop-93-Tester.zip">Workshop-93-Tester.zip</a> (1.3 MB). The file with “previous-repack” in its name is an older backup. The source archives lack the compiled plugins.</li>
-          <li>Extract the ZIP. Copy <code>ZeroM.suprx</code> from <code>ur0/tai/</code> to <code>ur0:tai/</code>. Copy all five files from <code>ux0/zerom/</code> into an empty <code>ux0:zerom/</code>.</li>
-          <li>For a fresh install, put the loader under the game’s section in <code>ur0:tai/config.txt</code>. Add the section if missing. Skip this step if PluginReload already loads ZeroM. Use only one loader entry.
-            <pre><code>*PCSB00560
+    <p class="eyebrow"><span class="pixel"></span>PS Vita · Beta 1</p>
+    <h2 id="install-title">Install Workshop in three steps</h2>
+    <p class="install-intro">You’ll need your own <strong>Minecraft PS Vita EU 1.84</strong> (<code>PCSB00560</code>), taiHEN and VitaShell. Close Minecraft and back up your saves, plugins and <code>config.txt</code> first.</p>
+    <div class="config-note">
+      <strong>ioPlus is required and included.</strong> It lets ZeroM read your mods and gives apps wider file access on your Vita. Already using it? Keep your working file and config entry. <a href="#io-check">How to check</a>
+    </div>
+    <div class="setup-cards">
+      <article id="workshop-files">
+        <p class="step-tag">01 &nbsp; One ZIP</p>
+        <h3>Copy the files</h3>
+        <a class="get-file" href="https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip" download="Workshop-93-with-ioPlus.zip">Workshop 93 + ioPlus <span>1.3 MB ↓</span></a>
+        <p>Extract the ZIP on your computer. Use <a href="#transfer">VitaShell</a> to copy the files. Keep your existing <code>tai</code> folder.</p>
+        <ul>
+          <li>From <code>ur0/tai/</code>, copy <code>ioplus.skprx</code> and <code>ZeroM.suprx</code> to <code>ur0:tai/</code>.</li>
+          <li>From <code>ux0/zerom/</code>, copy all five mod files to <code>ux0:zerom/</code>. Create that folder if needed. Move older ZeroM mods into your backup first.</li>
+        </ul>
+        <p class="setup-credit">Need just one part?<br>
+          <a href="https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx" download="ioplus.skprx">ioPlus 0.1 only ↓</a> · <a href="https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip" download="Workshop-93-Tester.zip">Workshop only ↓</a></p>
+      </article>
+      <article id="ioplus">
+        <p class="step-tag">02 &nbsp; One config</p>
+        <h3>Enable both plugins</h3>
+        <p>Open <code>ur0:tai/config.txt</code> in VitaShell. If <code>ux0:tai/config.txt</code> exists, use that one instead.</p>
+        <p>Add the entries below. If a heading already exists, add only the path at the end of that section. Keep the other lines.</p>
+        <pre><code>*KERNEL
+ur0:tai/ioplus.skprx
+
+*PCSB00560
 ur0:tai/ZeroM.suprx</code></pre>
-          </li>
-          <li>Restart your Vita. Create a <strong>new local Survival world</strong> for the beta and press <kbd>Select</kbd> + <kbd>R</kbd>. When the journal opens, try the <a href="#start">Stone Wand</a>.</li>
-        </ol>
+        <details id="config-help">
+          <summary>How do I add a line in VitaShell?</summary>
+          <p>Highlight the line just above where the new one should go. Press <kbd>Triangle</kbd> and choose <strong>Insert empty line</strong>. Select the blank line with <kbd>Cross</kbd> and type the path exactly as shown. Press <kbd>Circle</kbd> when you’re done and choose <strong>Yes</strong> to save. Follow your system’s button icons if they’re swapped.</p>
+          <p>Missing a heading? Add it on its own line at the end of the file, then put the path on the next line.</p>
+        </details>
+        <details id="io-check">
+          <summary>How do I check for ioPlus?</summary>
+          <p>Look under <code>*KERNEL</code> for a line ending in <code>ioplus.skprx</code>. A leading <code>#</code> disables it. Check that the file exists at the listed path. Keep just one enabled copy.</p>
+        </details>
+        <details>
+          <summary>Already using PluginReload?</summary>
+          <p>If PluginReload already loads ZeroM, skip the <code>*PCSB00560</code> entry above. Load ZeroM only once. You still need ioPlus.</p>
+        </details>
+      </article>
+    </div>
+    <div class="finish-install">
+      <div>
+        <p class="step-tag">03 &nbsp; Full restart</p>
+        <h3>Restart your Vita and play</h3>
+        <p>Save <code>config.txt</code>. Turn the Vita all the way off and back on. Sleep mode won’t load ioPlus.</p>
+        <p>Start a <strong>new local Survival world</strong>. Hold <kbd>Select</kbd> and tap <kbd>R</kbd>. When the Workshop Journal opens, try the <a href="#start">Stone Wand</a>.</p>
       </div>
-      <aside class="answers">
-        <h3>Before you play</h3>
-        <details open><summary>Can I use a favourite world?</summary>
-          <p>Keep it backed up and play in a fresh test world. Existing terrain keeps its old ores. Workshop saves depend on the matching plugins, and older versions cannot read newer storage disks.</p>
-        </details>
-        <details><summary>What’s been tested?</summary>
-          <p>The six installed files matched the build on a Vita. All five mods started through PluginReload and the journal registered. The gameplay videos use development builds on Vita3K. Materials and gear were supplied for the demonstrations. A fresh direct installation and a complete Survival playthrough of this beta remain unverified.</p>
-        </details>
-        <details><summary>How can I check my download?</summary>
-          <p>Compare the SHA-256 for <strong>Workshop-93-Tester.zip</strong> with this value.</p><code class="hash">387574b2973b504ab7522ec22f7a083faf6db5a6e89cfdbd5ccf8e906da42119</code>
-        </details>
-        <details><summary>How do I uninstall?</summary>
-          <p>Close the game. Restore the original configuration, plugins and matching pre-mod saves, then restart. Never load a Workshop world with older or missing plugins.</p>
-        </details>
-        <details><summary>Where do I report a bug?</summary>
-          <p><a href="https://github.com/devingDev/ZeroM-Workshop/issues">Open a bug report</a> with your game version, region, installed plugins, last few actions and whether it happens in a fresh world. Leave out personal details, saves and game files.</p>
-        </details>
-        <a class="community" href="https://discord.gg/s3TM6kWaQp">Join the Workshop Discord <span aria-hidden="true">↗</span></a>
-      </aside>
+      <div>
+        <h3>Need a hand?</h3>
+        <a href="#zero-mods">I see 0 mods</a>
+        <a href="#transfer">How to copy files with VitaShell</a>
+        <a href="#config-help">How to edit config.txt</a>
+        <a href="#io-check">Check for ioPlus</a>
+      </div>
+    </div>
+    <div class="answers">
+      <h3>Installation help</h3>
+      <details id="transfer"><summary>How do I move files with VitaShell?</summary>
+        <p>Connect your Vita to your computer. With VitaShell set to USB, press <kbd>Select</kbd> to start the transfer. Copy the extracted files to a temporary folder on <code>ux0:</code> first, then safely eject the drive and close USB mode. In VitaShell, highlight the file, press <kbd>Triangle</kbd> and choose <strong>Copy</strong>. Open the destination folder, press <kbd>Triangle</kbd> again and choose <strong>Paste</strong>. Create <code>ux0:zerom/</code> if it’s missing. Copy individual files so you keep your existing <code>tai</code> folder.</p>
+      </details>
+      <details id="zero-mods"><summary>ZeroM shows 0 mods. What did I miss?</summary>
+        <p>Check <a href="#io-check">ioPlus under *KERNEL</a> first. All five mod files ending in <code>.suprx</code> must sit directly in <code>ux0:zerom/</code>. Check for an extra folder inside it. Fully restart after editing the config.</p>
+        <p>If ZeroM itself is missing, check <a href="#ioplus">the loader path</a> and confirm that the game is EU 1.84 (<code>PCSB00560</code>).</p>
+      </details>
+      <details><summary>Can I use a favourite world?</summary>
+        <p>Keep it backed up and play in a fresh test world. Existing terrain keeps its old ores. Workshop saves depend on the matching plugins, and older versions cannot read newer storage disks.</p>
+      </details>
+      <details><summary>What’s been tested?</summary>
+        <p>The six Workshop files match the build on a Vita. The full ZIP adds unmodified ioPlus 0.1. All five mods started through PluginReload and the journal registered. The gameplay videos use development builds on Vita3K with supplied materials and gear. A fresh direct installation and a complete Survival playthrough of this beta remain unverified.</p>
+      </details>
+      <details id="checksums"><summary>How can I check my downloads?</summary>
+        <p>Compare the SHA-256 of each file with the matching value below.</p>
+        <p>Workshop-93-with-ioPlus.zip · Full download</p><code class="hash">c9e0975642b9cdb662f09f925d8585bbf7f045c93be8e45fe0bb54e2dd8e32bd</code>
+        <p>ioplus.skprx · 0.1</p><code class="hash">3b1bc7a77f7e5f932b83b9e33aacbebf619de2c2399b52d47a3c7894564932d0</code>
+        <p>Workshop-93-Tester.zip · Workshop only</p><code class="hash">387574b2973b504ab7522ec22f7a083faf6db5a6e89cfdbd5ccf8e906da42119</code>
+      </details>
+      <details><summary>How do I uninstall?</summary>
+        <p>Close the game. Restore the original configuration, plugins and matching pre-mod saves, then restart. Keep ioPlus if other apps need it. Never load a Workshop world with older or missing plugins.</p>
+      </details>
+      <details><summary>Where do I report a bug?</summary>
+        <p><a href="https://github.com/devingDev/ZeroM-Workshop/issues">Open a bug report</a> with your game version, region, installed plugins, last few actions and whether it happens in a fresh world. Leave out personal details, saves and game files.</p>
+      </details>
+      <p class="io-credit" id="io-source">Special thanks to <a href="https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus">TeamFAPS</a> and <a href="https://github.com/dots-tb">dots_tb</a> for ioPlus. The original source also credits SonicMastrYT.<br>
+          <a href="https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip" download>Source ZIP</a> · <a href="https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt">GPLv3</a> · <a href="https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus/ioPlus-0.1/release">Original release</a> · <a href="https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1">Release notes</a> · <a href="#checksums">Checksums</a></p>
+      <a class="community" href="https://discord.gg/s3TM6kWaQp">Join the Workshop Discord <span aria-hidden="true">↗</span></a>
     </div>
   </section>
+
   <details id="trailer">
     <summary>Cinematic trailer and credits</summary>
     <p>To see the mods in action, <a href="#watch">watch the gameplay tour</a>. The earlier <a href="https://www.youtube.com/watch?v=Cq7ReO9WIxc">cinematic trailer on YouTube</a> is a staged film with Vita screens at the end. <a href="https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-93.mp4">Original trailer MP4 · 1:12</a>.</p>
     <p>Trailer music by <a href="https://www.scottbuckley.com.au/">Scott Buckley</a>. “Born of the Sky” was shortened and edited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The videos use synthetic narration. The overview keeps the game sounds. The guides and Shorts also use quiet, original instrumentals. The first guide includes a short ad for our own game, <a href="https://store.steampowered.com/app/4922110/Felzi/">Felzi</a>.</p>
+    <p>Special thanks to <a href="https://github.com/TeamFAPS/PSVita-RE-tools">TeamFAPS</a> and <a href="https://github.com/dots-tb">dots_tb</a> for <a href="#ioplus">ioPlus</a>.</p>
     <p>Machine sounds from Mekanism © 2017–2023 Aidan C. Brady · <a href="LICENSE-Mekanism.txt">MIT License</a>. <a href="https://github.com/devingDev/ZeroM-Workshop#credits">Project credits and licensing</a>.</p>
   </details>
 </main>

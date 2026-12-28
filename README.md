@@ -6,9 +6,12 @@
 
 **[Watch the tour · 2:38 · MP4](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/workshop-gameplay.mp4)** · [Read the transcript](website/Transcript.txt) · [Project website](https://psvita.xyz/projects/psvita/workshop/) · [Player handbook](ZeroM/docs/WORKSHOP.md) · [Recipe finder](https://psvita.xyz/projects/psvita/workshop/planner.html#recipes) · [Discord](https://discord.gg/s3TM6kWaQp)
 
-**[Download Workshop-93-Tester.zip · 1.3 MB](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.1/Workshop-93-Tester.zip)** · [Install the beta](#install-the-beta) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1)
+> [!IMPORTANT]
+> **ioPlus is required and comes in the full ZIP.** [Enable it under `*KERNEL`](#2-enable-both-plugins) and restart your Vita. Without ioPlus, ZeroM can show **0 mods**.
+>
+> You need a Vita running taiHEN and your own **EU 1.84** copy of Minecraft (`PCSB00560`). Back up your saves and start a fresh local world.
 
-Local play on **EU 1.84 only** (`PCSB00560`). You need a Vita with taiHEN, ioPlus and your own game. Back up your saves, plugins and `ur0:tai/config.txt` before installing. Start a new world for the beta.
+**[Download Workshop 93 + ioPlus](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip)** · [Three-step install guide](#install-the-beta) · [ioPlus only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1)
 
 ## What changes in Survival?
 
@@ -30,7 +33,7 @@ Local play on **EU 1.84 only** (`PCSB00560`). You need a Vita with taiHEN, ioPlu
 
 Have a minute? [Grow a tomato · 0:43](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/01-tomato.mp4) · [Stack an oven · 0:58](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/04-coke-oven.mp4) · [Fix a pipe · 0:59](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/07-pipez.mp4) · **[All ten Shorts and the illustrated build](FIRST-FACTORY.md)**
 
-**[Download the interactive guidebook · 16.6 MB](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/ZeroM/docs/Workshop-93-Guidebook.zip)** · [See the six layouts](website/images/lessons/factory-plan.png) · [Print four pages](ZeroM/docs/Workshop-93-Field-Guide.pdf)
+**[Download the interactive guidebook · 16.6 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Guidebook.zip)** · [See the six layouts](website/images/lessons/factory-plan.png) · [Print four pages](ZeroM/docs/Workshop-93-Field-Guide.pdf)
 
 Extract the guidebook on your computer and open **Start.html**. It has a six-step checklist, a recipe finder and a player that can pause after each chapter or repeat it. Choose **Zoom** to pause on a clear picture and magnify a slot or button. The pages work offline. Videos stream from GitHub when you play them. The MP4 links above may download the files directly.
 
@@ -68,31 +71,66 @@ The chest on the left has gold in it. The powered machine on the right is hungry
 
 ## Install the beta
 
-1. Close Minecraft. [Open the release](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1) and choose **Workshop-93-Tester.zip** under **Assets**. The file labelled “previous-repack” is an older backup. The automatic source archives do not contain the compiled plugins.
-2. Extract the ZIP and open the folder containing `ur0` and `ux0`. Back up any existing mods and start with an empty `ux0:zerom/` folder.
-3. Copy `ZeroM.suprx` to `ur0:tai/` and all five files from `ux0/zerom/` to `ux0:zerom/`. Keep the six plugins together.
-4. For a fresh install, put the loader under the game’s section in `ur0:tai/config.txt`. Add the section if missing. Avoid duplicate entries or loading ZeroM twice through PluginReload.
+**[Download Workshop 93 with ioPlus · 1.3 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip)** · [GitHub download](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.1/Workshop-93-with-ioPlus.zip)
 
-   ```text
-   *PCSB00560
-   ur0:tai/ZeroM.suprx
-   ```
+You’ll need your own **Minecraft PS Vita EU 1.84** (`PCSB00560`), taiHEN and VitaShell. Close Minecraft and back up your saves, plugins and `config.txt`. ioPlus gives apps wider file access so ZeroM can read your mods.
 
-5. Restart the Vita and create a new local Survival world. Existing terrain keeps its old ores.
+### 1. Copy the files
 
-**To uninstall**, close the game, restore your original configuration, plugins and matching pre-mod saves, then restart. Never load a Workshop world with missing or older plugins.
+Extract the ZIP on your computer. Use [VitaShell](https://psvita.xyz/projects/psvita/workshop/#transfer) to copy the files. Keep your existing `tai` folder and move any older ZeroM mods into your backup first.
+
+| From the ZIP | Copy to your Vita |
+| --- | --- |
+| `ur0/tai/ioplus.skprx` | `ur0:tai/` · Skip this file if ioPlus is working |
+| `ur0/tai/ZeroM.suprx` | `ur0:tai/` |
+| All five files inside `ux0/zerom/` | `ux0:zerom/` · Create this folder if needed |
+
+### 2. Enable both plugins
+
+In VitaShell, open `ur0:tai/config.txt`. If `ux0:tai/config.txt` exists, use that one instead. Add the entries below. For an existing heading, add just the path at the end of that section. Keep your other lines. [How to add a line in VitaShell](https://psvita.xyz/projects/psvita/workshop/#config-help).
+
+```text
+*KERNEL
+ur0:tai/ioplus.skprx
+
+*PCSB00560
+ur0:tai/ZeroM.suprx
+```
+
+Load each plugin once. If ioPlus already works, keep its existing entry. If PluginReload loads ZeroM, skip the `*PCSB00560` entry above.
+
+<details>
+<summary>How can I check for ioPlus or download it on its own?</summary>
+
+Look under `*KERNEL` for a line ending in `ioplus.skprx`. A leading `#` disables it. Check that the file exists at the listed path.
+
+[ioPlus 0.1 only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Workshop only](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip) · [ioPlus source](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt) · [Original ioPlus release](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus/ioPlus-0.1/release)
+
+</details>
+
+### 3. Restart and play
+
+Save `config.txt`. **Turn the Vita fully off and back on.** Sleep mode won’t load ioPlus. Start a new local Survival world, hold **Select** and tap **R**. The Workshop Journal should open.
+
+**ZeroM shows 0 mods?** [Check ioPlus](https://psvita.xyz/projects/psvita/workshop/#io-check) and confirm that all five `.suprx` files sit directly inside `ux0:zerom/`. [More help](https://psvita.xyz/projects/psvita/workshop/#zero-mods).
+
+**To uninstall**, close the game, restore your original configuration, plugins and matching pre-mod saves, then restart. Never load a Workshop world with older or missing plugins.
 
 ## Community and beta testing
 
 [Join the ZeroM Workshop Discord](https://discord.gg/s3TM6kWaQp) to share builds, ask questions and meet other players.
 
-The six plugins were read back from a Vita and matched the build. Startup through PluginReload registered the journal and all 86 requested hooks. A fresh direct installation and a full in-world playthrough of this tester build remain unverified.
+The six Workshop plugins were read back from a Vita and matched the build. Startup through PluginReload registered the journal and all 86 requested hooks. A fresh direct installation and a full in-world playthrough of this tester build remain unverified.
 
 [Report a bug](https://github.com/devingDev/ZeroM-Workshop/issues) with your game version, installed plugins, whether the world was new, what you did and what happened. Please leave account details, saves and game files out of public reports.
 
 ## Verify the download
 
-Workshop-93-Tester.zip SHA-256
+Workshop-93-with-ioPlus.zip SHA-256 (full download)
+
+`c9e0975642b9cdb662f09f925d8585bbf7f045c93be8e45fe0bb54e2dd8e32bd`
+
+Workshop-93-Tester.zip SHA-256 (Workshop only)
 
 `387574b2973b504ab7522ec22f7a083faf6db5a6e89cfdbd5ccf8e906da42119`
 
@@ -122,6 +160,8 @@ Trailer music by [Scott Buckley](https://www.scottbuckley.com.au/) · “Born of
 </details>
 
 ## Credits
+
+Special thanks to [TeamFAPS](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus) and [dots_tb](https://github.com/dots-tb) for ioPlus. The 0.1 source also credits SonicMastrYT. [Source and build files](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt).
 
 ZeroM was started by devingDev. Thanks from the original project to くりあ, Hibiscus, isage, Princess-of-Sleeping and CreepNT, and to m9kvita for the cheat menu and frame counter sources. The font renderer is by Rinnegatamante. `ZeroM/vita-rss-libdl` has its own license.
 

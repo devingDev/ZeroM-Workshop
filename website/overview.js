@@ -17,18 +17,25 @@
       toggle.focus();
     }
   });
+  function disclosureFor(section) {
+    return section instanceof HTMLDetailsElement ? section : null;
+  }
   function expandSection() {
-    const key = location.hash.slice(1);
-    if (key !== "cookbook" && key !== "trailer") return;
-    const section = document.getElementById(key);
-    section.open = true;
+    const section = document.getElementById(location.hash.slice(1));
+    const disclosure = disclosureFor(section);
+    if (!disclosure) return;
+    disclosure.open = true;
     section.scrollIntoView({block:"start"});
   }
   window.addEventListener("hashchange", expandSection);
   window.addEventListener("load", expandSection, {once:true});
-  document.querySelectorAll('a[href="#cookbook"]').forEach(a => a.addEventListener("click", () => {
-    document.getElementById("cookbook").open = true;
-  }));
+  // A second visit to the same fragment does not fire hashchange.
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const target = disclosureFor(document.getElementById(link.hash.slice(1)));
+    if (target) link.addEventListener("click", () => {
+      target.open = true;
+    });
+  });
 })();
 (() => {
   const film = document.getElementById("film");

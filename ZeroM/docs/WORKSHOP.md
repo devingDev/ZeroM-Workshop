@@ -1,5 +1,7 @@
 # Workshop 93 • Minecraft PS Vita
 
+New here? [Install Workshop 93 with ioPlus](https://psvita.xyz/projects/psvita/workshop/#install) before starting your first world.
+
 **Bring 9 cobblestone and 2 sticks.** The Stone Wand uses 3 of the blocks. The other 6 become your first wall.
 
 Stand somewhere safe. Press **Square**, then **Triangle** for **Ideas**. Find **Raise a wall**. **Cross** shows how it works. **Triangle** opens the recipe. Press **Square** to make the wand, then hold **Circle** to return to play. These are the English controls. If your system swaps Cross and Circle, follow the icons on your screen.

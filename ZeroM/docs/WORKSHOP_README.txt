@@ -1,4 +1,56 @@
-WORKSHOP 93 TESTER   |   Minecraft PS Vita Edition   |   EU 1.84 PCSB00560
+WORKSHOP 93 BETA 1  |  Minecraft PS Vita EU 1.84  |  PCSB00560
+
+START HERE
+
+ioPlus 0.1 is REQUIRED. The full Workshop-93-with-ioPlus.zip includes it.
+If you have the original Workshop-93-Tester.zip, get ioPlus here.
+https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx
+You need your own game, taiHEN and VitaShell. Play locally.
+Setup help   https://psvita.xyz/projects/psvita/workshop/#install
+
+Close Minecraft. Back up your saves, plugins and config.txt.
+
+1. COPY THE FILES
+
+   Extract the Workshop ZIP on your computer. Use VitaShell to copy only
+   the files listed below. Keep your existing tai folder and config.txt.
+   If ioPlus is working, keep your current file and its config entry.
+
+   ioplus.skprx       -> ur0:tai/
+   ZeroM.suprx        -> ur0:tai/
+   Five mod files     -> ux0:zerom/
+
+   The five mods are inside ux0/zerom/ in the ZIP. Move older ZeroM mods
+   into your backup first. Create ux0:zerom/ if it is missing.
+   ioPlus gives apps wider file access on your Vita.
+
+2. ENABLE BOTH PLUGINS
+
+   In VitaShell, open ur0:tai/config.txt. If ux0:tai/config.txt exists,
+   use that one instead. Keep your other entries. Add missing headings.
+   If a heading exists, add just the path before the next heading.
+
+*KERNEL
+ur0:tai/ioplus.skprx
+
+*PCSB00560
+ur0:tai/ZeroM.suprx
+
+   Add each path only once. If PluginReload already loads ZeroM, skip
+   the ZeroM entry above. Save config.txt.
+
+3. RESTART AND PLAY
+
+   Turn the Vita all the way off and back on. Sleep mode is not enough.
+   Start a NEW local Survival world. Hold Select and tap R to open the
+   Workshop Journal.
+
+   Seeing 0 mods? Check the ioPlus line under *KERNEL and the file at
+   that path. The five .suprx mods belong directly inside ux0:zerom/.
+   Restart after any change. Never downgrade a Workshop save.
+
+Special thanks to TeamFAPS and dots_tb for ioPlus.
+ioPlus source and license   https://psvita.xyz/projects/psvita/workshop/#io-source
 
 Try this in your first world
 
@@ -250,36 +302,13 @@ Use the unit on top of an Ultimate Cube for wireless charging at
 any distance, even in another dimension. The radio shows the reserve.
 Tap the top to unlink or use a side for an instant charge.
 
-Installing the tester build
-
-1. Save and exit your world, then close Minecraft completely. Back up your
-   saved worlds and installed plugins. Back up ur0:tai/config.txt.
-   Use your own EU 1.84 copy with taiHEN and ioPlus already installed.
-   Start with an empty ux0:zerom folder. Move existing mods to your backup.
-2. Copy all six files to their matching paths. The directories in this zip
-   represent the two Vita storage volumes.
-
-   ur0:tai/ZeroM.suprx
-   ux0:zerom/mekanismmod.suprx
-   ux0:zerom/pipezmod.suprx
-   ux0:zerom/extrasmod.suprx
-   ux0:zerom/kitchenmod.suprx
-   ux0:zerom/beyondmod.suprx
-
-3. Under *PCSB00560 in ur0:tai/config.txt, add the following line once.
-   ur0:tai/ZeroM.suprx
-   Restart the console. Test in a disposable local world only.
-   Keep the loader and journal together so their recipe formats match.
-   Use a new world for your first check. Newly generated terrain contains
-   the new ores. Do not downgrade a save written by the updated machines.
-
 To uninstall, close the game, restore your original config, plugins and
 saves from the backup, then restart. Never load a modded world without its mods.
 
 Keep the same plugins installed when playing modded worlds. To go back to
 an older setup, restore its matching plugins and pre-update saves together.
-The archive contains no game, worlds, boot plugins or system configuration.
-SHA256SUMS.txt lists the digests of the six plugins and the guides.
+The archive contains no game, worlds or system configuration.
+SHA256SUMS.txt lists the digests of all files in this ZIP except the list itself.
 
 ZeroM by devingDev. Font renderer copyright Rinnegatamante.
 See LICENSE-libdl.txt and LICENSE-Mekanism.txt for third-party credits.
