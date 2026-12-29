@@ -7,6 +7,7 @@
 #include <cstring>
 #include <atomic>
 #include <thread>
+#include "../include/offsets_50974E2C.h"
 
 namespace loader {
 static void makeString(void *, const uint16_t *) {}
@@ -108,8 +109,36 @@ static void report(const char *group)
 namespace pipez { static bool sinkTopReady; }
 #include "mod_registrations.inc"
 
+// On 1.84 the sprite's V guard and the display-list height look like the
+// same constant. Changing both to 1088 draws wool above a torch.
+static void checkAtlasPatches()
+{
+    const uint8_t inset[] = {0xC4, 0xF2, 0x08, 0x40}; // 544
+    const uint8_t pitch[] = {0xC3, 0xF6, 0x70, 0x40}; // 1/68
+    const uint8_t height[] = {0xC4, 0xF2, 0x88, 0x40}; // 1088
+    auto check = [](uint32_t off, const uint8_t *bytes, bool verifyOnly) {
+        int matches = 0;
+        for (const auto &p : loader::gridPatches) if (p.off == off) {
+            assert(p.len == 4 && !std::memcmp(p.with, bytes, 4));
+            assert((std::memcmp(p.expect, p.with, 4) == 0) == verifyOnly);
+            ++matches;
+        }
+        assert(matches == 1);
+    };
+    const uint32_t rows[] = {OFF_TEXTUREATLAS_ADDICON + 0x30, OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x36,
+                             OFF_TEXTUREATLAS_ADDICONSIZE + 0x3A};
+    for (auto off : rows) {
+        check(off, pitch, false);
+        check(off + 0xA, inset, true);
+    }
+    check(OFF_ITEMRENDERER_BUILDLISTS + 0x190, height, false);
+    check(OFF_ITEMRENDERER_BUILDLISTS + 0xA74, height, false);
+    std::puts("PASS  native sprite edge inset in all 3 paths, 68 rows and 1088px display lists");
+}
+
 int main()
 {
+    checkAtlasPatches();
     loader::expanded = 1; // supported v1.84 atlas expansion, as in the pack
     Registry api;
     checkPack(api);

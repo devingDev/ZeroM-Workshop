@@ -25,6 +25,7 @@ def loader_tables():
         section(strings, '#define MAX_STRINGS', '/* mod API v6:'),
         section(icons, '#define NAME_LEN', 'typedef struct { uint32_t raw'),
         section(icons, 'static int sameName(', 'static int atlasType('),
+        section(icons, '#define V_INSET_MOVT', 'static SceUID patchUids'),
         section(images, '#define MAX_IMAGES', '/* Game image allocation'),
         section(images, 'int registerImage(', '/* called by the getImageResource'),
         section(images, 'int registerArmorModel(', 'tai_hook_ref_t *armorloc_ref'),

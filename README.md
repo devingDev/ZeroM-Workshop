@@ -9,9 +9,11 @@
 > [!IMPORTANT]
 > **ioPlus is required and comes in the full ZIP.** [Enable it under `*KERNEL`](#2-enable-both-plugins) and restart your Vita. Without ioPlus, ZeroM can show **0 mods**.
 >
-> You need a Vita running taiHEN and your own **EU 1.84** copy of Minecraft (`PCSB00560`). Back up your saves and start a fresh local world.
+> You need a Vita running taiHEN and your own **EU 1.84** copy of Minecraft (`PCSB00560`). For a first install, back up your saves and start a fresh local world.
 
-**[Download Workshop 93 + ioPlus](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip)** · [Three-step install guide](#install-the-beta) · [ioPlus only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.1)
+**[Download Workshop 93 + ioPlus](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b2)** · [Three-step install guide](#install-the-beta) · [ioPlus only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.2)
+
+**Already running Workshop 93 Beta 1?** [Get the Beta 2 loader update · 216 KB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Loader-Update.zip). It removes thin lines above torches and flowers. Close Minecraft completely, back up your saves and loader, then replace only `ZeroM.suprx` at its existing path (usually `ur0:tai/ZeroM.suprx`). Open Minecraft again. Keep your five mods, ioPlus, configuration and worlds.
 
 ## What changes in Survival?
 
@@ -71,7 +73,7 @@ The chest on the left has gold in it. The powered machine on the right is hungry
 
 ## Install the beta
 
-**[Download Workshop 93 with ioPlus · 1.3 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip)** · [GitHub download](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.1/Workshop-93-with-ioPlus.zip)
+**[Download Workshop 93 with ioPlus · 1.3 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b2)** · [GitHub download](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.2/Workshop-93-with-ioPlus.zip)
 
 You’ll need your own **Minecraft PS Vita EU 1.84** (`PCSB00560`), taiHEN and VitaShell. Close Minecraft and back up your saves, plugins and `config.txt`. ioPlus gives apps wider file access so ZeroM can read your mods.
 
@@ -104,7 +106,7 @@ Load each plugin once. If ioPlus already works, keep its existing entry. If Plug
 
 Look under `*KERNEL` for a line ending in `ioplus.skprx`. A leading `#` disables it. Check that the file exists at the listed path.
 
-[ioPlus 0.1 only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Workshop only](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip) · [ioPlus source](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt) · [Original ioPlus release](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus/ioPlus-0.1/release)
+[ioPlus 0.1 only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Workshop only](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip?v=93b2) · [ioPlus source](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt) · [Original ioPlus release](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus/ioPlus-0.1/release)
 
 </details>
 
@@ -120,7 +122,7 @@ Save `config.txt`. **Turn the Vita fully off and back on.** Sleep mode won’t l
 
 [Join the ZeroM Workshop Discord](https://discord.gg/s3TM6kWaQp) to share builds, ask questions and meet other players.
 
-The six Workshop plugins were read back from a Vita and matched the build. Startup through PluginReload registered the journal and all 86 requested hooks. A fresh direct installation and a full in-world playthrough of this tester build remain unverified.
+We loaded the same world in Vita3K with [Beta 1](website/images/torches-beta-1.png) and [Beta 2](website/images/torches-beta-2.png). Look just above the torch on the right. Only the loader changed. The five mod files and ioPlus match the previous release byte for byte. The new loader still needs a hardware check on a Vita.
 
 [Report a bug](https://github.com/devingDev/ZeroM-Workshop/issues) with your game version, installed plugins, whether the world was new, what you did and what happened. Please leave account details, saves and game files out of public reports.
 
@@ -128,11 +130,15 @@ The six Workshop plugins were read back from a Vita and matched the build. Start
 
 Workshop-93-with-ioPlus.zip SHA-256 (full download)
 
-`c9e0975642b9cdb662f09f925d8585bbf7f045c93be8e45fe0bb54e2dd8e32bd`
+`7195c2d3d363f83e8da626b10fefe9f508af239155ad979d0adbd4f2f065ba97`
 
 Workshop-93-Tester.zip SHA-256 (Workshop only)
 
-`387574b2973b504ab7522ec22f7a083faf6db5a6e89cfdbd5ccf8e906da42119`
+`cae6516ce410fcdecb58dae1ac131619d8ffdf678bc3d8c49739f8f635c3c908`
+
+Workshop-93-Loader-Update.zip SHA-256 (updating from Beta 1)
+
+`a0a876e48c95f4a849dd60e0adccd1209b4a7354e29925b93fd7b2acea63a0d0`
 
 ## Build from source
 

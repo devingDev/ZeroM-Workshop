@@ -1,9 +1,17 @@
-WORKSHOP 93 BETA 1  |  Minecraft PS Vita EU 1.84  |  PCSB00560
+WORKSHOP 93 BETA 2  |  Minecraft PS Vita EU 1.84  |  PCSB00560
 
-START HERE
+ALREADY PLAYING WORKSHOP 93 BETA 1?
+
+This update fixes thin lines above torches and flowers. Close Minecraft
+completely and back up your saves and existing loader. Replace only
+ZeroM.suprx where you installed it (usually ur0:tai/ZeroM.suprx).
+Leave the five mods, ioPlus, config.txt and your worlds in place.
+Start Minecraft again. You can continue your Workshop 93 world.
+
+FIRST INSTALL
 
 ioPlus 0.1 is REQUIRED. The full Workshop-93-with-ioPlus.zip includes it.
-If you have the original Workshop-93-Tester.zip, get ioPlus here.
+For Workshop-93-Tester.zip, get ioPlus here.
 https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx
 You need your own game, taiHEN and VitaShell. Play locally.
 Setup help   https://psvita.xyz/projects/psvita/workshop/#install

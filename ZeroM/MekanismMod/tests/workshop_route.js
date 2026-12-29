@@ -46,8 +46,11 @@ assert.deepEqual(Array.from(chapters.filter(row=>!row.optional),row=>row.quest),
   ['01–02','03','04–06','07','08–10','11–13','14–16','17','18','19–21','22–24','25–26','Beyond','27–28'])
 assert.equal(get('path').children.length, chapters.length)
 assert.equal(get('mobile').children.length, chapters.length)
-assert.equal(layers.join('').split('C').length - 1, 32)
-assert.deepEqual([...layers], ['CCCCCCCPC','CCCCWCCRC','CCCCWCCCC','CCCCCCCCC'])
+// The beginner guide builds the complete shell. An optional pipe can replace
+// the casing under the reactor later (also covered by reactor.cpp).
+assert.equal(layers.join('').split('C').length - 1, 33)
+assert.deepEqual([...layers], ['CCCCCCCCC','CCCCWCCRC','CCCCWCCCC','CCCCCCCCC'])
+assert.match(chapters[stage('reactor')].steps.join(' '), /33 casings/)
 assert.equal(get('pipes').checked, true)
 assert.equal(get('wireless').checked, false)
 assert.equal(get('ownCore').checked, false)
@@ -138,7 +141,7 @@ assert.match(chapters[split].tip,/Gas Pipes to a Gas Tank.*Fluid Pipes to a Flui
 assert.match(chapters[split].tip,/Chemical Tank.*16,000 mB/)
 assert.match(chapters[stage('power')].reserve,/8,000 mB/)
 assert.match(chapters[stage('quint')].reserve,/export to storage automatically/)
-assert.match(chapters[stage('reactor')].steps.join(' '),/takes Fissile Fuel from storage automatically/)
+assert.match(chapters[stage('reactor')].steps.join(' '),/two Fissile Fuel\. The reactor can take fuel from connected storage\./)
 assert.match(chapters[flight].reserve,/Land before reading or saving/)
 // These core material totals are also enforced against the actual machine
 // operations, recipes and Infuser carry-over in progression.inc.
@@ -328,7 +331,7 @@ for(const item of entries){
   const want=item.amount*5+1 || 1, have=1
   setRecipe(item,want,have)
   if(item.cells){
-    assert.match(get('recipeHelp').textContent,/craft anywhere.*eight blocks.*bag first.*storage/i)
+    assert.match(get('recipeHelp').textContent,/Quick Craft.*Cross.*Square to craft.*eight blocks of a Storage Controller.*bag supplies the ingredients first, then storage/i)
     assert(!get('place').innerHTML.includes('Crafting Table'))
   }
   assert.equal(!machineView.hidden,!!item.machine)

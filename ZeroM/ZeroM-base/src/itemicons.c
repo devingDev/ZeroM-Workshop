@@ -16,9 +16,8 @@
  *
  * Atlas expansion (ZeroM v26; v24 did items only): both atlases use one 16 x 68 cell grid, so there
  * are 2 + 544 free blocks cells and 6 + 816 free item cells. Three parts, all needed:
- *   - addIcon / addIconWithName / addIconSize pick the grid from their 'single' flag (1/17 and 272 px
- *     for items, 1/34 and 544 px for blocks): the flag test is NOPed and the blocks constants become
- *     1/68 and 1088 px, so every icon uses the 68-row grid
+ *   - addIcon / addIconWithName / addIconSize use the blocks branch for both atlases. Set the row
+ *     pitch to 1/68, retaining the native blocks sprite inset (see KEEP_V_INSET below).
  *   - ItemRenderer::buildItemDisplayLists draws items from cached one-cell lists (moved to the icon by
  *     a texture offset): every row constant there (cell height 1/17, 1/34; pixel heights 272, 544;
  *     half texels; the block cube's v inset and texel) is changed to the 68-row value (else items show
@@ -365,7 +364,12 @@ void *dlcgetimage_hook(void *pack, void *name, int a, int b, void *drive, void *
     return img;
 }
 
-/* code patches; every one is checked against the expected bytes first */
+/* The sprite constructor divides 1/16 by this constant for its V edge inset (+0x78).
+ * Doubling it to 1088 halves the guard and lets the previous row show through the
+ * transparent tops of torches and flowers. Verify movt r0,#0x4408 (544.0f) without
+ * writing to it. The renderer's display lists below still need the real 1088 height. */
+#define V_INSET_MOVT {0xC4, 0xF2, 0x08, 0x40}
+#define KEEP_V_INSET(at) {(at), 4, V_INSET_MOVT, V_INSET_MOVT}
 static const struct { uint32_t off; uint8_t len, expect[4], with[4]; } gridPatches[] = {
     /* the 'cbz single' in each addIcon variant -> NOP: all icons use the blocks grid constants */
     {OFF_TEXTUREATLAS_ADDICON + 0x2A, 2, {0x51, 0xB1}, {0x00, 0xBF}},
@@ -374,11 +378,11 @@ static const struct { uint32_t off; uint8_t len, expect[4], with[4]; } gridPatch
     /* row constants -> 68-row grid (generated from the eboot; addIcon*: blocks branch; buildItemDisplayLists:
      * +0x190.. items 3D lists, +0x9D4 items GUI quad, +0xA74.. blocks 3D lists, +0xE30.. block cube v) */
     {OFF_TEXTUREATLAS_ADDICON + 0x30, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_TEXTUREATLAS_ADDICON + 0x3A, 4, {0xC4, 0xF2, 0x08, 0x40}, {0xC4, 0xF2, 0x88, 0x40}},   /* movt r0,#0x4408 -> #0x4488 (1088) */
+    KEEP_V_INSET(OFF_TEXTUREATLAS_ADDICON + 0x3A),
     {OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x36, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x40, 4, {0xC4, 0xF2, 0x08, 0x40}, {0xC4, 0xF2, 0x88, 0x40}},   /* movt r0,#0x4408 -> #0x4488 (1088) */
+    KEEP_V_INSET(OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x40),
     {OFF_TEXTUREATLAS_ADDICONSIZE + 0x3A, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_TEXTUREATLAS_ADDICONSIZE + 0x44, 4, {0xC4, 0xF2, 0x08, 0x40}, {0xC4, 0xF2, 0x88, 0x40}},   /* movt r0,#0x4408 -> #0x4488 (1088) */
+    KEEP_V_INSET(OFF_TEXTUREATLAS_ADDICONSIZE + 0x44),
     {OFF_ITEMRENDERER_BUILDLISTS + 0x190, 4, {0xC4, 0xF2, 0x88, 0x30}, {0xC4, 0xF2, 0x88, 0x40}},   /* movt r0,#0x4388 -> #0x4488 (1088) */
     {OFF_ITEMRENDERER_BUILDLISTS + 0x1A4, 4, {0xC3, 0xF6, 0xF0, 0x20}, {0xC3, 0xF6, 0xF0, 0x10}},   /* movt r0,#0x3AF0 -> #0x39F0 (0.0004595588) */
     {OFF_ITEMRENDERER_BUILDLISTS + 0x9D4, 4, {0xC3, 0xF6, 0x70, 0x50}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3D70 -> #0x3C70 (0.01470588) */
@@ -400,6 +404,8 @@ static const struct { uint32_t off; uint8_t len, expect[4], with[4]; } gridPatch
     {OFF_ITEMRENDERER_BUILDLISTS + 0x1140, 4, {0xC3, 0xF6, 0xF0, 0x20}, {0xC3, 0xF6, 0x70, 0x20}},   /* movt r0,#0x3AF0 -> #0x3A70 (0.0009191176) */
     {OFF_ITEMRENDERER_BUILDLISTS + 0x1166, 4, {0xC3, 0xF6, 0xF0, 0x20}, {0xC3, 0xF6, 0x70, 0x20}},   /* movt r0,#0x3AF0 -> #0x3A70 (0.0009191176) */
 };
+#undef KEEP_V_INSET
+#undef V_INSET_MOVT
 #define NPATCH (sizeof(gridPatches) / sizeof(gridPatches[0]))
 static SceUID patchUids[NPATCH];
 
@@ -416,6 +422,8 @@ static void expandAtlas(void)
         }
     }
     for (unsigned i = 0; i < NPATCH; i++) {
+        if (memcmp(gridPatches[i].expect, gridPatches[i].with, gridPatches[i].len) == 0)
+            continue;  /* signature check only, no taiHEN slot to release */
         patchUids[i] = taiInjectData(info.modid, 0, gridPatches[i].off, gridPatches[i].with, gridPatches[i].len);
         if (patchUids[i] < 0) {
             logInfo("atlas expansion: inject failed %08X", (unsigned)patchUids[i]);
