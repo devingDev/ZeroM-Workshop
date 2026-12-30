@@ -11,9 +11,16 @@
 >
 > You need a Vita running taiHEN and your own **EU 1.84** copy of Minecraft (`PCSB00560`). For a first install, back up your saves and start a fresh local world.
 
-**[Download Workshop 93 + ioPlus](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b2)** · [Three-step install guide](#install-the-beta) · [ioPlus only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.2)
+**[Download Workshop 93 + ioPlus](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b3)** · [Three-step install guide](#install-the-beta) · [ioPlus only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.3)
 
-**Already running Workshop 93 Beta 1?** [Get the Beta 2 loader update · 216 KB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Loader-Update.zip). It removes thin lines above torches and flowers. Close Minecraft completely, back up your saves and loader, then replace only `ZeroM.suprx` at its existing path (usually `ur0:tai/ZeroM.suprx`). Open Minecraft again. Keep your five mods, ioPlus, configuration and worlds.
+**Already playing Workshop 93 Beta 1 or 2?** [Download the Beta 3 crafting update · 975 KB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Crafting-Update.zip?v=93b3). It fixes Big Torch getting stuck at **0/4** and restores missing crafting table recipes.
+
+Close Minecraft completely and back up your saves and plugins. Extract the ZIP and use VitaShell to replace three files.
+
+* Replace `ZeroM.suprx` where you installed it, usually `ur0:tai/ZeroM.suprx`.
+* Replace `mekanismmod.suprx` and `beyondmod.suprx` in `ux0:zerom/`.
+
+Keep your other mods, ioPlus and `config.txt`. Start Minecraft again and continue your Workshop 93 world.
 
 ## What changes in Survival?
 
@@ -35,7 +42,7 @@
 
 Have a minute? [Grow a tomato · 0:43](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/01-tomato.mp4) · [Stack an oven · 0:58](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/04-coke-oven.mp4) · [Fix a pipe · 0:59](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/07-pipez.mp4) · **[All ten Shorts and the illustrated build](FIRST-FACTORY.md)**
 
-**[Download the interactive guidebook · 16.6 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Guidebook.zip)** · [See the six layouts](website/images/lessons/factory-plan.png) · [Print four pages](ZeroM/docs/Workshop-93-Field-Guide.pdf)
+**[Download the interactive guidebook · 16.7 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Guidebook.zip?v=93b3)** · [See the six layouts](website/images/lessons/factory-plan.png) · [Print four pages](ZeroM/docs/Workshop-93-Field-Guide.pdf)
 
 Extract the guidebook on your computer and open **Start.html**. It has a six-step checklist, a recipe finder and a player that can pause after each chapter or repeat it. Choose **Zoom** to pause on a clear picture and magnify a slot or button. The pages work offline. Videos stream from GitHub when you play them. The MP4 links above may download the files directly.
 
@@ -73,7 +80,7 @@ The chest on the left has gold in it. The powered machine on the right is hungry
 
 ## Install the beta
 
-**[Download Workshop 93 with ioPlus · 1.3 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b2)** · [GitHub download](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.2/Workshop-93-with-ioPlus.zip)
+**[Download Workshop 93 with ioPlus · 1.3 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b3)** · [GitHub download](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.3/Workshop-93-with-ioPlus.zip)
 
 You’ll need your own **Minecraft PS Vita EU 1.84** (`PCSB00560`), taiHEN and VitaShell. Close Minecraft and back up your saves, plugins and `config.txt`. ioPlus gives apps wider file access so ZeroM can read your mods.
 
@@ -106,7 +113,7 @@ Load each plugin once. If ioPlus already works, keep its existing entry. If Plug
 
 Look under `*KERNEL` for a line ending in `ioplus.skprx`. A leading `#` disables it. Check that the file exists at the listed path.
 
-[ioPlus 0.1 only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Workshop only](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip?v=93b2) · [ioPlus source](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt) · [Original ioPlus release](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus/ioPlus-0.1/release)
+[ioPlus 0.1 only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Workshop only](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip?v=93b3) · [ioPlus source](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt) · [Original ioPlus release](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus/ioPlus-0.1/release)
 
 </details>
 
@@ -122,7 +129,9 @@ Save `config.txt`. **Turn the Vita fully off and back on.** Sleep mode won’t l
 
 [Join the ZeroM Workshop Discord](https://discord.gg/s3TM6kWaQp) to share builds, ask questions and meet other players.
 
-We loaded the same world in Vita3K with [Beta 1](website/images/torches-beta-1.png) and [Beta 2](website/images/torches-beta-2.png). Look just above the torch on the right. Only the loader changed. The five mod files and ioPlus match the previous release byte for byte. The new loader still needs a hardware check on a Vita.
+In **Quick Craft → Beyond → Big Torch**, four regular torches now count as [4/4](website/images/big-torch-ready.png) instead of [0/4](website/images/big-torch-before.png). Add 1 Coal Coke and 2 Steel Ingots, then press Square. Redstone torches don’t count.
+
+Beta 3 also fixes Space Drill pistons at the crafting table and restores the Waystone, Backpack, Stone Wand and Builder’s Wand recipes when Mekanism loads before Pipez. We tested the update in Vita3K. A physical Vita check is still pending.
 
 [Report a bug](https://github.com/devingDev/ZeroM-Workshop/issues) with your game version, installed plugins, whether the world was new, what you did and what happened. Please leave account details, saves and game files out of public reports.
 
@@ -130,15 +139,15 @@ We loaded the same world in Vita3K with [Beta 1](website/images/torches-beta-1.p
 
 Workshop-93-with-ioPlus.zip SHA-256 (full download)
 
-`7195c2d3d363f83e8da626b10fefe9f508af239155ad979d0adbd4f2f065ba97`
+`ad4a5ff3b86e3bd4f138b1da6e290454cb918f655598145828fe5ede85bc0193`
 
 Workshop-93-Tester.zip SHA-256 (Workshop only)
 
-`cae6516ce410fcdecb58dae1ac131619d8ffdf678bc3d8c49739f8f635c3c908`
+`5cc6620a1dfd961e2bac2a57cb4d1752187d6c230756280a251ac1986448507a`
 
-Workshop-93-Loader-Update.zip SHA-256 (updating from Beta 1)
+Workshop-93-Crafting-Update.zip SHA-256 (updating from Beta 1 or 2)
 
-`a0a876e48c95f4a849dd60e0adccd1209b4a7354e29925b93fd7b2acea63a0d0`
+`f6792a5ceb64a45e8557eb131c9db858cab5126932d9cff1fc53d7d6b4f1b331`
 
 ## Build from source
 

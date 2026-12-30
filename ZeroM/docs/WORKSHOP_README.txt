@@ -1,12 +1,23 @@
-WORKSHOP 93 BETA 2  |  Minecraft PS Vita EU 1.84  |  PCSB00560
+WORKSHOP 93 BETA 3  |  Minecraft PS Vita EU 1.84  |  PCSB00560
 
-ALREADY PLAYING WORKSHOP 93 BETA 1?
+UPDATING FROM WORKSHOP 93 BETA 1 OR 2
 
-This update fixes thin lines above torches and flowers. Close Minecraft
-completely and back up your saves and existing loader. Replace only
-ZeroM.suprx where you installed it (usually ur0:tai/ZeroM.suprx).
-Leave the five mods, ioPlus, config.txt and your worlds in place.
-Start Minecraft again. You can continue your Workshop 93 world.
+Big Torch now counts regular torches. The Space Drill also accepts
+pistons in the crafting table menu. The Beta 2 graphics fix is included.
+
+1. Close Minecraft completely. Back up your saves and plugins.
+2. Extract the ZIP. In VitaShell, replace these three files.
+
+   ZeroM.suprx         -> its current location, usually ur0:tai/
+   mekanismmod.suprx   -> ux0:zerom/
+   beyondmod.suprx     -> ux0:zerom/
+
+3. Keep your other three mods, ioPlus and config.txt. If you use
+   PluginReload, replace the loader it already uses. Start Minecraft
+   again and continue your Workshop 93 world.
+
+Try it in Quick Craft under Beyond. Bring 4 regular torches, 1 Coal Coke
+and 2 Steel Ingots. The Big Torch card should show 4/4. Press Square.
 
 FIRST INSTALL
 

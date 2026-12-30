@@ -20,9 +20,15 @@ typedef struct WorkshopRecipeItem {
     uint8_t source;    // optional machine card for a process input
 } WorkshopRecipeItem;
 
-// A part marked WORKSHOP_ANY takes every kind: planks of six woods, a piston
-// with its facing (0 when crafted, 5 in Creative), a torch with 0 or 5. This says how many kinds of
-// a block can lie in a chest.
+// Workshop 93 saved Find cursors by item index. Its plain torch (50:0)
+// and the game's generic torch are separate entries. Keep both keys, but
+// accept any valid facing as an ingredient. Both native recipes make 50:5.
+static inline int workshopAnyPart(int id, int aux)
+{
+    return aux == WORKSHOP_ANY || (id == 50 && aux == 0);
+}
+
+// Number of usable item variants, e.g. six woods or six block facings.
 static inline int workshopKinds(int id)
 {
     static const uint8_t many[][2] = {
@@ -37,6 +43,14 @@ static inline int workshopKinds(int id)
 }
 // The data value of one such item in the hand.
 static inline int workshopAux(const WorkshopRecipeItem *item) { return item->aux == WORKSHOP_ANY ? 0 : item->aux; }
+
+// Call after checking the ID. Output stacks still require exact data.
+static inline int workshopPartMatches(const WorkshopRecipeItem *part, int aux)
+{
+    if (!workshopAnyPart(part->id,part->aux)) return aux == part->aux;
+    const int n = workshopKinds(part->id);
+    return n == 1 || (unsigned)aux < (unsigned)n;
+}
 
 typedef struct WorkshopRecipe {
     WorkshopMarks marks;    // suggested first recipe for matching quest bits
@@ -327,11 +341,14 @@ static inline int plankCard(const WorkshopRecipes *data, BenchWord reply, int fr
 static inline int recipeMaker(const WorkshopRecipes *data, int item, int except, int parent)
 {
     if (item <= 0 || item >= data->itemCount) return -1;
-    const char *hint = data->items[item].hint;
+    const WorkshopRecipeItem *part = &data->items[item];
+    const char *hint = part->hint;
+    const int generic = workshopAnyPart(part->id,part->aux);
     for (int i = 0; i < data->recipeCount; ++i) {
         int made = data->recipes[i].output;
         // A generic ingredient has a default card even without a live quote.
-        if (made != item && (i < data->ownCount || data->items[item].aux != WORKSHOP_ANY || data->items[made].id != data->items[item].id)) continue;
+        if (made != item && (!generic || i < data->ownCount || data->items[made].id != part->id ||
+                             !workshopPartMatches(part,data->items[made].aux))) continue;
         if (!data->recipes[i].amount || i == except) continue;
         if (i >= data->ownCount && hint && *hint && recipePacks(data,i)) continue;
         // Avoid bouncing between unpacking a block and packing ingots.

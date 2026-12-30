@@ -33,8 +33,12 @@ static void stop()
     publish(0);
 }
 static void finished(int card) { if (order.card == card+1) stop(); }
-// Planks of any wood, a piston however it lies: how many kinds count, and the first of them.
-static int kinds(int k) { return plan.keys[k].aux == WORKSHOP_ANY ? workshopKinds(plan.keys[k].id) : 1; }
+// Use the same input rule as Quick Craft when quoting and spending storage.
+static int kinds(int k)
+{
+    const Key &part = plan.keys[k];
+    return workshopAnyPart(part.id,part.aux) ? workshopKinds(part.id) : 1;
+}
 static int firstKind(int k) { return plan.keys[k].aux == WORKSHOP_ANY ? 0 : plan.keys[k].aux; }
 
 static bool begin(int card, void *level, const int *ctrl, int64_t now)
@@ -294,11 +298,18 @@ static void think()
     order.thought = now;
     void *inv = field<void *>(player,0x60C);
     const PipezStorageApi *api = storage();
-    static PipeCraftItem quote[KEYS+10];
-    int n = plan.nKeys, ctrl[3], also[10], extra = 0;
-    for (int k = 0; k < plan.nKeys; ++k) quote[k] = {plan.keys[k].id,firstKind(k),0};
-    for (int k = 0; k < plan.nKeys; ++k)
-        for (int v = 1; v < kinds(k); ++v) { also[extra++] = k; quote[n++] = {plan.keys[k].id,v,0}; }
+    // Keep each part's variants together. Ask once, then sum each range
+    // once. The old ten extra slots only covered two six-way ingredients.
+    static PipeCraftItem quote[PIPE_CRAFT_KEYS];
+    static_assert(PIPE_CRAFT_KEYS <= 255, "quote offsets fit a byte");
+    uint8_t end[KEYS];
+    int n = 0, ctrl[3];
+    for (int k = 0; k < plan.nKeys; ++k) {
+        const int count = kinds(k);
+        if (n + count > PIPE_CRAFT_KEYS) return stop();
+        for (int v = 0; v < count; ++v) quote[n++] = {plan.keys[k].id,firstKind(k)+v,0};
+        end[k] = uint8_t(n);
+    }
     if (!inv || !api || api->version < 6 || !api->craftStock ||
         api->craftStock(level,order.at.x,order.at.y,order.at.z,ctrl,quote,n) != 1 ||
         ctrl[0] != order.at.x || ctrl[1] != order.at.y || ctrl[2] != order.at.z) {
@@ -307,9 +318,9 @@ static void think()
     }
     if (now - order.since < 30) return;                     // hear every machine first
     State &s = plan.s;
-    for (int k = 0; k < plan.nKeys; ++k) {
-        int have = quote[k].count;
-        for (int i = 0; i < extra; ++i) if (also[i] == k) have += quote[plan.nKeys+i].count;
+    for (int k = 0, i = 0; k < plan.nKeys; ++k) {
+        int have = 0;
+        while (i < end[k]) have += quote[i++].count;
         ready[k] = s.stock[k] = int16_t(least(have,LOTS));
         s.coming[k] = 0;
     }
@@ -331,7 +342,8 @@ static void think()
         int need = list.count[i];
         for (int b = 0; b < quickCraft::SLOTS && need > 0; ++b) {
             const Slot in = readSlot(inv,b);
-            if (in.item && !in.tagged && itemIdOf(in.item) == item.id && (in.aux == item.aux || item.aux == WORKSHOP_ANY)) need -= in.count;
+            if (in.item && !in.tagged && itemIdOf(in.item) == item.id &&
+                workshopPartMatches(&item,in.aux)) need -= in.count;
         }
         if (need <= 0) continue;
         done &= ready[k] >= need;

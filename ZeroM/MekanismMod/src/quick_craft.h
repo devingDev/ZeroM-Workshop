@@ -7,7 +7,7 @@
 namespace quickCraft {
 enum { SLOTS = 36, MAX_WRITES = 18 }; // at most 9 input and 9 output stacks
 // Only input matching is loose, never output stacking.
-static bool variants(const WorkshopRecipeItem &item) { return item.aux == WORKSHOP_ANY; }
+static bool variants(const WorkshopRecipeItem &item) { return workshopAnyPart(item.id,item.aux); }
 struct Stack {
     int id, aux, count;
     bool tagged;
@@ -18,9 +18,7 @@ struct Stack {
         return id == item.id && aux == workshopAux(&item) && count > 0;
     }
     bool ingredient(const WorkshopRecipeItem &item) const {
-        if (variants(item))
-            return id == item.id && count > 0 && (workshopKinds(id) == 1 || unsigned(aux) < unsigned(workshopKinds(id)));
-        return matches(item);
+        return id == item.id && count > 0 && workshopPartMatches(&item,aux);
     }
 };
 
@@ -34,7 +32,7 @@ struct Plan {
     uint8_t slot[MAX_WRITES];
     Stack next[MAX_WRITES];
     int takes;
-    PipeCraftItem take[9]; // exact keys, including the real plank and piston data
+    PipeCraftItem take[9]; // exact keys, including the original wood and facing
 };
 
 // Describe the footprint of a recipe in the native Minecraft menu only.

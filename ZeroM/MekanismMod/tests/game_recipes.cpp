@@ -121,6 +121,21 @@ static void woodLinks(const WorkshopRecipes &b)
     puts("PASS  Wooden Planks follows all six woods, bag before storage, ignores tags and stale replies");
 }
 
+static void torchLinks(const WorkshopRecipes &b)
+{
+    const int plain = find(b,50,0), any = find(b,50,WORKSHOP_ANY), crafted = find(b,50,5);
+    // Keep distinct entries for saved Find positions and for exact output stacks.
+    assert(plain == workshop_recipes::data::Torch && any && crafted);
+    const int big = recipeMaker(&b,workshop_recipes::data::BigTorch,-1,-1);
+    assert(big >= 0);
+    const int child = recipeMaker(&b,plain,big,-1);
+    assert(child >= b.ownCount && b.recipes[child].output == crafted && b.recipes[child].amount == 4);
+    const Stack torches = {50,5,4,false};
+    assert(torches.ingredient(b.items[plain]) && torches.ingredient(b.items[any]));
+    assert(torches.matches(b.items[crafted]) && !torches.matches(b.items[plain]));
+    puts("PASS  Big Torch links to four usable vanilla torches with exact output data");
+}
+
 int main()
 {
     auto trees = handmade();
@@ -159,6 +174,10 @@ int main()
         trees.push_back(make(0,false,5,wood,4,{(wood < 4 ? 17u : 162u) | (wood % 4) << 24}));
     }
     woodLinks(load(trees));
+    trees.push_back(make(1,false,50,5,4,{263,0,0,280}));
+    trees.push_back(make(1,false,50,5,4,{263|(1u<<24),0,0,280}));
+    trees.push_back(make(1,false,91,0,1,{86,0,0,50|ANY}));
+    torchLinks(load(trees));
     const char *path = getenv("GAME_RECIPES");
     const auto all = dump(path);
     if (path) {
@@ -167,6 +186,7 @@ int main()
         printf("%zu recipes read, %d dropped\n",all.size(),game.dropped);
         check(full);
         woodLinks(full);
+        torchLinks(full);
         assert(!game.dropped);
         for (int c = full.ownCategories; c < full.categoryCount; ++c) {
             int n = 0;

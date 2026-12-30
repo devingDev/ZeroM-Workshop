@@ -16,8 +16,9 @@ static void station(Key output, const NativeShape &shape, const char *label)
         case 'A': assert(!std::strncmp(label,"Armor / ",8)); break;
         case 'T': assert(!std::strncmp(label,"Tools and Weapons / ",20)); break;
         case 'D':
+            // From the top, Up cycles through Big Torch, Titanium, then Osmium.
             assert(!std::strcmp(label,output.first == OSMIUM_INGOT ?
-                "Decorations / Column 12 / Up 2" : output.second == V_STEEL_BLOCK ? "Decorations / Column 2 / Up 3" : "Decorations / Column 2 / Up 2"));
+                "Decorations / Column 12 / Up 3" : output.second == V_STEEL_BLOCK ? "Decorations / Column 2 / Up 3" : "Decorations / Column 2 / Up 2"));
             break;
         case 'S': {
             // Start on the crafting table, then pass four vanilla variants.

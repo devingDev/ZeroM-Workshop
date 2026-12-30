@@ -179,11 +179,35 @@ static bool satisfied(int card)
     for (int i = 0; i < list.size; ++i) {
         const auto &item = recipeBook.items[list.item[i]];
         int have = 0;
-        for (int v = 0; v < (item.aux == WORKSHOP_ANY ? 6 : 1); ++v) have += chest[{item.id,workshopAux(&item)+v}];
-        for (auto &s : player.bag.slots) if (s.item == itemById(item.id) && s.aux == workshopAux(&item)) have += s.count;
+        for (const auto &s : chest)
+            if (s.first.first == item.id && workshopPartMatches(&item,s.first.second)) have += s.second;
+        for (const auto &s : player.bag.slots)
+            if (s.item == itemById(item.id) && !s.tagged && workshopPartMatches(&item,s.aux)) have += s.count;
         if (have < list.count[i]) return false;
     }
     return true;
+}
+
+static void testTorchOrder(const int *ctrl)
+{
+    const int card = recipeMaker(&recipeBook,workshop_recipes::data::BigTorch,-1,-1);
+    assert(card >= 0);
+    chest[{50,5}] = 2;
+    chest[{76,5}] = 4;
+    chest[{STEEL_INGOT,0}] = 2;
+    chest[{COAL_COKE,0}] = 1;
+    addToSlot(&player.bag,0,itemById(50),5,1);
+    toggle(card,&world,ctrl);
+    world.time += 40;
+    think();
+    assert(orderKind(quickCraft::bench.order,card) == ORDER_NEEDS);
+    addToSlot(&player.bag,1,itemById(50),0,1);
+    world.time += 40;
+    think();
+    assert(orderKind(quickCraft::bench.order,card) == ORDER_READY);
+    assert((chest[{50,5}] == 2 && chest[{76,5}] == 4));
+    finished(card);
+    puts("PASS  Big Torch order counts mixed torch facings across the bag and storage");
 }
 
 int main()
@@ -198,6 +222,7 @@ int main()
     net = {};
     net.x = 5; net.y = 6; net.z = 7;
     const int ctrl[3] = {5,6,7};
+    testTorchOrder(ctrl);
     int orders = 0, seconds = 0;
     for (int card = 0; card < recipeBook.recipeCount; ++card) for (int round = 0; round < 12; ++round) {
         chest.clear();

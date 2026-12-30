@@ -42,8 +42,7 @@ static void addRecipes()
     gameFn<void (*)(void *)>(BUILD_LISTS)(recipes);
     LOG("%d recipes",made);
 }
-static bool fresh;                                              // the items were made this time, not found from before a reload
-static void starRecipe()                                         // the panel is MekanismMod's, which may load after us
+static void starRecipe(void *)
 {
     using namespace beyond;
     typedef void (*Add)(void *, void *, const char16_t *, ...);
@@ -60,10 +59,13 @@ static void starRecipe()                                         // the panel is
     gameFn<Add>(ADD_SHAPED)(recipes,nine,u"sczgb",u"#",(int)u'#',pack,(int)u'D',31);
     gameFn<Add>(ADD_SHAPED)(recipes,titan,u"sczczgb",u"PBP",(int)u'P',elite,(int)u'B',pack,(int)u'A',30);
     gameFn<Add>(ADD_SHAPED)(recipes,star,u"ssciczgb",u"C",u"P",(int)u'C',core,(int)u'P',titan,(int)u'A',30);
-    void *steel = itemById(1104), *circuit = itemById(ADVANCED_CIRCUIT), *piston = itemById(33), *crystal = itemById(1139), *drill = gameNew(STACK_SIZE);     // Osmium Crystal: the 5x line comes first
+    // Match the native block ingredients by any facing, like the Crusher
+    // and Jack-O-Lantern. An 'i' argument would force the item data to 0.
+    void *steel = itemById(1104), *circuit = itemById(ADVANCED_CIRCUIT);
+    void *crystal = itemById(1139);   // Osmium Crystal: the 5x line comes first
+    void *piston = many(itemById(33),1,-1), *drill = many(panels,1,10);
     if (steel && circuit && piston && crystal && drill) {
-        gameFn<void *(*)(void *, void *, int, int)>(STACK_CTOR)(drill,panels,1,10);
-        gameFn<Add>(ADD_SHAPED)(recipes,drill,u"ssscicicicicigb",u"SCS",u"TPT",u"KSK",(int)u'S',steel,(int)u'C',circuit,(int)u'T',titanium,(int)u'P',piston,(int)u'K',crystal,(int)u'A',30);
+        gameFn<Add>(ADD_SHAPED)(recipes,drill,u"sssciciciczcigb",u"SCS",u"TPT",u"KSK",(int)u'S',steel,(int)u'C',circuit,(int)u'T',titanium,(int)u'P',piston,(int)u'K',crystal,(int)u'A',30);
     }
     // The rocket and its fuel need MekanismMod's machines: a first flight is something to work for.
     void *furnace = stateOf(61 << 4 | 2), *oven = furnace ? method<void *(*)(void *)>(furnace,STATE_BLOCK)(furnace) : nullptr, *glass = itemById(20), *cart = itemById(328), *casing = itemById(1114),
@@ -76,11 +78,11 @@ static void starRecipe()                                         // the panel is
         gameFn<Add>(ADD_SHAPED)(recipes,rocket,u"ssscicicictczgb",u" G ",u"CAC",u"BFB",(int)u'G',glass,(int)u'C',casing,(int)u'A',circuit,(int)u'F',oven,(int)u'B',block,(int)u'V',own ? own : 52);
         gameFn<Add>(ADD_SHAPED)(recipes,fuel,u"ssscicicicigb",u"BUB",u"BKB",u"BSB",(int)u'B',bio,(int)u'U',substrate,(int)u'K',coke,(int)u'S',steel,(int)u'A',30);
     } else LOG("no rocket recipe: MekanismMod is missing");
-    void *torch = itemById(50), *things = itemById(itemOfBlock(ZM_BLOCK_BEYOND_TALL)), *big = torch && things && steel && coke ? gameNew(STACK_SIZE) : nullptr;
-    if (big) {
-        gameFn<void *(*)(void *, void *, int, int)>(STACK_CTOR)(big,things,1,TORCH);
+    void *torch = itemById(50), *torchInput = many(torch,1,-1);
+    void *big = many(itemById(itemOfBlock(ZM_BLOCK_BEYOND_TALL)),1,TORCH);
+    if (big && torchInput && steel && coke) {
         const int own = field<int>(torch,ITEM_BASE_TYPE);
-        gameFn<Add>(ADD_SHAPED)(recipes,big,u"ssscicicigb",u"TCT",u"TST",u" S ",(int)u'T',torch,(int)u'C',coke,(int)u'S',steel,(int)u'D',own ? own : 31);
+        gameFn<Add>(ADD_SHAPED)(recipes,big,u"sssczcicigb",u"TCT",u"TST",u" S ",(int)u'T',torchInput,(int)u'C',coke,(int)u'S',steel,(int)u'D',own ? own : 31);
     }
     gameFn<void (*)(void *)>(BUILD_LISTS)(recipes);
     LOG("star panel, drill, rocket and fuel recipes");
@@ -89,7 +91,6 @@ static void onItemsReady(void *)
 {
     using namespace beyond;
     if (itemById(CHEESE_SLICE) || !createBlocks()) return;
-    fresh = true;
     int made = 0;
     for (int id = CHEESE_SLICE; id < ITEM_END; ++id) {
         void *item;
@@ -117,11 +118,14 @@ static void onItemsReady(void *)
     warden::ready();
     LOG("%d of %d items",made,ITEM_END - CHEESE_SLICE);
     addRecipes();
+    // Queue the space tiers after the creative callbacks registered at
+    // startup. Mekanism adds the first three solar panels in its callback.
+    // Only the first item registration adds recipes, even after a reload.
+    if (zitems::zm->onCreativeReady(starRecipe,nullptr) < 0) LOG("no room for space recipes");
 }
 static void onCreativeReady(void *)
 {
     using namespace beyond;
-    if (fresh) starRecipe();
     if (void *b = itemById(itemOfBlock(ZM_BLOCK_BEYOND))) for (int i = 0; i < KINDS; ++i) creativeAdd(CREATIVE_BUILDING,b,i);
     if (void *b = itemById(itemOfBlock(ZM_BLOCK_BEYOND_TALL))) for (int i = CRATE; i <= TORCH; ++i) if (i != ALTAR) creativeAdd(CREATIVE_BUILDING,b,i);
     for (int id = CHEESE_SLICE; id < ITEM_END; ++id) if (void *item = itemById(id)) creativeAdd(id == CHEESE_SLICE ? CREATIVE_FOOD : id < UMBRELLA || id == STAR_CORE || id == ROCKET_FUEL ? CREATIVE_MATERIALS : CREATIVE_TOOLS,item);

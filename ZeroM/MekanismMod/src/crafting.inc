@@ -14,7 +14,7 @@ static void addFlightRecipe()
         (int)u'E',newStack(gasItem,1,M_ELITE_CUBE-M_GAS),(int)u'A',8);
     gameFn<void (*)(void *)>(FN_BUILD_INGREDIENTS)(recipes);
 }
-// The small oven is the later, fast one: it needs titanium from the Moon, and BeyondMod makes its items after ours.
+// The compact oven needs titanium from the Moon.
 static void addCompactOven()
 {
     void *recipes = *static_cast<void **>(gameData(RECIPES_INSTANCE)), *titanium = itemById(1381);
@@ -68,8 +68,8 @@ static void addRecipes()
                    (int)u'G',glass,(int)u'C',basic,(int)u'S',steel,(int)u'B',bucket,
                    (int)u'A',CRAFT_WORKSTATIONS);
     }
-    // Pipez registers its recipes before our steel exists, so the Waystone
-    // is added here. It shares the Cloche column in Armor. Makes a pair.
+    // Both Pipez items and our steel exist now. A pair of Waystones
+    // shares the Cloche column in Armor.
     if (void *pipes = itemById(ZM_BLOCK_PIPEZ))
         shaped(recipes,newStack(pipes,2,waystone::DATA),u"ssscicicicicigb",u"CGC",u"ORO",u"CSC",
                (int)u'C',itemById(COBBLESTONE),(int)u'G',glass,(int)u'O',osmium,(int)u'R',redstone,(int)u'S',steel,
@@ -93,7 +93,7 @@ static void addRecipes()
                (int)u'S',itemById(287),(int)u'L',itemById(334),(int)u'C',basic,
                (int)u'A',CRAFT_WORKSTATIONS);
     }
-    // Solar panels. From the Titanium one on they need finds of the Moon and Mars, Beyond's items exist after ours: see starRecipe there.
+    // Beyond adds the Titanium and Star tiers after these three panels.
     if (workshopItem) {
         shaped(recipes,newStack(workshopItem,1,V_SOLAR),u"ssscicicicicigb",u"GGG",u"RCR",u"ISI",
                (int)u'G',glass,(int)u'R',redstone,(int)u'C',basic,(int)u'I',iron,(int)u'S',steel,(int)u'A',CRAFT_WORKSTATIONS);

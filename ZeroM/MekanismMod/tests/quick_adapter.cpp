@@ -124,7 +124,58 @@ static void testPistonInputs()
         ++recipes;
     }
     assert(recipes == 4);
-    puts("PASS  Crusher, Reaction Chamber and Builder: all 6 piston facings, mixed stacks, rollback and protected items");
+    puts("PASS  Crusher, Reaction Chamber, Builder and Space Drill: all 6 piston facings, mixed stacks, rollback and protected items");
+}
+
+static void testTorchInputs()
+{
+    using namespace workshop_recipes::data;
+    const int i = recipeMaker(&recipeBook,BigTorch,-1,-1);
+    assert(i >= 0);
+    const auto costs = recipeList(&recipeBook.recipes[i]);
+    assert(costs.size == 3 && costs.item[0] == Torch && costs.count[0] == 4);
+    const int first = recipeRange(&recipeBook,i).first;
+    const uint64_t bit = uint64_t(1) << (i-first);
+    // Both vanilla recipes give 50:5. A torch from the Grid may be 50:0.
+    for (int facing = 0; facing < 6; ++facing) {
+        reset(i);
+        inventory.items[35].p->value.aux = facing;
+        const auto before = contents();
+        assert(call(first,BENCH_LIST) == BENCH_LISTED && (benchOffers(bench.reply,first) & bit));
+        assert(call(i,BENCH_PREVIEW) == BENCH_READY && benchFilled(bench.reply,&costs,0) == 4);
+        assert(!writes && contents() == before);
+        assert(call(i) == BENCH_MADE);
+        const auto result = contents();
+        assert(result[0].id == 1028 && result[0].aux == 9 && result[0].count == 1);
+        for (int j = 1; j < SLOTS; ++j) assert(!result[j].count);
+        assert(call(i) == BENCH_MISSING);
+    }
+
+    reset(i);
+    auto &stack = inventory.items[35].p->value;
+    for (int id : {75,76,50}) {
+        stack = {itemById(id),id == 50 ? 6 : 5,4,false};
+        assert(call(i) == BENCH_MISSING && !benchFilled(bench.reply,&costs,0) && !writes);
+    }
+    stack = {itemById(50),5,4,true};
+    assert(call(i) == BENCH_PROTECTED && !writes);
+
+    reset(i);
+    network.connected = true;
+    inventory.items[35].p->value.count = 1;
+    network.count(50,5) = 2;
+    network.count(76,5) = 4;
+    assert(call(i,BENCH_PREVIEW) == BENCH_MISSING_STORAGE && benchFilled(bench.reply,&costs,0) == 3);
+    assert(!writes && !network.spends);
+    network.count(50,5) = 4;
+    assert(call(first,BENCH_LIST) == BENCH_LIST_STORAGE && (benchOffers(bench.reply,first) & bit));
+    assert(call(i,BENCH_PREVIEW) == BENCH_STORAGE && benchStored(bench.reply,&costs,0) == 3);
+    const auto before = contents();
+    failWrite = 1;
+    assert(call(i) == BENCH_RETRY && contents() == before && network.count(50,5) == 4);
+    assert(call(i) == BENCH_MADE_STORAGE && contents()[0].matches(recipeBook.items[BigTorch]));
+    assert(network.count(50,5) == 1 && network.count(76,5) == 4 && !network.count(50,0));
+    puts("PASS  Big Torch: bag, storage, split stacks, refund, protected items and redstone torches");
 }
 
 static void testStorage()
@@ -420,6 +471,7 @@ int main()
     recipeBook = workshop_recipes::catalogue(nullptr,&bench);
     for (int i=0;i<recipeBook.recipeCount;++i) testRecipe(i);
     testPistonInputs();
+    testTorchInputs();
     testStorage();
     testGuards();
     testCreative();

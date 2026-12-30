@@ -2872,7 +2872,6 @@ static void onItemsReady(void *)
                                  machineVtable,reinterpret_cast<void *>(workshopName),reinterpret_cast<void *>(workshopDesc),&workshopItem);
         makeBeVtable(true);
         groupMachineRecipes();
-        addRecipes();
     }
     resolveRecipes();
     makeBeVtable(false);   // (made above for a new block; after a reload: found in the block)
@@ -2892,6 +2891,9 @@ static void onCreativeReady(void *)
     resolveRecipes();       // every mod has made its items by now
     if (!createdThisLoad)
         return;
+    // Pipez may load after us. Its items and six storage columns must
+    // exist before we add the Waystone, Backpack, wands and solar tiers.
+    addRecipes();
     addFlightRecipe();
     addCompactOven();
     addFoundry();
