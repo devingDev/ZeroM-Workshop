@@ -37,7 +37,21 @@ static bool wandCopies(void *state, WandKind &kind)
     const int id = kind.code >> 4;
     if (id <= 0 || id == PIPE_ID || id == 212) return false;   // 212 melts away
     void *block = vslot<void *(*)(void *)>(state,SLOT_STATE_GET_BLOCK)(state);
-    if (!block || field<uint8_t>(block,BLOCK_IS_ENTITY)) return false;
+    if (!block) return false;
+    // A Studio family can mix plain cubes, custom shapes and containers.
+    // Ask for this exact variant, including its assigned inventory item.
+    auto names = workshop_keys::directory(zm);
+    ZeroMPackEntry e{};
+    if (names && names->fromState && names->fromState(kind.code,&e) &&
+        !(e.flags & ZEROM_PACK_FIXED)) {
+        if (e.missing || !(e.flags & ZEROM_PACK_CUBE) || !names->blockFor) return false;
+        kind.item = itemById(e.item);
+        if (!kind.item || names->blockFor(e.item,kind.item) != block) return false;
+        kind.aux = e.variant;
+        kind.whole = true;
+        return true;
+    }
+    if (field<uint8_t>(block,BLOCK_IS_ENTITY)) return false;
     const char *name = rttiName(block);
     kind.whole = vslot<bool (*)(void *, void *)>(block,SLOT_IS_SOLID_RENDER)(block,state);
     if (kind.whole) {

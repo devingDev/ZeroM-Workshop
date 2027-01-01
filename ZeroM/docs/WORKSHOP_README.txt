@@ -1,28 +1,33 @@
-WORKSHOP 93 BETA 4  |  Minecraft PS Vita EU 1.84  |  PCSB00560
+WORKSHOP 93 BETA 5  |  Minecraft PS Vita EU 1.84  |  PCSB00560
 
-UPDATING WORKSHOP 93
+First time? Start at FIRST INSTALL below. You need ioPlus.
+Adding your own items or blocks? Read QUICK-START.txt.
+The online guide is at https://psvita.xyz/projects/psvita/workshop/
 
-Close Minecraft completely. Back up your saves and plugins. Check
-ux0:zerom/ first. Beta 4 now tries extra .suprx files that older
-versions ignored. Move obsolete copies and unrelated plugins out.
+UPDATING FROM AN EARLIER WORKSHOP 93
 
-From Beta 3
-  1. Replace ZeroM.suprx where you installed it, usually ur0:tai/.
-     If PluginReload already loads it, update that same copy.
-  2. Copy gamemodemod.suprx and netheritemod.suprx into ux0:zerom/.
-     Keep the original five mods. Install only one copy of each mod.
-  3. Leave ioPlus and config.txt alone. Restart Minecraft.
-
-From Beta 1 or 2, or unsure
-  Use the full Beta 4 ZIP or Workshop-93-Tester.zip. Replace ZeroM.suprx
-  as above and copy all seven files from ux0/zerom/ to ux0:zerom/.
-  Keep your working ioPlus and config.txt. Restart Minecraft.
+1. Close Minecraft. Back up your saves, tai config, loader and the
+   entire ux0:zerom/ folder. Use a fresh solo world for this beta.
+2. Extract the update or either complete ZIP. Replace ZeroM.suprx
+   where you installed it, normally ur0:tai/. If PluginReload loads
+   it, replace the copy it uses. Keep working ioPlus and config.txt.
+3. Copy all eight .suprx files from ux0/zerom/ into ux0:zerom/.
+   Seven are gameplay mods. The eighth is zeromkit.suprx, one shared
+   reader for every Studio collection. Move older or duplicate
+   plugins to your PC. Rebuild old compiled Studio add-ons with 1.4.
+   Keep your project folders and any blockkeys.a and blockkeys.b.
+4. Restart Minecraft. Hold Select, tap L, release both, then tap R.
+   Under Mods check for ModKit Studio, Netherite and Game Mode Switcher.
+   The empty reader starts with zero projects. Resolve errors before
+   opening any world. Keep the original setup with its matching saves.
 
 WHAT'S NEW
 
-Hold Select and tap L, then tap R for Mods. A clean install shows seven.
-The original five load first. Game Mode Switcher and Netherite use the
-same loading method as other add-ons. Check the names before you play.
+Make items and blocks in the browser without choosing numbers.
+https://psvita.xyz/projects/psvita/workshop/modkit/
+Use Auto and keep the same key for updates. For example, use
+@mekanism_steel_ingot in a recipe. Keep a backup of the entire
+ux0:zerom/ directory with your saves. Never share the two key files.
 
 Netherite
   Mine Ancient Debris with a diamond pickaxe in newly generated Nether
@@ -40,16 +45,14 @@ Game Mode Switcher
 
 ADDING ANOTHER MOD
 
-1. Close Minecraft. Copy a trusted ZeroM mod's .suprx file directly into
-   ux0:zerom/ beside the seven files. Keep its name. Cancel if it would
-   replace a bundled mod. No extra line in config.txt is required.
-2. Restart Minecraft. Check Mods for the new name. Test the combination
-   in a fresh local world. Return to modded saves with the same mods.
-3. If a mod causes trouble, close Minecraft and move it out of that
-   folder before retrying with a clean test world.
-
-Use native mods made for ZeroM and this game version. A .suprx file
-can run code on launch. Only install files you trust.
+1. Close Minecraft. Unzip the add-on on your computer.
+   Studio designs go in ux0:zerom/packs/. Copy the included folder
+   or .zmp, once. Native .suprx add-ons go directly in ux0:zerom/.
+   Do not add a config line for an add-on. Only use trusted plugins.
+2. Restart. Hold Select, tap L, release both and tap R. For Studio
+   projects check ModKit Studio for missing and skipped entries.
+3. Test in a fresh solo world. If the new set fails, close Minecraft
+   and restore the previously working set before opening its worlds.
 
 FIRST INSTALL
 
@@ -69,9 +72,9 @@ Close Minecraft. Back up your saves, plugins and config.txt.
 
    ioplus.skprx       -> ur0:tai/
    ZeroM.suprx        -> ur0:tai/
-   Seven mod files    -> ux0:zerom/
+   Eight .suprx files    -> ux0:zerom/
 
-   The seven mods are inside ux0/zerom/ in the ZIP. Move older ZeroM mods
+   All eight files are inside ux0/zerom/ in the ZIP. Move older ZeroM mods
    into your backup first. Create ux0:zerom/ if it is missing.
    ioPlus gives apps wider file access on your Vita.
 
@@ -97,7 +100,7 @@ ur0:tai/ZeroM.suprx
    Workshop Journal.
 
    Seeing 0 mods? Check the ioPlus line under *KERNEL and the file at
-   that path. The seven .suprx mods belong directly inside ux0:zerom/.
+   that path. All eight .suprx files belong directly inside ux0:zerom/.
    Restart after any change. Never downgrade a Workshop save.
 
 Special thanks to TeamFAPS and dots_tb for ioPlus.

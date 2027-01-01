@@ -136,12 +136,111 @@ static void torchLinks(const WorkshopRecipes &b)
     puts("PASS  Big Torch links to four usable vanilla torches with exact output data");
 }
 
+static void largeBook()
+{
+    const int count = 5008;
+    const auto base = handmade();
+    game.start(workshop_recipes::catalogue());
+    for (const auto &s : base) game.add(s,nameOf);
+    const int initial = game.nCards;
+    int dropped = game.dropped;
+    for (int n=0;n<count;++n) {
+        const int id = 3072+(n*97)%count;
+        // Include two spellings of the same number, and long names at the
+        // full text limit. Sorting by a signed integer would overflow.
+        names[{id,0}] = n==0 ? "00012 Cart" : n==1 ? "12 cart" :
+            n==2 ? "999999999999999999999999 Cart" :
+            n==3 ? "1000000000000000000000000 Cart" :
+            "Workshop recipe index test " + std::to_string(10000+id);
+        if (n%91 == 0) {
+            const int bytes=game.used, entries=game.nItems;
+            game.add(make(2,false,9090,0,1,{unsigned(id),9100,100000}),nameOf);
+            ++dropped;
+            assert(game.dropped==dropped && bytes==game.used && entries==game.nItems);
+            assert(!game.lookup(id,0) && !game.lookup(9100,0));
+        }
+        const auto s=make(n%8,false,id,0,1,{339,20,45,22});
+        game.add(s,nameOf);
+        if (n%9 == 0) game.add(s,nameOf);
+        assert(game.lookup(id,0) && game.nCards==initial+n+1);
+    }
+    const auto &b=game.finish(false);
+    assert(!b.index && game.used > 128*1024);
+    for (int i=1;i<b.itemCount;++i) {
+        const auto &item=b.items[i];
+        if (item.id) assert(game.lookup(item.id,item.aux)==i);
+    }
+    // Creative-only titles must fit on either side of the text boundary.
+    std::vector<char> extra(game.extraBytes(6912)+2,'!');
+    assert(game.spareNames() > 0 && !game.extraBytes(game.spareNames()));
+    for (int i=0;i<6912;++i) memset(game.nextName(i,extra.data()+1),'?',NAME);
+    assert(extra.front()=='!' && extra.back()=='!');
+    game.indexCards();
+    const auto &f=*b.index;
+    const int paper = find(b,339,0);
+    assert(paper && f.offsets[paper+1]-f.offsets[paper] >= count);
+    std::set<int> seen;
+    for (int i=0;i<b.itemCount-1;++i) {
+        int value=f.byName[i];
+        assert(value && value<b.itemCount && seen.insert(value).second);
+        if (i) {
+            int prev=f.byName[i-1];
+            assert(!workshop_recipes::nameBefore(b,value,prev));
+            if (!workshop_recipes::nameBefore(b,prev,value)) assert(prev<value);
+        }
+        int entry=recipeMaker(&b,value,-1,-1)+1;
+        for (int j=0;j<b.ownCount;++j) if (b.recipes[j].output==value) entry=j+1;
+        for (int j=0;j<b.processCount;++j) if (b.processes[j].product==value) entry=b.recipeCount+j+1;
+        assert(entry==f.byItem[value]);
+    }
+    assert(workshop_recipes::nameBefore(b,find(b,3072+2*97,0),find(b,3072+3*97,0)));
+    int found=0;
+    for (int i=f.offsets[paper];i<f.offsets[paper+1];++i) {
+        const int item=f.uses[i];
+        if (b.items[item].id>=3072 && b.items[item].id<3072+count) ++found;
+        if (i>f.offsets[paper]) assert(!workshop_recipes::nameBefore(b,item,f.uses[i-1]));
+    }
+    assert(found==count);
+    // After the Finder reused the temporary indexes, start a small book too.
+    const auto &small=load(base);
+    assert(!find(small,3072,0) && small.recipeCount==initial && !game.extraBytes(5008));
+    puts("PASS  5008 cards, rollback, stable numeric names, Creative titles, makers and sorted uses");
+}
+
 int main()
 {
+    largeBook();
     auto trees = handmade();
     const auto &b = load(trees);
     check(b);
-    assert(game.dropped == 1 && b.recipeCount == b.ownCount + 8);
+    assert(game.dropped == 0 && b.recipeCount == b.ownCount + 9);
+    const int nine = recipeMaker(&b,find(b,999,0),-1,-1);
+    assert(nine >= b.ownCount);
+    const RecipeList rows = recipeList(&b.recipes[nine]);
+    assert(rows.size == 9);
+    for (int mask = 0; mask < 512; ++mask) {
+        Stack bag[SLOTS] = {};
+        Stock storage;
+        assert(storage.include(b,nine,nine));
+        assert(storage.size == 9);
+        for (int i = 0; i < 9; ++i) {
+            const auto &item = b.items[rows.item[i]];
+            if (mask & (1 << i)) bag[i] = {item.id,workshopAux(&item),1,false};
+            else storage.items[i].count = 1;
+        }
+        Plan action;
+        plan(action,b,nine,bag,64);
+        assert(action.status == (mask == 511 ? BENCH_READY : BENCH_MISSING));
+        for (int i=0; i<9; ++i)
+            assert(benchFilled(action.counts,&rows,i) == ((mask >> i) & 1));
+        plan(action,b,nine,bag,64,&storage);
+        assert(action.status == (mask == 511 ? BENCH_READY : BENCH_STORAGE));
+        for (int i=0; i<9; ++i) {
+            assert(benchFilled(action.counts,&rows,i) == 1);
+            assert(benchStored(action.counts,&rows,i) == 1-((mask >> i) & 1));
+        }
+    }
+    puts("PASS  Nine distinct ingredients across every bag and storage split");
     assert(!strcmp(b.categories[b.ownCategories],"Building") && !strcmp(b.categories[b.categoryCount-1],"Food"));
     // Iron comes from ore, the planks from a tree, the nuggets from iron.
     assert(recipeMaker(&b,find(b,265,0),-1,-1) < 0);

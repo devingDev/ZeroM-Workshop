@@ -87,10 +87,14 @@ static unsigned workshopAtlasRevision(void)
 
 static int workshopReadAtlas(int items, const uint8_t *pixels, int w, int h, int rows, int bgra)
 {
-    if (!pixels || (items != 0 && items != 1) || w < 16 || w > 4096 || w % 16 ||
-        (rows != 68 && rows != (items ? 17 : 34)) || h != (w / 16) * rows)
+    if (!pixels || (items != 0 && items != 1) || w < 16 || w > 4096 || h < 1 ||
+        (rows != 64 && rows != 128 && rows != 68 && rows != (items ? 17 : 34)) || h % rows)
         return 0;
-    WorkshopAtlas src = {pixels, w, w / 16, bgra};
+    const int cell = h / rows;
+    if (w % cell) return 0;
+    const int cols = w / cell;
+    if (cols != 16 && !((cols == 32 || cols == 64) && (rows == 64 || rows == 128))) return 0;
+    WorkshopAtlas src = {pixels, w, cell, bgra};
     int count = 0;
     for (int i = 0; i < WORKSHOP_SPRITES; ++i) {
         WorkshopCell cell = workshopCells[i];

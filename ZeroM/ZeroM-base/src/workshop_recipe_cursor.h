@@ -2,38 +2,40 @@
 #include "../../common/include/workshop_recipes.h"
 
 // The low ten bits still belong to the quest map and guide. Above them fit
-// the catalogue flag (bit 17), ingredient (3 at 18), depth (3 at 21) and a
+// the catalogue flag (bit 17), ingredient (3 at 18 plus bit 16, shared
+// with IDEA_DIRECT outside a recipe), depth (3 at 21) and a
 // read-only processing guide (31). A guide has a tip flag (30), four bits
 // for nested methods and two for the focus (0 = machine, 1..3 = supplies)
-// from bit 24. The upper word holds the open card (12 at 32) and its parent
-// (12 at 44). In a guide the parent is already in the trail. The finder keeps
-// the high byte of its item at 56.
+// from bit 24. The upper word holds the open card (14 at 32) and its parent
+// (14 at 46). In a guide the parent is already in the trail. The finder keeps
+// the high six item bits at 24, disjoint from process mode.
 // Store card + 1 so a regular quest cursor has no recipe bits.
 // Only input touches the history. Rendering needs just the atomic cursor.
-enum { RECIPE_DEPTH = 7, RECIPE_RETURN = 1023, RECIPE_BROWSE = 1 << 17, RECIPE_LIST = 7,
-       BOOK_ENTRIES = 4000 }; // cards and guides: + 1 has to fit 12 bits, here and in the bench words
+enum { RECIPE_DEPTH = 7, RECIPE_RETURN = 1023, RECIPE_BROWSE = 1 << 17, RECIPE_LIST = 15,
+       BOOK_ENTRIES = 16000 }; // cards and guides: + 1 has to fit 14 bits, here and in the bench words
 #define RECIPE_PROCESS (UINT32_C(1) << 31)
 #define RECIPE_TIP (UINT32_C(1) << 30)  // only when RECIPE_PROCESS is set
 #define RECIPE_GROUPS (UINT32_C(1) << 24)  // only in the list: the D-pad is on the groups at the left
 typedef struct RecipeTrail { BookCursor back[RECIPE_DEPTH]; } RecipeTrail;
 
-static int recipeIndex(BookCursor cursor) { return (int)((cursor >> 32) & 4095) - 1; }
-static int recipeRow(BookCursor cursor) { return (cursor >> 18) & 7; }
+static int recipeIndex(BookCursor cursor) { return (int)((cursor >> 32) & 16383) - 1; }
+static int recipeRow(BookCursor cursor) { return (int)(((cursor >> 18) & 7) | ((cursor >> 13) & 8)); }
 static int recipeBrowsing(BookCursor cursor) { return (cursor & RECIPE_BROWSE) && recipeRow(cursor) >= RECIPE_KINDS; }
 static int recipeFinding(BookCursor cursor) { return recipeBrowsing(cursor) && recipeRow(cursor) != RECIPE_LIST; }
 static int recipeGrouping(BookCursor cursor) { return recipeBrowsing(cursor) && !recipeFinding(cursor) && (cursor & RECIPE_GROUPS); }
 static int recipeDepth(BookCursor cursor) { return (cursor >> 21) & 7; }
-static int recipeParent(BookCursor cursor) { return cursor & RECIPE_PROCESS ? -1 : (int)((cursor >> 44) & 4095) - 1; }
+static int recipeParent(BookCursor cursor) { return cursor & RECIPE_PROCESS ? -1 : (int)((cursor >> 46) & 16383) - 1; }
 static unsigned processPath(BookCursor cursor) { return (cursor >> 24) & 63; }
 static BookCursor processCursor(BookCursor cursor, unsigned path)
 {
-    return (cursor & UINT64_C(0xfff00ffffff)) | RECIPE_PROCESS | (path << 24);
+    return (cursor & UINT64_C(0x3fff00ffffff)) | RECIPE_PROCESS | (path << 24);
 }
 
 static BookCursor recipeCursor(BookCursor quest, int index, int row, int depth, int parent)
 {
     return (quest & (RECIPE_RETURN | RECIPE_BROWSE)) | ((BookCursor)(index + 1) << 32) |
-           ((uint32_t)row << 18) | ((uint32_t)depth << 21) | ((BookCursor)(parent + 1) << 44);
+           ((uint32_t)(row & 7) << 18) | ((uint32_t)(row & 8) << 13) |
+           ((uint32_t)depth << 21) | ((BookCursor)(parent + 1) << 46);
 }
 
 static int recipeReady(const WorkshopRecipes *data)

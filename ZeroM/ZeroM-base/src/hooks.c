@@ -5,6 +5,7 @@
 #include "gamemodloader.h"
 #include "gamemod.h"          /* ZeroMData / mod API version */
 #include "itemicons.h"
+#include "content_ids.h"
 #include "modtextures.h"
 #include <psp2/display.h>
 #include "devstate.h"
@@ -200,6 +201,7 @@ const uint16_t* l10n_get_string(int id){
 // MinecraftWorld_RunStaticCtors (contains Item::staticCtor): mods register their items right after.
 tai_hook_ref_t* static_ctors_ref;
 void static_ctors_hook(void){
+	gameBeforeItems();
 	TAI_NEXT(static_ctors_hook, *static_ctors_ref);
 	gameItemsReadyNow();
 }
@@ -244,6 +246,7 @@ void setupHooks(){
 
 void unhook(){
 	logInfo("Removing hooks...");
+	contentUndo();
 	itemicons_unhook();
 	for (int i = 0; i < currentHooks; i++){
 		if (hooks[i] >= 0) taiHookRelease(hooks[i], hook_refs[i]);
@@ -298,4 +301,3 @@ int module_get_offset(int uid, int seg, uint32_t in_off, void *out_off) {
 	*(uint32_t *)out_off = (uint32_t)(info.segments[seg].vaddr + in_off);
 	return 0;
 }
-

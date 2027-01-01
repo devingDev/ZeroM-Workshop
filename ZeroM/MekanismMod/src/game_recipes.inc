@@ -45,13 +45,12 @@ static void *pages(const char *what, uint32_t size)
 // The Creative menu: eight tabs, each with some of the game's lists. An entry
 // is an object that makes its stack afresh.
 static const uint32_t CREATIVE_TABS = 0x81DAA81C, CREATIVE_LISTS = 0x81DDE8D0;
-enum { TABS = 8, THINGS = 1600, SHELF_TEXT = 20*1024 };
+enum { TABS = 8, THINGS = 6912 };
 static constexpr const char *tabNames[TABS] = {"Building", "Decoration", "Redstone", "Materials", "Food", "Tools", "Brewing", "Other"};
 struct Shelf {
     WorkshopThing things[THINGS];
     void *makers[THINGS];
     const char *names[TABS];
-    char text[SHELF_TEXT];
     int count, groups, used, drawn;
 };
 static Shelf *shelf;
@@ -75,11 +74,10 @@ static SharedPtr shelfStackOf(void *maker)
     return made;
 }
 
-static int knownItem(const WorkshopRecipes &all, const Slot &s)
+static int knownItem(const Slot &s)
 {
     const int id = s.item && !s.tagged ? itemIdOf(s.item) : 0;
-    for (int i = 1; id > 0 && i < all.itemCount; ++i) if (all.items[i].id == id && all.items[i].aux == s.aux) return i;
-    return 0;
+    return id > 0 ? book->lookup(id,s.aux) : 0;
 }
 
 // Pictures of the items first, then those of things that no card uses.
@@ -93,7 +91,7 @@ static void fillShelf(WorkshopRecipes &all)
     eachThing([&](int, void *maker) {
         SharedPtr stack = shelfStackOf(maker);
         const Slot s = stackView(stack);
-        room += s.item && !knownItem(all,s);
+        room += s.item && !knownItem(s);
         release(stack);
     });
     auto *art = static_cast<WorkshopPicture *>(pages("workshop_pictures",uint32_t(room)*sizeof(WorkshopPicture)));
@@ -108,24 +106,26 @@ static void fillShelf(WorkshopRecipes &all)
         }
         all.pictures = art;
     }
-    shelf = static_cast<Shelf *>(pages("workshop_shelf",sizeof(Shelf)));
+    // Uncraftable Studio items still need names, even in a full shelf.
+    const int unknown = room-all.itemCount < most ? room-all.itemCount : most;
+    shelf = static_cast<Shelf *>(pages("workshop_shelf",sizeof(Shelf)+book->extraBytes(unknown)));
     if (!shelf) return;
+    char *overflow = reinterpret_cast<char *>(shelf+1);
     int tab = -1, drawn = all.itemCount;
     shelf->count = shelf->groups = shelf->used = 0;
     eachThing([&](int t, void *maker) {
-        if (shelf->count == most || SHELF_TEXT - shelf->used < NAME) return;
+        if (shelf->count == most) return;
         SharedPtr stack = shelfStackOf(maker);
         const Slot s = stackView(stack);
         const int id = s.item ? itemIdOf(s.item) : 0;
         if (id > 0) {
-            const int known = knownItem(all,s);
+            const int known = knownItem(s);
             WorkshopThing &thing = shelf->things[shelf->count];
             thing.name = nullptr;
             if (known) thing.name = all.items[known].name;
-            else {
-                char *text = shelf->text + shelf->used;
-                const int n = stackName(stack,text,NAME);
-                if (n > 0) { thing.name = text; shelf->used += n+1; }
+            else if (shelf->used < unknown) {
+                char *text = book->nextName(shelf->used,overflow);
+                if (stackName(stack,text,NAME) > 0) { thing.name = text; ++shelf->used; }
             }
             if (thing.name) {
                 if (t != tab) { tab = t; shelf->names[shelf->groups++] = tabNames[t]; }
@@ -173,7 +173,7 @@ static void load()
     if (!all) return;
     void **first = field<void **>(all,4), **last = field<void **>(all,8);
     const char *table = field<char *>(all,TABLES);
-    if (!first || last <= first || last - first > 4000 || !table) return;
+    if (!first || last <= first || last - first > 10000 || !table) return;
     const uint64_t begin = sceKernelGetProcessTimeWide();
     book = static_cast<Book *>(pages("workshop_cards",sizeof(Book)));
     if (!book) return;
@@ -181,8 +181,12 @@ static void load()
     Source s;
     for (int i = 0; first + i < last; ++i)
         if (first[i] && read(s,first[i],reinterpret_cast<const uint32_t *>(table + RECORD*i))) book->add(s,gameName);
-    book->finish();
+    book->finish(false);
+    auto packs = static_cast<const ZeroMPacks *>(zm->getService ? zm->getService(ZEROM_PACKS_SERVICE) : nullptr);
+    if (packs && packs->version >= 1 && packs->bytes >= sizeof(ZeroMPacks))
+        pictures::packBlock = packs->blockFor;
     fillShelf(book->all);
+    book->indexCards();
     const WorkshopRecipes *full = &book->all;
     for (int i = full->ownItems; i < full->itemCount; ++i)
         if (!full->index->byItem[i] && !*full->items[i].hint) LOG("no way to %s, %d:%d",full->items[i].name,full->items[i].id,full->items[i].aux);

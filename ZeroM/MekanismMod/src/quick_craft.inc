@@ -11,8 +11,8 @@ static void request(int index, BenchAction action);
 static void take(int item, int count);
 static void give(int thing, int count);
 static WorkshopBench bench = {.request = request, .status = workText, .take = take, .give = give};
-static uint32_t command, serial;     // a ticket: card + 1 (12 bits), what to do, a number
-enum : uint32_t { CRAFT = 1u << 12, LIST = 1u << 13 };
+static uint32_t command, serial;     // a ticket: card + 1 (14 bits), what to do, a number
+enum : uint32_t { CRAFT = 1u << 14, LIST = 1u << 15 };
 static void *owner;
 
 static Stack describe(const Slot &s)
@@ -151,7 +151,7 @@ static void run(void *arg)
 {
     uint32_t ticket = uint32_t(reinterpret_cast<uintptr_t>(arg));
     if (__atomic_load_n(&command,__ATOMIC_ACQUIRE) != ticket) return;
-    int index = int(ticket & 4095) - 1;
+    int index = int(ticket & 16383) - 1;
     if (index < 0 || index >= recipeBook.recipeCount) return;
     BenchAction action = (ticket & LIST) ? BENCH_LIST : (ticket & CRAFT) ? BENCH_CRAFT : BENCH_PREVIEW;
     BenchWord word = __atomic_load_n(&owner,__ATOMIC_RELAXED) == zm->Server ?
@@ -188,17 +188,17 @@ static void giveItem(void *inv, Level *level, const WorkshopRecipeItem &out, int
 static void giveNow(void *arg)
 {
     const uint32_t want = uint32_t(reinterpret_cast<uintptr_t>(arg));
-    const int index = want & 4095;
+    const int index = want & 16383;
     int x,y,z;
     Level *level;
     void *inv = bagOf(level,x,y,z);
     if (!inv || !inCreative() || !index || index >= recipeBook.itemCount) return;
-    giveItem(inv,level,recipeBook.items[index],int(want >> 12));
+    giveItem(inv,level,recipeBook.items[index],int(want >> 14));
 }
 static void take(int item, int count)
 {
-    if (item > 0 && item < 4096 && count >= 0 && count <= 64)
-        zm->runOnServerTick(giveNow,reinterpret_cast<void *>(uintptr_t(item | count << 12)));
+    if (item > 0 && item < 16384 && count >= 0 && count <= 64)
+        zm->runOnServerTick(giveNow,reinterpret_cast<void *>(uintptr_t(item | count << 14)));
 }
 
 // The same for the game's own Creative list. A potion or a book has data of
@@ -210,8 +210,8 @@ static void giveThing(void *arg)
     void *inv = bagOf(level,x,y,z);
     if (!inv || !inCreative()) return;
     const int want = int(reinterpret_cast<uintptr_t>(arg));
-    int count = want >> 12;
-    SharedPtr made = shelfStack(want & 4095);
+    int count = want >> 14;
+    SharedPtr made = shelfStack(want & 16383);
     const Slot s = stackView(made);
     const int id = s.item ? itemIdOf(s.item) : 0;
     if (id > 0 && !s.tagged) giveItem(inv,level,{"","",uint16_t(id),uint8_t(s.aux),0},count);
@@ -232,7 +232,7 @@ static void giveThing(void *arg)
 static void give(int thing, int count)
 {
     if (thing >= 0 && thing < recipeBook.shelfCount && count >= 0 && count <= 64)
-        zm->runOnServerTick(giveThing,reinterpret_cast<void *>(uintptr_t(thing | count << 12)));
+        zm->runOnServerTick(giveThing,reinterpret_cast<void *>(uintptr_t(thing | count << 14)));
 }
 
 static void answerJob()
@@ -259,7 +259,7 @@ static void followJob()
 static void refresh(int card)
 {
     uint32_t ticket = __atomic_load_n(&command,__ATOMIC_ACQUIRE);
-    if (int(ticket & 4095) != card+1 || (ticket & LIST) || benchStatus(__atomic_load_n(&bench.reply,__ATOMIC_ACQUIRE),card) == BENCH_CHECK) return;
+    if (int(ticket & 16383) != card+1 || (ticket & LIST) || benchStatus(__atomic_load_n(&bench.reply,__ATOMIC_ACQUIRE),card) == BENCH_CHECK) return;
     BenchWord word = process(card,BENCH_PREVIEW);
     if (__atomic_load_n(&command,__ATOMIC_ACQUIRE) == ticket) __atomic_store_n(&bench.reply,word,__ATOMIC_RELEASE);
 }
@@ -283,7 +283,7 @@ static void request(int index, BenchAction action)
         return;
     }
     uint32_t kind = action == BENCH_LIST ? LIST : action == BENCH_CRAFT ? CRAFT : 0u;
-    uint32_t ticket = (++serial << 14) | uint32_t(index + 1) | kind;
+    uint32_t ticket = (++serial << 16) | uint32_t(index + 1) | kind;
     __atomic_store_n(&owner,player,__ATOMIC_RELAXED);
     __atomic_store_n(&command,ticket,__ATOMIC_RELEASE);
     __atomic_store_n(&bench.reply,benchResult(index,BENCH_CHECK),__ATOMIC_RELEASE);

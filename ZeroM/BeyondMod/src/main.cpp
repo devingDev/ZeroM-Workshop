@@ -5,6 +5,7 @@
 #include <stdlib.h>   // menuitems.h uses malloc/realloc
 #include "gamemod.h"
 #include "zerom_items.h"
+#include "zerom_workshop_keys.h"
 #include "static_icons.h"
 
 extern "C" void *memset(void *d, int c, size_t n) { return sceClibMemset(d,c,n); }
@@ -142,6 +143,7 @@ static void startFunction(ZeroMData *data)
     installTravel();
     torch::install();
     if (auto pictures = reinterpret_cast<AddPagePictures>(data->getService ? data->getService(PAGE_PICTURES) : nullptr)) pictures(pictureOf);
+    workshop_keys::beyond(data);
     data->onItemsReady(onItemsReady,nullptr);
     data->onCreativeReady(onCreativeReady,nullptr);
 }

@@ -226,7 +226,7 @@ static void plan(Plan &p, const WorkshopRecipes &data, int index, const Stack *b
                 if (s.tagged && s.ingredient(item)) protectedItem = true;
         }
     }
-    if (cost) return; // refuse an incomplete list if a future card exceeds five materials
+    if (cost) return; // Never accept a partial set of costs.
     if (missing) {
         p.status = protectedItem ? BENCH_PROTECTED : stock ? BENCH_MISSING_STORAGE : BENCH_MISSING;
         return;

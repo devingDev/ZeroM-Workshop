@@ -119,6 +119,49 @@ static void testIdeas()
     puts("PASS  15 Ideas, 15 direct crafts and guides, retained bookmark, both button layouts, zero accidental purchases");
 }
 
+// Generate the previous on-disk representation independently from the reader.
+static BookCursor oldPageBits(BookCursor wide)
+{
+    BookCursor out = uint32_t(wide) | (BookCursor(recipeIndex(wide)+1) << 32) |
+                     (BookCursor(recipeParent(wide)+1) << 44);
+    if (recipeFinding(wide)) out = (out & ~(UINT64_C(63)<<24)) | (BookCursor(finderItem(wide)>>8)<<56);
+    return out;
+}
+static void testWideChoice()
+{
+    unsigned cases = 0;
+    for (unsigned circle : {0u, unsigned(BOOK_CIRCLE_OK)}) {
+        for(int i=0;i<BOOK_ENTRIES;++i) {
+            int parent=BOOK_ENTRIES-1-i, depth=i%7+1;
+            auto page=recipeCursor(RECIPE_BROWSE|circle,i,i%9,depth,parent);
+            assert(recipeIndex(page)==i && recipeParent(page)==parent && recipeDepth(page)==depth && recipeRow(page)==i%9);
+            auto leaf=processCursor(page,unsigned(i%64));
+            assert(recipeParent(leaf)==-1 && recipeIndex(leaf)==i && processPath(leaf)==unsigned(i%64));
+            int item=i+1,filter=parent;
+            auto search=finderCursor(page,item,filter,depth);
+            assert(recipeFinding(search) && recipeIndex(search)==i && finderItem(search)==item && finderFilter(search)==filter);
+            assert((search&BOOK_CIRCLE_OK)==circle && !(search&RECIPE_PROCESS));
+            assert(!recipeGrouping(search));
+            auto response=benchResult(i,BENCH_MADE);
+            assert(benchStatus(response,i)==BENCH_MADE && benchStatus(response,i^4096)==BENCH_NONE);
+            uint64_t offers=UINT64_C(1)<<(BENCH_GROUP_SLOTS-1);
+            assert(benchOffers(benchResult(i,BENCH_LISTED)|(offers<<BENCH_SUPPLY),i)==offers);
+            CraftBookmark write = {uint32_t(CRAFT_LAYOUT | 5600u<<16),CRAFT_QUICK,search,{{page}}}, read={};
+            adoptCraftPreference(&read,&write);
+            assert(read.cursor==search && read.trail.back[0]==page && read.version==write.version);
+            if (i<3999) {
+                auto old=finderCursor(page,item,i/2,depth);
+                auto back=recipeCursor(circle|RECIPE_BROWSE,3998-i,0,0,i);
+                CraftBookmark before={uint32_t(ZEROM_BUILD_NUMBER|3800u<<16),CRAFT_QUICK,oldPageBits(old),{{oldPageBits(back)}}};
+                adoptCraftPreference(&read,&before);
+                assert(read.cursor==old && read.trail.back[0]==back);
+            }
+            ++cases;
+        }
+    }
+    printf("PASS  %u wide menu, Finder, quick craft and bookmark combinations\n",cases);
+}
+
 // A 92 save can contain a recipe, a machine, Find and the complete route
 // back. The update must never turn a bookmarked Control Circuit into a wand.
 static void testSavedChoice()
@@ -137,11 +180,12 @@ static void testSavedChoice()
         old.version = 92 | 600u << 16;
         old.trail.back[0] = old.cursor;
         old.trail.back[1] = recipeCursor(RECIPE_BROWSE,119,0,1,i);
-        old.cursor = finderCursor(old.trail.back[1],256,186,2);
+        old.cursor = oldPageBits(finderCursor(old.trail.back[1],256,186,2));
+        old.trail.back[1] = oldPageBits(old.trail.back[1]);
         adoptCraftPreference(&read,&old);
         assert(recipeParent(read.trail.back[1]) == to && recipeIndex(read.cursor) == 120);
         assert(finderItem(read.cursor) == 257 && finderFilter(read.cursor) == 187);
-        assert(read.version == (93 | 601u << 16) && !validCraftBookmark(&read,&data));
+        assert(read.version == (CRAFT_LAYOUT | 601u << 16) && !validCraftBookmark(&read,&data));
     }
     for (unsigned choice : {CRAFT_QUICK,CRAFT_JOURNAL,CRAFT_VANILLA,CRAFT_ITEMS}) {
         CraftBookmark old = {92,choice,0,{{0}}}, read = {};
@@ -155,6 +199,7 @@ static void testSavedChoice()
 static void testCraftChoice()
 {
     const WorkshopMarks original = workshopRead(&workshopBook);
+    testWideChoice();
     testSavedChoice();
     int pages = 0, rows = 0, trips = 0;
     for (bool circle : {false,true}) {

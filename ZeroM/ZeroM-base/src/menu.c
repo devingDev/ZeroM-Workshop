@@ -250,9 +250,9 @@ void add_mod_entry_to_mods_tab(Menu *target, GameMod *mod)
 
 void add_mod_entry(GameMod *mod) { add_mod_entry_to_mods_tab(&menu, mod); }
 
-void menu_draw_hooks(void)
+int menu_draw_hooks(void)
 {
-    create_memspace();
+    if (!create_memspace()) return 0;
     loadCraftPreference(&craftBookmark);
     currentMenu = extras = NULL;
     menu = (Menu){loaderTabs, 3, PANEL_HOME};
@@ -262,6 +262,11 @@ void menu_draw_hooks(void)
     loaderTabs[PANEL_CONTROLS] = (Tab){"Controls", &hudSetting, 1, 0};
     display_hook = taiHookFunctionImport(&display_ref, game_module(), TAI_ANY_LIBRARY,
                                          0x7A410B64, sceDisplaySetFrameBuf_patched);
+    if (display_hook < 0) {
+        destroy_memspace();
+        return 0;
+    }
+    return 1;
 }
 
 void menu_draw_release_hooks(void) { taiHookRelease(display_hook, display_ref); }

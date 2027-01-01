@@ -7,6 +7,7 @@
 #include <cstring>
 #include <atomic>
 #include <thread>
+#include <initializer_list>
 #include "../include/offsets_50974E2C.h"
 
 namespace loader {
@@ -14,11 +15,19 @@ static void makeString(void *, const uint16_t *) {}
 static void (*wstrCtor)(void *, const uint16_t *) = makeString;
 static bool failAllocation;
 static void *testAllocate(size_t bytes) { return failAllocation ? nullptr : std::malloc(bytes); }
+static void *game_malloc(unsigned size) { return testAllocate(size); }
+static void game_free(void *p) { std::free(p); }
+struct HostImage { int *levels[10]; int width, height; };
+static int imageBudget;
+static void *gameMalloc(unsigned n) { return imageBudget ? (--imageBudget, testAllocate(n)) : nullptr; }
+static void gameFree(void *p) { std::free(p); }
+#define FIELD(T,obj,offset) (((HostImage *)(obj))->offset)
 #define malloc testAllocate
 #define logInfo(...) ((void)0)
 #include "loader_tables.inc"
 #undef logInfo
 #undef malloc
+#undef FIELD
 }
 #include "ZeroM-base/tests/registry_strings.inc"
 
@@ -114,13 +123,17 @@ namespace pipez { static bool sinkTopReady; }
 static void checkAtlasPatches()
 {
     const uint8_t inset[] = {0xC4, 0xF2, 0x08, 0x40}; // 544
-    const uint8_t pitch[] = {0xC3, 0xF6, 0x70, 0x40}; // 1/68
-    const uint8_t height[] = {0xC4, 0xF2, 0x88, 0x40}; // 1088
-    auto check = [](uint32_t off, const uint8_t *bytes, bool verifyOnly) {
+    const uint8_t pitch[] = {0xC3, 0xF6, 0x00, 0x40}; // 1/128 (high)
+    const uint8_t frac[] = {0x40, 0xF2, 0x00, 0x00}; // 1/128 (low)
+    const uint8_t height[] = {0xC4, 0xF2, 0x00, 0x50}; // 2048
+    const uint8_t halfPitch[] = {0xC3, 0xF6, 0x80, 0x40}; // 1/64
+    const uint8_t halfHeight[] = {0xC4, 0xF2, 0x80, 0x40}; // 1024
+    auto check = [](uint32_t off, const uint8_t *bytes, const uint8_t *small, bool verifyOnly) {
         int matches = 0;
         for (const auto &p : loader::gridPatches) if (p.off == off) {
             assert(p.len == 4 && !std::memcmp(p.with, bytes, 4));
             assert((std::memcmp(p.expect, p.with, 4) == 0) == verifyOnly);
+            assert(!std::memcmp(p.small,small,4));
             ++matches;
         }
         assert(matches == 1);
@@ -128,17 +141,110 @@ static void checkAtlasPatches()
     const uint32_t rows[] = {OFF_TEXTUREATLAS_ADDICON + 0x30, OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x36,
                              OFF_TEXTUREATLAS_ADDICONSIZE + 0x3A};
     for (auto off : rows) {
-        check(off, pitch, false);
-        check(off + 0xA, inset, true);
+        check(off - 4, frac, frac, false);
+        check(off, pitch, halfPitch, false);
+        check(off + 0xA, inset, inset, true);
     }
-    check(OFF_ITEMRENDERER_BUILDLISTS + 0x190, height, false);
-    check(OFF_ITEMRENDERER_BUILDLISTS + 0xA74, height, false);
-    std::puts("PASS  native sprite edge inset in all 3 paths, 68 rows and 1088px display lists");
+    check(OFF_ITEMRENDERER_BUILDLISTS + 0x190, height, halfHeight, false);
+    check(OFF_ITEMRENDERER_BUILDLISTS + 0xA74, height, halfHeight, false);
+    using namespace loader;
+    for (int cols : {16,32,64}) {
+        gridWidth=cols;
+        int changed=0, horizontal=0;
+        for (int i=0;i<int(NPATCH);++i) {
+            const auto &patch=gridPatches[i];
+            if (!patch.horizontal) continue;
+            ++horizontal;
+            const auto *bytes=gridBytes(i);
+            assert(bytes==(cols==16 ? patch.expect : cols==32 ? patch.small : patch.with));
+            if (std::memcmp(bytes,patch.expect,patch.len)) ++changed;
+            if (patch.off==OFF_TEXTUREATLAS_ADDICON+0x68) assert(bytes[2]==(cols==16?0x76:cols==32?0x74:0x72));
+            if (patch.off==OFF_TEXTUREATLAS_ADDICON+0x80) assert(bytes[2]==(cols==16?0x87:cols==32?0x88:0x89));
+            if (patch.off==OFF_ITEMRENDERER_BUILDLISTS+0xF9E) {
+                assert(bytes[2]==(cols==32?0xf0:0x70));
+                assert(bytes[3]==(cols==16?0x50:0x40));
+            }
+        }
+        assert(horizontal==26 && changed==(cols==16 ? 0 : 26));
+    }
+    std::puts("PASS  calibrated sprite edge inset in all 3 paths, 64 and 128 rows, both display-list heights");
+}
+
+// A failed group of mip allocations must leave the entire source intact.
+static void checkResize()
+{
+    using namespace loader;
+    for (int cols : {16,32,64}) for (int rows : {SMALL_ROWS,FULL_ROWS}) for (int type : {0,1}) {
+        gridWidth = cols;
+        gridHeight = rows;
+        for (int fail = 0; fail <= 5; ++fail) {
+            HostImage im{{},256,type ? 272 : 544};
+            int original = im.height;
+            int *saved[5];
+            for (int i = 0; i < 5; ++i) {
+                size_t n = size_t(im.width >> i) * (im.height >> i);
+                saved[i] = im.levels[i] = static_cast<int *>(std::malloc(4*n));
+                assert(saved[i]);
+                for (size_t j = 0; j < n; ++j) saved[i][j] = int(j+1);
+            }
+            imageBudget = fail;
+            expandImage(&im,type);
+            assert(im.height == (fail == 5 ? rows * 16 : original));
+            assert(im.width == (fail == 5 ? 16*cols : 256));
+            for (int i = 0; i < 5; ++i) {
+                if (fail < 5) assert(saved[i] == im.levels[i]);
+                const int oldWidth=256 >> i, oldHeight=original >> i, stride=im.width >> i;
+                for (int y=0;y<(im.height >> i);++y)
+                    for (int x=0;x<stride;++x) {
+                        const int expected = (x<oldWidth && y<oldHeight) ? 1+y*oldWidth+x : 0;
+                        assert(im.levels[i][y*stride+x] == expected);
+                    }
+                std::free(im.levels[i]);
+            }
+            assert(!imageBudget);
+        }
+    }
+    std::puts("PASS  6 grids x 2 atlases, allocation rollback at every mip, exact RGBA copy and padding");
+}
+
+static void checkFullNames()
+{
+    using namespace loader;
+    releaseNames();
+    gridHeight = FULL_ROWS;
+    gridWidth = MAX_COLS;
+    std::memset(icons,0,sizeof icons);
+    std::memset(nameHeads,0,sizeof nameHeads);
+    usedCells[0] = usedCells[1] = clearCells = iconCount = 0;
+    uint8_t pixels[ICON_BYTES]{};
+    uint16_t name[NAME_LEN]{};
+    assert(registerStaticIcon(name,pixels,1) == -1);
+    for (auto &c : name) c = 'X';
+    assert(registerStaticIcon(name,pixels,1) == -1);
+    name[NAME_LEN - 1] = 0;
+    failAllocation = true;
+    assert(registerStaticIcon(name,pixels,1) == -1 && iconCount == 0 && !names);
+    failAllocation = false;
+    for (int pass = 0; pass < 2; ++pass) {
+        // All keys hash to bucket zero, even with the same stack buffer.
+        for (unsigned i = 1; i <= MAX_ICONS; ++i) {
+            name[0] = i;
+            name[1] = NAME_BUCKETS | (((2166136261u ^ i) * 16777619u) & (NAME_BUCKETS - 1));
+            for (int j = 2; j < NAME_LEN-1; ++j) name[j] = NAME_BUCKETS;
+            assert(registerStaticIcon(name,pixels,1) == int(i)-1);
+        }
+        assert(nameHeads[0] == MAX_ICONS && iconCount == MAX_ICONS);
+        assert(!fitGrid());
+    }
+    assert(!contentIconRoom(0) && !contentIconRoom(1));
+    releaseNames();
+    std::printf("PASS  %d colliding icon names, maximum length, replacements at capacity and failed allocations\n", MAX_ICONS);
 }
 
 int main()
 {
     checkAtlasPatches();
+    checkResize();
     loader::expanded = 1; // supported v1.84 atlas expansion, as in the pack
     Registry api;
     checkPack(api);
@@ -147,9 +253,25 @@ int main()
     int borrowed = 0;
     for (int i = 0; i < iconCount; ++i)
         if (!icons[i].owned) ++borrowed;
+    assert(gridHeight == FULL_ROWS && gridWidth == MAX_COLS);
+    const int items = usedCells[1], blocks = usedCells[0];
+    for (int cols : {16,32,64}) for (int rows : {SMALL_ROWS,FULL_ROWS}) {
+        usedCells[1] = 6 + (rows-17)*cols;
+        usedCells[0] = 2 + (rows-34-2*((clearCells+cols-1)/cols))*cols;
+        assert(fitsGrid(cols,rows));
+        ++usedCells[1];
+        assert(!fitsGrid(cols,rows));
+        --usedCells[1];
+        ++usedCells[0];
+        assert(!fitsGrid(cols,rows));
+    }
+    usedCells[0] = blocks;
+    usedCells[1] = items;
+    assert(fitGrid() && !fitGrid() && gridHeight==SMALL_ROWS && gridWidth==16);
     // No two pictures share a cell, and nothing sits right above a see-through one.
     int plants = 0;
     for (int i = 0; i < iconCount; ++i) for (int j = 0; j < iconCount; ++j) {
+        assert((unsigned)icons[i].cell.row < SMALL_ROWS && (unsigned)icons[i].cell.col < unsigned(gridWidth));
         if (i == j || icons[i].type != icons[j].type || icons[i].cell.col != icons[j].cell.col) continue;
         assert(icons[i].cell.row != icons[j].cell.row);
         if (icons[i].type == 0 && clearTop(icons[i].rgba)) assert(icons[j].cell.row != icons[i].cell.row - 1);
@@ -185,5 +307,6 @@ int main()
     assert(images[slot].argb[0] == 0x001d0000);
     for (int i = 0; i < imageCount; ++i) std::free(images[i].argb);
     for (int i = 0; i < iconCount; ++i) std::free(icons[i].owned);
+    checkFullNames();
     std::printf("PASS  %d static Workshop icons shared, both wands, legacy copies, allocation failures, reuse and image bounds\n", packIcons);
 }

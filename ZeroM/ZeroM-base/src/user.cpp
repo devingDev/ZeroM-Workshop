@@ -57,7 +57,13 @@ int module_start(SceSize argc, const void *args) {
 	doPatches();
 	logInfo("Patched\n");
 	
-	menu_draw_hooks();
+	if (!menu_draw_hooks()) {
+		logInfo("Cannot start menu. Check free memory and display plugins.");
+		gameModsLoaded();
+		unhook();
+		zeromActive = false;
+		return SCE_KERNEL_START_SUCCESS;
+	}
 	logInfo("Menu Draw hooked\n");
 	sceKernelDelayThread(5000);
 	navigation_hooks();
@@ -67,6 +73,7 @@ int module_start(SceSize argc, const void *args) {
 
 	logInfo("testLoadGameMod start\n");
 	loadGameMods();
+	gameModsLoaded();
 	logInfo("testLoadGameMod end\n");
 
 	return SCE_KERNEL_START_SUCCESS;

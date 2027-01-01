@@ -31,7 +31,7 @@ bool navigateCraftChoice(uint32_t pressed, uint64_t now);
 void *panelService(void);
 void *volumesService(void);
 void *picturesService(void);           // common/include/page_pictures.h
-void menu_draw_hooks();
+int menu_draw_hooks(void);
 void menu_draw_release_hooks();
 void menu_end();
 void add_mod_entry_to_mods_tab(Menu* menu, GameMod* gameMod);

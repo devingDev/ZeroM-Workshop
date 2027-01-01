@@ -70,12 +70,16 @@ static void stressStrings()
     // maximum-sized values and check that a failed overflow leaves no hole.
     uint32_t ids[MAX_STRINGS+1];
     int found = 0;
-    for (uint32_t id = 0; found <= MAX_STRINGS; ++id)
+    for (uint32_t id = 0; found <= MAX_STRINGS; ++id) {
+        // Fail promptly if the hash no longer covers the entire table.
+        assert(id < uint32_t(4 * STRING_BUCKETS * MAX_STRINGS));
         if (stringBucket(id) == STRING_BUCKETS-1) ids[found++] = id;
+    }
     uint16_t text[MAX_STRING_LEN+7];
     for (auto &c : text) c = 'Q'; // deliberately unterminated
     for (int i = 0; i < MAX_STRINGS; ++i) {
-        if (stringWords + MAX_STRING_LEN > STRING_POOL_WORDS) {
+        if (stringWords + MAX_STRING_LEN > STRING_POOL_WORDS &&
+            (!labels || labels->used + MAX_STRING_LEN > LABEL_WORDS)) {
             failAllocation = true;
             assert(registerString(ids[i],text) == -1 && !lookupModString(ids[i]) && stringCount == i);
             failAllocation = false;
@@ -92,12 +96,32 @@ static void stressStrings()
     failAllocation = true;
     for (int i = 0; i < 10000; ++i)
         assert(!registerString(ids[i % MAX_STRINGS], i & 1 ? a : text));
-    assert(stringCount == MAX_STRINGS && stringWords == STRING_POOL_WORDS);
+    assert(stringCount == MAX_STRINGS && stringWords == (STRING_POOL_WORDS / MAX_STRING_LEN) * MAX_STRING_LEN);
     clearModStrings();
     failAllocation = false;
     for (auto id : ids) assert(!lookupModString(id));
-    assert(!stringCount && !stringWords);
-    std::puts("PASS  320 colliding strings, full-length values, replacements, allocation failure, unload and reuse");
+    assert(!stringCount && !stringWords && !labels);
+    // Workshop plus 5,008 independent Studio titles at their full limit.
+    uint16_t title[25] = {};
+    for (int i=0;i<24;++i) title[i]='a'+i;
+    for (int i=0;i<5800;++i) {
+        title[0]=uint16_t(i+1);
+        assert(!registerString(0x6b010000u+i,title));
+    }
+    int pages=0;
+    for (auto p=labels;p;p=p->previous) {
+        assert(p->used<=LABEL_WORDS);
+        ++pages;
+    }
+    assert(pages==56);
+    for (int i=0;i<5800;++i) {
+        auto p=lookupModString(0x6b010000u+i);
+        assert(p && inStringPool(p) && p[0]==i+1 && p[23]=='x' && !p[24]);
+    }
+    clearModStrings();
+    assert(!labels);
+    std::puts("PASS  5800 long titles, 56 additional pages, original text intact, all pages returned");
+    std::printf("PASS  %d colliding strings, full-length values, replacements, allocation failure, unload and reuse\n", MAX_STRINGS);
 
     // Readers are allowed during initial registration. A label is either
     // missing or complete. Every registration copies the same stack array.

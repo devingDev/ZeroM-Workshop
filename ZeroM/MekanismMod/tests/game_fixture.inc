@@ -31,7 +31,7 @@ static std::vector<Source> handmade()
         make(0,false,58,0,1,{P,P,0,P,P}),                    // ours already
         make(0,false,33,0,1,{P,P,P,4,I,4,4,331,4}),          // ours too, with any facing
         make(0,false,44,3,6,{4,4,4}), make(0,false,44,3,6,{4,4,4}), // the same twice
-        make(1,true,999,0,1,{1,2,3,4,265,264}),              // too many materials
+        make(1,true,999,0,1,{1,2,3,4,265,264,331,280,266}), // all nine ingredients
         make(9,true,998,0,1,{1}),                            // no such group
     };
     return v;

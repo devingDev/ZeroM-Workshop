@@ -11,21 +11,21 @@
 >
 > You need a Vita running taiHEN and your own **EU 1.84** copy of Minecraft (`PCSB00560`). For a first install, back up your saves and start a fresh local world.
 
-**[Download Workshop 93 + ioPlus](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b4)** · [Three-step install guide](#install-the-beta) · [ioPlus only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.4)
+**[Download Workshop 93 + ioPlus](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b5)** · [Three-step install guide](#install-the-beta) · [ioPlus only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Release notes](https://github.com/devingDev/ZeroM-Workshop/releases/tag/v93.0.0-beta.5)
 
-### Updating to Beta 4
+### Updating to Beta 5
 
-**On Beta 3?** [Download the Beta 4 update · 229 KB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Addons-Update.zip?v=93b4). Close Minecraft and back up your saves and plugins. Replace `ZeroM.suprx` where you installed it, usually `ur0:tai/ZeroM.suprx`. Copy `gamemodemod.suprx` and `netheritemod.suprx` to `ux0:zerom/`. Keep the original five mods, ioPlus and `config.txt`.
-
-**On Beta 1 or 2, or unsure?** [Get the complete Beta 4 mod set](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip?v=93b4). Replace the loader and all seven bundled mods. Keep your working ioPlus and config.
-
-**Before restarting**, check `ux0:zerom/`. Move old copies and unrelated plugins out of this folder. Beta 4 tries extra files that earlier releases ignored.
+1. Close Minecraft. Back up your worlds, plugins and the entire `ux0:zerom/` folder. Keep a copy of each save with the mods that made it.
+2. [Download the Workshop 93 update · 1.4 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Addons-Update.zip?v=93b5). Replace `ZeroM.suprx` where you installed it, usually `ur0:tai/ZeroM.suprx`. Copy **all eight** files from `ux0/zerom/` into `ux0:zerom/`. These are the seven gameplay mods and `zeromkit.suprx`, the shared reader. Keep your working ioPlus and `config.txt`.
+3. Move older copies and unrelated plugins to your backup. Restart Minecraft. Hold **Select**, tap **L**, release both, then tap **R**. Check for **ModKit Studio**, **Netherite** and **Game Mode Switcher** before starting a **new local world**.
 
 ### Adding another ZeroM mod
 
-1. Close Minecraft. Put a trusted ZeroM add-on’s `.suprx` file directly in `ux0:zerom/` beside the seven Workshop mods. Keep its own filename. Cancel if prompted to overwrite a bundled mod.
-2. Start Minecraft. Hold **Select** and tap **L**, then tap **R** to see **Mods**. The original five load first. Game Mode Switcher, Netherite and your add-ons follow in directory order. Look for the new name before loading a world. Add-ons need no entry in `config.txt`.
-3. Try the combination in a fresh local world. Keep the same mods installed when you return to a modded save. [Add-on help](https://psvita.xyz/projects/psvita/workshop/#addons)
+**Try a working fridge.** Open [Block Studio](https://psvita.xyz/projects/psvita/workshop/modkit/Blocks.html), choose **Icebox** and **Download mod ZIP**. To make it yours, choose **New block key**, give it a permanent name like `fern_fridge` and keep **Auto**. [Follow the one-page guide](ZeroM/docs/QUICK-START.txt) or [make a tool](https://psvita.xyz/projects/psvita/workshop/modkit/Start.html).
+
+1. Close Minecraft. Extract the ZIP. Copy the folder or `.zmp` inside `ux0/zerom/packs/` to `ux0:zerom/packs/`. Create `packs` if needed. Keep one copy of each design. Trusted native ZeroM plugins (`.suprx`) go directly in `ux0:zerom/`. Leave `config.txt` alone when adding mods.
+2. Restart and check **Mods → ModKit Studio** for missing or skipped projects. Try **Square → Items → Building** in a fresh Creative world. Place the fridge with **L**. Empty your hand and tap **L** to open it.
+3. Use **Check my pack** in either editor before sharing. Keep each key when you update. Save both `blockkeys.a` and `blockkeys.b` privately with your backups. [Combine packs, unpack projects or use C++](ZeroM/docs/MIXED-PACKS.md).
 
 ## What changes in Survival?
 
@@ -39,7 +39,7 @@
 | **Netherite** | Smelt Ancient Debris from new Nether terrain. Combine four Scrap with four gold ingots, then upgrade a diamond tool or armor piece at a crafting table. | [Find Scrap and craft gear](ZeroM/docs/WORKSHOP.md#choose-a-world-and-plan-a-trip) |
 | **Game Mode Switcher** | Try a build in Creative, then see how it works in Survival. Adventure and Spectator are available too. Try a spare world first. | **Select + L → R → Mods → Game Mode Switcher** |
 
-The video tours show the original five mods. Beta 4 adds Netherite and Game Mode Switcher. Hold **Select** and tap **L**, then tap **R** to see all seven. Open **Netherite** for a recipe reminder.
+The video tours show the original five mods. The current download also includes Netherite and Game Mode Switcher. Hold **Select** and tap **L**, then tap **R** to see all seven. Open **Netherite** for a recipe reminder.
 
 ## Play along
 
@@ -51,7 +51,7 @@ The video tours show the original five mods. Beta 4 adds Netherite and Game Mode
 
 Have a minute? [Grow a tomato · 0:43](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/01-tomato.mp4) · [Stack an oven · 0:58](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/04-coke-oven.mp4) · [Fix a pipe · 0:59](https://raw.githubusercontent.com/devingDev/ZeroM-Workshop/main/website/shorts/07-pipez.mp4) · **[All ten Shorts and the illustrated build](FIRST-FACTORY.md)**
 
-**[Download the interactive guidebook · 16.7 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Guidebook.zip?v=93b4)** · [See the six layouts](website/images/lessons/factory-plan.png) · [Print four pages](ZeroM/docs/Workshop-93-Field-Guide.pdf)
+**[Download the interactive guidebook](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Guidebook.zip?v=93b5)** · [See the six layouts](website/images/lessons/factory-plan.png) · [Print six pages](ZeroM/docs/Workshop-93-Field-Guide.pdf)
 
 Extract the guidebook on your computer and open **Start.html**. It has a six-step checklist, a recipe finder and a player that can pause after each chapter or repeat it. Choose **Zoom** to pause on a clear picture and magnify a slot or button. The pages work offline. Videos stream from GitHub when you play them. The MP4 links above may download the files directly.
 
@@ -89,7 +89,7 @@ The chest on the left has gold in it. The powered machine on the right is hungry
 
 ## Install the beta
 
-**[Download Workshop 93 with ioPlus · 1.3 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b4)** · [GitHub download](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.4/Workshop-93-with-ioPlus.zip)
+**[Download Workshop 93 with ioPlus · 1.5 MB](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-with-ioPlus.zip?v=93b5)** · [GitHub download](https://github.com/devingDev/ZeroM-Workshop/releases/download/v93.0.0-beta.5/Workshop-93-with-ioPlus.zip)
 
 You’ll need your own **Minecraft PS Vita EU 1.84** (`PCSB00560`), taiHEN and VitaShell. Close Minecraft and back up your saves, plugins and `config.txt`. ioPlus gives apps wider file access so ZeroM can read your mods.
 
@@ -101,7 +101,7 @@ Extract the ZIP on your computer. Use [VitaShell](https://psvita.xyz/projects/ps
 | --- | --- |
 | `ur0/tai/ioplus.skprx` | `ur0:tai/` · Skip this file if ioPlus is working |
 | `ur0/tai/ZeroM.suprx` | `ur0:tai/` |
-| All seven files inside `ux0/zerom/` | `ux0:zerom/` · Create this folder if needed |
+| All eight files inside `ux0/zerom/` | `ux0:zerom/` · Create this folder if needed |
 
 ### 2. Enable both plugins
 
@@ -122,7 +122,7 @@ Load each plugin once. If ioPlus already works, keep its existing entry. If Plug
 
 Look under `*KERNEL` for a line ending in `ioplus.skprx`. A leading `#` disables it. Check that the file exists at the listed path.
 
-[ioPlus 0.1 only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Workshop only](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip?v=93b4) · [ioPlus source](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt) · [Original ioPlus release](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus/ioPlus-0.1/release)
+[ioPlus 0.1 only](https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx) · [Workshop only](https://psvita.xyz/projects/psvita/workshop/downloads/Workshop-93-Tester.zip?v=93b5) · [ioPlus source](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt) · [Original ioPlus release](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus/ioPlus-0.1/release)
 
 </details>
 
@@ -130,7 +130,7 @@ Look under `*KERNEL` for a line ending in `ioplus.skprx`. A leading `#` disables
 
 Save `config.txt`. **Turn the Vita fully off and back on.** Sleep mode won’t load ioPlus. Start a new local Survival world, hold **Select** and tap **R**. The Workshop Journal should open.
 
-**ZeroM shows 0 mods?** [Check ioPlus](https://psvita.xyz/projects/psvita/workshop/#io-check) and confirm that all seven `.suprx` files sit directly inside `ux0:zerom/`. [More help](https://psvita.xyz/projects/psvita/workshop/#zero-mods).
+**ZeroM shows 0 mods?** [Check ioPlus](https://psvita.xyz/projects/psvita/workshop/#io-check) and confirm that all eight `.suprx` files sit directly inside `ux0:zerom/`. [More help](https://psvita.xyz/projects/psvita/workshop/#zero-mods).
 
 **To uninstall**, close the game, restore your original configuration, plugins and matching pre-mod saves, then restart. Never load a Workshop world with older or missing plugins.
 
@@ -140,7 +140,7 @@ Save `config.txt`. **Turn the Vita fully off and back on.** Sleep mode won’t l
 
 In **Quick Craft → Beyond → Big Torch**, four regular torches now count as [4/4](website/images/big-torch-ready.png) instead of [0/4](website/images/big-torch-before.png). Add 1 Coal Coke and 2 Steel Ingots, then press Square. Redstone torches don’t count.
 
-Beta 4 keeps the Big Torch, Space Drill and crafting table fixes. Vita3K loaded all seven mods, switched through all four game modes and equipped all four pieces of Netherite armor. The recipe list grew from 443 to 454 with zero dropped. On a PS Vita running EU 1.84, the loader started nine mods, including two extra add-ons.
+Beta 5 keeps the Big Torch, Space Drill and crafting table fixes. On a PS Vita running EU 1.84, a collection with 2,500 extra blocks and 2,500 extra items loaded alongside Workshop. Separate tests reached 5,008 blocks or 5,008 items. They share the same 5,008 saved slots. Large models, icons and other plugins still need memory. In Vita3K the standard set registered 365 named entries and all 454 recipes.
 
 [Report a bug](https://github.com/devingDev/ZeroM-Workshop/issues) with your firmware, game and Workshop versions, ioPlus version, active plugins, error code and steps to reproduce. Say whether a fresh world is affected if you know. Please leave account details, saves and game files out of public reports.
 
@@ -148,21 +148,21 @@ Beta 4 keeps the Big Torch, Space Drill and crafting table fixes. Vita3K loaded 
 
 Workshop-93-with-ioPlus.zip SHA-256 (full download)
 
-`def9e7c416c41276e73f045e858e4bbb3636bfd84bfef569871cd7ba367399f0`
+`149319a7cec61fd3fd59389d7295e587119ce2865fa74c166941cb38f073acdb`
 
 Workshop-93-Tester.zip SHA-256 (Workshop only)
 
-`c79dcd841f15ca0afcad50cf2b8febc7d83db848e3ff3572d1854d767b4ecf89`
+`5ea2bb504a51da70e3db88f77c61177c18a4dfcc869fe1363a0a849cf9a9544a`
 
-Workshop-93-Addons-Update.zip SHA-256 (updating from Beta 3)
+Workshop-93-Addons-Update.zip SHA-256 (updating an earlier Workshop 93)
 
-`2033701a3558affa4b17a77adbd3419b23091d8616fc74f9ce2a046bdde77c70`
+`af9130f4316f7367d0a4bfa3aefd0358c8e94eda40d58bd9d6de24d8811f9b49`
 
 ## Build from source
 
-On Windows, install Python 3.10+ with Pillow, g++, Node.js 18+ and Ubuntu under WSL with VitaSDK in `/usr/local/vitasdk`. Run `Build-Tester.cmd` from the repository root. It runs offline tests, builds the loader and seven mods and verifies `ZeroM/Workshop-93-Tester.zip` without deploying it.
+On Windows, install Python 3.10+ with Pillow, g++, Node.js 18+ and Ubuntu under WSL with VitaSDK in `/usr/local/vitasdk`. Check out [ZeroM-ModKit 1.4.0](https://github.com/devingDev/ZeroM-ModKit/tree/v1.4.0) in a sibling folder named `ZeroM-ModKit` and run its `Setup.cmd`. In the Workshop repository root, run `Build-Tester.cmd`. It tests the journal and machines, builds the loader, seven mods and Studio reader, then verifies `ZeroM/Workshop-93-Tester.zip` without installing it.
 
-Writing a mod? Start with [Game Mode Switcher](ZeroM/GameModeMod) or [Custom Items](ZeroM/CustomItemMod) and the [ZeroM API](ZeroM/GameMod/include/gamemod.h). Give your module a unique name, keep the same filename stem and export `getGameMod`. The loader scans at startup, keeping the filesystem’s order within each group. Check services when you need them and avoid item ID conflicts.
+Writing a mod? Follow the [ModKit tutorial](https://psvita.xyz/projects/psvita/workshop/modkit/) or browse the [ZeroM API](ZeroM/GameMod/include/gamemod.h). Give your plugin a unique embedded module name and export `getGameMod`. Use `kit::pack::submit` for Studio projects and resolve the key once content is ready. Keep the returned number and variant together. [How it works](ZeroM/docs/MIXED-PACKS.md).
 
 Only install trusted native ZeroM mods for this version. A plugin can run code as soon as it opens. Regular taiHEN plugins belong in their own setup. This build omits the remote command processor and controller automation.
 
@@ -170,7 +170,7 @@ Only install trusted native ZeroM mods for this version. A plugin can run code a
 
 ## Website and videos
 
-The [website](website/) includes a [handbook](https://psvita.xyz/projects/psvita/workshop/guide.html), a [Survival planner](https://psvita.xyz/projects/psvita/workshop/planner.html), a recipe finder and a video player. Serve the folder as static files, keeping its subfolders together. The player uses standard MP4 byte ranges for seeking and English WebVTT captions. There’s no build step.
+The [website](website/) includes a [handbook](https://psvita.xyz/projects/psvita/workshop/guide.html), a [Survival planner](https://psvita.xyz/projects/psvita/workshop/planner.html), a recipe finder and a video player. Serve the folder as static files, keeping its subfolders together. The player uses standard MP4 byte ranges for seeking and English WebVTT captions. The [separate ModKit site](https://psvita.xyz/projects/psvita/workshop/modkit/) comes from the ModKit release.
 
 The tour, both guides and the ten Shorts show real Workshop gameplay in prepared local Survival worlds on Vita3K. A development build supplied materials and gear for the demonstrations. The videos use synthetic narration and game sounds. The guides and Shorts also use quiet, original music. The first guide has a short ad for our own game, [Felzi on Steam](https://store.steampowered.com/app/4922110/Felzi/), between storage and the Moon.
 

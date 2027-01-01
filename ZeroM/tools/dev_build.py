@@ -201,7 +201,7 @@ def test_cpp(mode='normal', sync_guide=False, frame_report=None):
                        'ZeroM-base/tests/devtarget.cpp', 'ZeroM-base/tests/devui.cpp',
                        'ZeroM-base/tests/devlook.cpp', 'ZeroM-base/tests/minimap.cpp', 'ZeroM-base/tests/shadow_tiles.cpp', 'ZeroM-base/tests/land_sort.cpp', 'ZeroM-base/tests/view_planes.cpp', 'ZeroM-base/tests/anvil_limit.cpp', 'ZeroM-base/tests/sight.cpp', 'ZeroM-base/tests/number_text.cpp', 'ZeroM-base/tests/slot_name.cpp', 'ZeroM-base/tests/unseen_mobs.cpp', 'ZeroM-base/tests/terrain.cpp', 'ZeroM-base/tests/atlas_tiles.cpp',
                        'ZeroM-base/tests/registries.cpp', 'ZeroM-base/tests/mod_discovery.cpp',
-                       'ZeroM-base/tests/workshop_services.cpp',
+                       'ZeroM-base/tests/workshop_services.cpp', 'ZeroM-base/tests/pack_index.cpp',
                        'ZeroM-base/tests/workshop_atlas.cpp',
                        'PipezMod/tests/workshop_recipes.cpp', 'PipezMod/tests/storage.cpp', 'PipezMod/tests/waystones.cpp', 'PipezMod/tests/backpack.cpp', 'PipezMod/tests/wand.cpp',
                        'ExtrasMod/tests/sorting.cpp', 'ExtrasMod/tests/magnet.cpp', 'ExtrasMod/tests/food_info.cpp', 'ExtrasMod/tests/item_text.cpp',
@@ -321,17 +321,56 @@ def test_ids():
     print("PASS  stable block reservations, pool exhaustion and colliding IDs")
 
 
-# The original five run first. The two bundled extensions use normal add-on discovery.
-# The existing setup may have additional save-dependent mods. Leave them alone.
+# Package the loader and the same eight ModKit-built plugins that run on the device.
 WORKSHOP = ('zerom', 'mekanism', 'pipez', 'extras', 'kitchen', 'beyond', 'gamemode', 'netherite')
 WORKSHOP_OUT = ROOT.parent / 'ZeroM-RE' / 'out' / 'zerom'
 WORKSHOP_ARCHIVE = ROOT / 'Workshop-93-Tester.zip'
+
+
+READER = 'zeromkit.suprx'
+
+
+def modkit():
+    """The ModKit release and a source checkout use the same layout."""
+    kit = Path(os.environ.get('ZEROM_MODKIT') or ROOT.parent.parent / 'ZeroM-ModKit').resolve()
+    if not (kit / 'modkit.py').is_file() or not (kit / 'runtime/mod.cpp').is_file():
+        raise SystemExit('Extract ZeroM-ModKit 1.4 beside ZeroM-Workshop or set ZEROM_MODKIT to its folder.')
+    for key in ('zerom_workshop_keys.h', 'zerom_packs.h', 'zerom_content.h'):
+        ours = ROOT / 'common/include' / key
+        theirs = kit / 'sdk/common/include' / key
+        if not theirs.is_file() or ours.read_bytes() != theirs.read_bytes():
+            raise SystemExit('Workshop and ModKit need matching headers. Check ' + key)
+    return kit
+
+
+def build_player():
+    kit = modkit()
+    targets = projects(WORKSHOP)
+    for folder, _ in targets.values():
+        generate(folder)
+    subprocess.run(['wsl', '-d', 'Ubuntu', '--', 'bash', 'tools/build_all.sh', 'zerom'], check=True)
+    run = [sys.executable, '-B', str(kit / 'modkit.py')]
+    subprocess.run(run + ['build', 'runtime'], cwd=kit, check=True)
+    subprocess.run(run + ['workshop', str(ROOT)], cwd=kit, check=True)
+    for name, (_, plugin) in targets.items():
+        if name != 'zerom':
+            shutil.copyfile(kit / 'out/reference' / plugin, WORKSHOP_OUT / plugin)
+    shutil.copyfile(kit / 'out' / READER, WORKSHOP_OUT / READER)
+    record_release()
 
 
 def release_inputs():
     """Fingerprint build inputs and products, excluding tests and guide edits."""
     from hashlib import sha256
     result = {}
+    kit = modkit()
+    for part in ('sdk', 'runtime', 'shared', 'tools'):
+        for src in (kit / part).rglob('*'):
+            if src.is_file() and src.suffix in ('.h', '.c', '.cpp', '.hpp', '.json', '.py', '.inc'):
+                result['kit/' + src.relative_to(kit).as_posix()] = sha256(src.read_bytes()).hexdigest()
+    for part in ('modkit.py', 'editor/catalog.json', 'editor/workshop.json'):
+        result['kit/' + part] = sha256((kit / part).read_bytes()).hexdigest()
+    result[READER] = sha256((WORKSHOP_OUT / READER).read_bytes()).hexdigest()
     targets = projects(WORKSHOP)
     import netherite_art
     netherite_art.generate(targets['netherite'][0], check=True)
@@ -370,7 +409,9 @@ def release_payload():
         changed = sorted(k for k in expected.keys() | current.keys() if expected.get(k) != current.get(k))
         raise SystemExit('Workshop build changed (' + ', '.join(changed[:5]) + '). ' + rebuild)
     payload = {}
-    for name, (_, filename) in projects(WORKSHOP).items():
+    archive_files = projects(WORKSHOP)
+    archive_files['reader'] = (None, READER)
+    for name, (_, filename) in archive_files.items():
         data = (WORKSHOP_OUT / filename).read_bytes()
         if sha256(data).hexdigest() != expected[filename] or data[:4] != b'SCE\0':
             raise SystemExit(f'Invalid or changed plugin {filename}. ' + rebuild)
@@ -378,7 +419,7 @@ def release_payload():
         check(data, filename)
         prefix = 'ur0/tai/' if name == 'zerom' else 'ux0/zerom/'
         payload[prefix + filename] = data
-    for name in ['WORKSHOP.md', 'WORKSHOP_ROUTE.html']:
+    for name in ['WORKSHOP.md', 'WORKSHOP_ROUTE.html', 'MIXED-PACKS.md', 'QUICK-START.txt']:
         payload[name] = (ROOT / 'docs' / name).read_bytes()
     payload['LICENSE-Mekanism.txt'] = (ROOT / 'MekanismMod' / 'sounds' / 'LICENSE.txt').read_bytes()  # for its machine sounds
     payload['LICENSE-libdl.txt'] = (ROOT / 'vita-rss-libdl' / 'LICENSE.md').read_bytes()
@@ -436,10 +477,7 @@ def main():
         test_ids()
         test_mekanism()
     elif args == ['build']:
-        for folder, _ in projects(WORKSHOP).values():
-            generate(folder)
-        subprocess.run(['wsl','-d','Ubuntu','--','bash','tools/build_all.sh',*WORKSHOP],check=True)
-        record_release()
+        build_player()
     elif args and args[0] == 'package':
         package_workshop(args[1:])
     else:

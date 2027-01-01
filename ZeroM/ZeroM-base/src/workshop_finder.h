@@ -1,9 +1,9 @@
-// The finder borrows the two spare list rows above the five ingredient
-// slots. The item occupies the low byte and the top byte, and the filter
+// The finder uses a spare list row above the nine ingredient
+// slots. The item occupies the low byte and bits 24..29, and the filter
 // occupies the old parent field. Restore the complete origin from the trail.
 // The active recipe number remains the last real card until the user opens
 // a result. No raw material can masquerade as a craft request.
-static int finderItem(BookCursor cursor) { return (int)(cursor & 255) | (int)(cursor >> 56) << 8; }
+static int finderItem(BookCursor cursor) { return (int)(cursor & 255) | (int)((cursor >> 24) & 63) << 8; }
 
 static int finderFilter(BookCursor cursor)
 {
@@ -13,7 +13,7 @@ static int finderFilter(BookCursor cursor)
 static BookCursor finderCursor(BookCursor cursor, int item, int filter, int depth)
 {
     uint32_t flags = (cursor & BOOK_CIRCLE_OK) | RECIPE_BROWSE | ((unsigned)item & 255);
-    return recipeCursor(flags,recipeIndex(cursor),RECIPE_KINDS,depth,filter-1) | (BookCursor)(item >> 8) << 56;
+    return recipeCursor(flags,recipeIndex(cursor),RECIPE_KINDS,depth,filter-1) | (BookCursor)(item >> 8) << 24;
 }
 
 static int finderUseCount(const WorkshopRecipes *data, int item)

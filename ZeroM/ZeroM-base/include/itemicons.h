@@ -12,6 +12,9 @@ int registerItemIconEx(const uint16_t *name, const uint8_t *rgba, int atlasType)
 /* Borrow immutable pixels from a resident mod until its hooks are detached. */
 int registerStaticIcon(const uint16_t *name, const uint8_t *rgba, int atlasType);
 int workshopCaptureAtlas(int items, const uint8_t *pixels, int w, int h, int rows, int bgra);
+void *game_malloc(unsigned size);
+void game_free(void *ptr);
+void itemicons_seal(int registered);
 void itemicons_hooks(void);   /* from setupHooks */
 void itemicons_unhook(void);  /* from unhook: atlas code patches */
 

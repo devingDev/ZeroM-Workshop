@@ -100,14 +100,13 @@ static int plainName(char *to, int cap, const uint16_t *from, int n)
     return k;
 }
 
-enum { CARDS = 750, ITEMS = 950, TEXT = 12*1024, NAME = 33 };
-static_assert(CARDS + sizeof workshop_recipes::data::processes / sizeof *workshop_recipes::data::processes < 4000, "a page number has twelve bits");
+enum { CARDS = 6144, ITEMS = 6400, NAME = 33, TEXT = ITEMS*NAME };
+static_assert(CARDS + sizeof workshop_recipes::data::processes / sizeof *workshop_recipes::data::processes < 16000, "a page number has fourteen bits");
 
 struct Book {
     WorkshopRecipeItem items[ITEMS];
     WorkshopRecipe cards[CARDS];
     uint16_t order[CARDS];               // while sorting
-    uint8_t group[CARDS];
     const char *categories[sizeof workshop_recipes::data::categories / sizeof *workshop_recipes::data::categories + GROUPS];
     uint16_t index[3*ITEMS + CARDS*RECIPE_KINDS + 512*RECIPE_KINDS];
     char text[TEXT];
@@ -115,6 +114,32 @@ struct Book {
     WorkshopRecipes all;
     int nItems, nCards, own, used, dropped;
 
+    // The Finder's backing array is idle until the book and shelf have
+    // finished loading. Borrow it for two temporary chained indexes. Slot
+    // zero means absent. Card links store position+1, items start at one.
+    enum { BUCKETS = 8192, NEXT = BUCKETS, FIRST = NEXT+ITEMS, MORE = FIRST+ITEMS };
+    static_assert(MORE+CARDS <= sizeof index/sizeof *index, "catalogue workspace");
+    static int bucket(int id, int aux) {
+        return (((unsigned)id*257u + (unsigned)aux)*2654435769u) >> 19;
+    }
+    int lookup(int id, int aux) const {
+        for (int i=index[bucket(id,aux)];i;i=index[NEXT+i])
+            if (items[i].id == id && items[i].aux == aux) return i;
+        return 0;
+    }
+    void link(int pos) {
+        auto &head = index[bucket(items[pos].id,items[pos].aux)];
+        index[NEXT+pos] = head;
+        head = uint16_t(pos);
+    }
+    void rewind(int begin) {
+        // Only the failed card's newly named items have been linked.
+        while (nItems>begin) {
+            --nItems;
+            auto &it=items[nItems];
+            index[bucket(it.id,it.aux)] = index[NEXT+nItems];
+        }
+    }
     void start(const WorkshopRecipes &ours)
     {
         all = ours;
@@ -123,6 +148,9 @@ struct Book {
         used = dropped = 0;
         for (int i = 0; i < nItems; ++i) items[i] = ours.items[i];
         for (int i = 0; i < nCards; ++i) cards[i] = ours.recipes[i];
+        for (int i=0;i<BUCKETS;++i) index[i]=0;
+        for (int i=0;i<ITEMS;++i) index[FIRST+i]=0;
+        for (int i=nItems-1;i>0;--i) if (items[i].id) link(i);
     }
 
     static bool sameKind(const WorkshopRecipeItem &item, int id, int aux)
@@ -158,7 +186,7 @@ struct Book {
     template<class Names> int item(int id, int aux, Names &&name)
     {
         aux = auxOf(id,aux);
-        for (int i = 1; i < nItems; ++i) if (items[i].id == id && items[i].aux == aux) return i;
+        if (int i=lookup(id,aux)) return i;
         if (nItems == ITEMS || TEXT - used < NAME || id <= 0 || id > 0xFFFF || aux < 0 || aux > 255) return 0;
         const char *title = aux == WORKSHOP_ANY ? looseName(id) : nullptr;
         if (!title) {
@@ -168,6 +196,7 @@ struct Book {
             used += n+1;
         }
         items[nItems] = {title,hintOf(id,aux),uint16_t(id),uint8_t(aux),0};
+        link(nItems);
         return nItems++;
     }
 
@@ -189,23 +218,27 @@ struct Book {
         const RecipeList list = recipeList(&card);
         for (int k = 0; k < 9; ++k) cells += card.cells[k] != 0;
         for (int r = 0; r < list.size; ++r) cells -= list.count[r];
-        if (!ok || cells || !list.size) {      // more than five materials, or no room
-            nItems = items0;
+        if (!ok || cells || !list.size) {      // incomplete card or no room
+            rewind(items0);
             used = used0;
             ++dropped;
             return;
         }
-        for (int c = own; c < nCards; ++c) {   // the game lists some twice
+        auto &head=index[FIRST+card.output];
+        for (int n=head;n;n=index[MORE+n-1]) {   // the game lists some twice
+            int c=n-1;
             const WorkshopRecipe &old = cards[c];
             bool same = old.output == card.output && old.amount == card.amount;
             for (int k = 0; same && k < 9; ++k) same = old.cells[k] == card.cells[k];
             if (same) return;
         }
+        index[MORE+nCards] = head;
+        head = uint16_t(nCards+1);
         cards[nCards++] = card;
     }
 
     // Sort into our groups, in the game's order within one, and find links.
-    const WorkshopRecipes &finish()
+    const WorkshopRecipes &finish(bool finalize = true)
     {
         int n = own;
         for (int g = 0; g < GROUPS; ++g)
@@ -236,9 +269,22 @@ struct Book {
         all.recipeCount = nCards;
         all.categories = categories;
         all.categoryCount = n;
+        all.index = nullptr;
+        if (finalize) indexCards();
+        return all;
+    }
+    // The catalogue has finished adding names. Keep Creative-only titles in
+    // its spare tail. If needed the caller appends the rest to the shelf.
+    int spareNames() const { return (TEXT-used)/NAME; }
+    int extraBytes(int unknown) const {
+        return unknown > spareNames() ? (unknown-spareNames())*NAME : 0;
+    }
+    char *nextName(int i, char *extra) {
+        return i < spareNames() ? text + used + i*NAME : extra + (i-spareNames())*NAME;
+    }
+    void indexCards() {
         found = workshop_recipes::buildIndex(all,index);
         all.index = &found;
-        return all;
     }
 };
 } // namespace gameRecipes

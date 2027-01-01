@@ -14,9 +14,11 @@ Use **L / R** in Ideas to browse 15 projects. Try growing lunch, connecting two 
 
 ## Choose a world and plan a trip
 
-Start a new local Survival world with all seven mods loaded. Look for Osmium and Uranium Ore in new terrain. Areas you’ve already explored keep their old ores. Back up your saves before changing mods and keep the same set of plugins when you return.
+Start a new local Survival world with the seven gameplay mods and the shared Studio reader loaded. Look for Osmium and Uranium Ore in new terrain. Areas you’ve already explored keep their old ores. Back up your saves before changing mods and keep the same set of plugins when you return.
 
-**Two new stops on the Mods tab.** Hold **Select** and tap **L**, then tap **R**. The five original mods load first. Check for **Netherite** and **Game Mode Switcher** below them. Beta 4 also looks for other compatible ZeroM mods in `ux0:zerom/`. Keep the original filenames and move duplicate or obsolete plugins out before playing.
+**Check your installation.** Hold **Select**, tap **L**, let go, then tap **R**. Under Mods, look for **Netherite**, **Game Mode Switcher** and **ModKit Studio**. Workshop 93 Beta 5 includes all three. Move any older duplicate plugins to your PC.
+
+**Make your own blocks.** Open [Block Studio](https://psvita.xyz/projects/psvita/workshop/modkit/Blocks.html), pick **Garden Bench** and keep **Auto**. Choose **Download mod ZIP**. Close Minecraft and extract the ZIP. Copy `garden_bench` from `ux0/zerom/packs/` into `ux0:zerom/packs/` with VitaShell. Restart and open ModKit Studio to check the name and any errors. Try the bench in **Square → Items → Building** in a new Creative world. Place it with **L**. With an empty hand and standing up, tap **L** to sit. Press **D-pad Down** to get up. [Make your own collection](https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#packs).
 
 * **Netherite.** In newly generated Nether terrain, look around Y 8–23. Mine Ancient Debris with a diamond pickaxe and smelt it into Scrap. Explored the whole Nether already? Surround one diamond with eight Nether Quartz at a crafting table to make one Scrap. Combine four Scrap and four gold ingots for a Netherite Ingot. Combine an ingot with a plain diamond tool, sword or armor piece at the table. Use **Up / Down** to cycle through **Tools and Weapons** or **Armor**. The **Netherite** page in Mods has a reminder.
 * **Game Mode Switcher.** In a spare local world, try a factory layout in Creative, then switch to Survival to test it. Adventure and Spectator are also available. Return to solid ground before leaving flight.

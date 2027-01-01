@@ -56,6 +56,7 @@
 #include "gamemod.h"
 #include "static_icons.h"
 #include "zerom_items.h"
+#include "zerom_workshop_keys.h"
 #include "container_slots.h"
 #include "icon_zerom_pipe_magenta.h"
 #include "icon_zerom_pipe_light_blue.h"
@@ -2408,6 +2409,7 @@ static void startFunction(ZeroMData *z)
         LOG("no free blocks-atlas cells (ZeroM < v26?): using the terracotta textures");
     if (z->apiVersion >= 8 && z->onUnload)
         z->onUnload(driveUninstall, nullptr);   // before ZeroM releases the dynamic_cast hook
+    workshop_keys::pipez(z);
     z->onItemsReady(onItemsReady, nullptr);
     z->onCreativeReady(onCreativeReady, nullptr);
     if (z->apiVersion >= 9 && z->registerService) {

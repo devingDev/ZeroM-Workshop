@@ -5,7 +5,7 @@
 // API v9. The loader owns the names and publishes them from the startup
 // thread. Keep the lookup index separate so unoccupied slots cost one byte.
 // A module may replace a registered pointer. Never cache it in a caller.
-enum { SERVICE_CAPACITY = 64, SERVICE_BYTES = 32, SERVICE_SLOTS = 128 };
+enum { SERVICE_CAPACITY = 192, SERVICE_BYTES = 32, SERVICE_SLOTS = 512 };
 typedef struct ServiceTable {
     char names[SERVICE_CAPACITY][SERVICE_BYTES];
     void *apis[SERVICE_CAPACITY];

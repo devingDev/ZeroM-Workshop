@@ -1,7 +1,9 @@
 // Where the game keeps an item's tiles. Included after the plumbing.
 #include "pictures.h"
+#include "../../common/include/zerom_packs.h"
 
 namespace pictures {
+static void *(*packBlock)(int, const void *);
 static const uint32_t FN_SPRITE_U0 = 0x818A5EB8;      // TextureAtlasSprite::getU0, slot 6: says that it is one
 static const uint32_t DIRECTIONS = 0x81DA5728;        // Direction *: down, up, north, south, west, east
 enum { SPRITE_SHEET = 0x3C, SPRITE_X = 0x54, SPRITE_Y = 0x58, SPRITE_W = 0x5C, SPRITE_H = 0x60,
@@ -58,7 +60,11 @@ static bool lookOf(Look &look, int id, int aux, SharedPtr &stack)
         look.front = id == BANNER;
         return there(look.tile[0]) && there(look.spare[0]) && there(look.spare[1]);
     }
-    void *block = id < 256 || (id >= 1024 && id < 1087) ? field<void *>(item,BLOCKITEM_BLOCK) : nullptr;
+    // The Wireless Grid is a tool. Extra block families may have a separate
+    // item anywhere outside the vanilla range. Ask the owner before reading
+    // BlockItem fields on what could be a shorter, unrelated item object.
+    const bool standard = id < 256 || (id >= 1024 && id < 1087 && id != 1030);
+    void *block = standard ? field<void *>(item,BLOCKITEM_BLOCK) : packBlock ? packBlock(id,item) : nullptr;
     if (block && !field<void *>(item,BLOCKITEM_ICON)) {
         const uint32_t tint = uint32_t(vslot<int (*)(void *)>(block,BLOCK_COLOR)(block)) & 0xFFFFFF;
         const Model m = modelOf(id,vslot<int (*)(void *)>(block,BLOCK_SHAPE)(block));

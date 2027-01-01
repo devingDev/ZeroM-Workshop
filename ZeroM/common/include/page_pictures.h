@@ -13,7 +13,7 @@ typedef const uint8_t *(*PagePicture)(int id, int aux);
 typedef void (*AddPagePictures)(PagePicture);
 static inline char *pagePicture(char *out, int id, int aux, int lacking)       // the end, already closed with a zero
 {
-    unsigned code = (unsigned)(id & 2047) << 5 | (unsigned)(aux & 31);
+    unsigned code = (unsigned)(id & 4095) << 5 | (unsigned)(aux & 31);
     out[0] = lacking ? PAGE_LACKING : PAGE_PICTURE;
     out[1] = (char)(48 + (code >> 12));
     out[2] = (char)(48 + (code >> 6 & 63));

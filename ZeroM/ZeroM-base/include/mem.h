@@ -8,9 +8,8 @@
 void *vita_mem_alloc(unsigned int type, unsigned int size, unsigned int alignment, SceUID *uid);
 void vita_mem_free(SceUID mem);
 
-extern void* memblock;
-void create_memspace();
-void destroy_memspace();
+int create_memspace(void);
+void destroy_memspace(void);
 void* malloc(SceSize size);
 void* calloc(SceSize num, SceSize size);
 void* realloc(void* oldMemPtr, SceSize size);

@@ -61,6 +61,7 @@ add_executable(${PROJECT_NAME}
   src/devstate.cpp
   src/minimap.cpp
   src/itemicons.c
+  src/content_ids.c
   src/modtextures.c
 
   ../common/src/resourcelocation.c
@@ -69,8 +70,7 @@ add_executable(${PROJECT_NAME}
 target_include_directories(${PROJECT_NAME} PRIVATE $ENV{VITASDK}/arm-vita-eabi/include/)
 
 target_link_libraries(${PROJECT_NAME}
-  #"${CMAKE_CURRENT_SOURCE_DIR}/../vita-rss-libdl/build/libdl.a"
-  dl
+  # Modules are opened by path using the system module manager.
   taihen_stub
   SceLibKernel_stub
   SceDisplay_stub

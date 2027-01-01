@@ -14,16 +14,16 @@
  *                           later). Write the mod icons into their cells.
  * Icons registered after an atlas was built (e.g. after a PluginReload) show up on the next start.
  *
- * Atlas expansion (ZeroM v26; v24 did items only): both atlases use one 16 x 68 cell grid, so there
- * are 2 + 544 free blocks cells and 6 + 816 free item cells. Three parts, all needed:
+ * Size both sheets once after registration. Small packs can keep 16 columns.
+ * Three parts:
  *   - addIcon / addIconWithName / addIconSize use the blocks branch for both atlases. Set the row
- *     pitch to 1/68, retaining the native blocks sprite inset (see KEEP_V_INSET below).
+ *     pitch to 1/rows, allowing for coordinate rounding (see SPRITE_V_INSET below).
  *   - ItemRenderer::buildItemDisplayLists draws items from cached one-cell lists (moved to the icon by
  *     a texture offset): every row constant there (cell height 1/17, 1/34; pixel heights 272, 544;
- *     half texels; the block cube's v inset and texel) is changed to the 68-row value (else items show
+ *     half texels; the block cube's v inset and texel) is changed to the chosen grid value (else items show
  *     squashed together with the icons below them)
  *   - getImageResource hook: while an atlas is being stitched, the loaded image (and its mip levels)
- *     gets empty rows added to 68 cells (items x4, blocks x2); stitch then makes the texture that big
+ *     gets empty rows added to the chosen height; stitch then makes the texture that big
  * If any code byte doesn't match (other game build), nothing is patched and only the old cells exist.
  *
  * Offsets (v1.84): atlas +0x04 icon type, +0x94 mStitchedTexture; Texture +0x0C width, +0x10 height,
@@ -36,17 +36,25 @@
 #include "hooks.h"
 #include "mem.h"
 #include "itemicons.h"
+#include "content_ids.h"
 #include "modtextures.h"
 
 #define NAME_LEN 48
-#define MAX_ICONS 640
+#define MAX_ICONS 6144
 #define ICON_BYTES (16 * 16 * 4)
 
 typedef struct { int row, col; } Cell;
-#define GRID_ROWS 68
-static int expanded = 0;   /* both atlases have 68 rows (patches applied) */
-static int gridRows(int t) { return expanded ? GRID_ROWS : (t == 0 ? 34 : 17); }
-static int freeCount(int t) { return t == 0 ? (expanded ? 2 + 34 * 16 : 2) : (expanded ? 6 + 51 * 16 : 6); }
+/* During startup reserve addresses on the larger grid. Once the final
+ * contributors have registered, refit before the first texture upload. */
+#define MAX_COLS 64
+static int gridWidth = MAX_COLS;
+#define FULL_ROWS 128
+#define SMALL_ROWS 64
+static int gridHeight = FULL_ROWS;
+static int expanded = 0;
+static int gridRows(int t) { return expanded ? gridHeight : (t == 0 ? 34 : 17); }
+static int gridCols(void) { return expanded ? gridWidth : 16; }
+static int freeCount(int t) { return t == 0 ? 2 + (gridRows(0) - 34) * gridWidth : 6 + (gridRows(1) - 17) * gridWidth; }
 static Cell freeCell(int t, int k)
 {
     static const Cell blocks[2] = {{30, 1}, {32, 14}};
@@ -54,12 +62,12 @@ static Cell freeCell(int t, int k)
         if (k < 2)
             return blocks[k];
         k -= 2;
-        return (Cell){34 + k / 16, k % 16};   /* new rows 34..67 */
+        return (Cell){34 + k / gridWidth, k % gridWidth};   /* new rows 34..127 */
     }
     if (k < 6)
         return (Cell){16, 1 + k};
     k -= 6;
-    return (Cell){17 + k / 16, k % 16};       /* new rows 17..67 */
+    return (Cell){17 + k / gridWidth, k % gridWidth};       /* new rows 17..127 */
 }
 
 /* A plant's top edge can pick up the last pixels of the picture above it, seen as thin lines in the air.
@@ -72,15 +80,27 @@ static int clearTop(const uint8_t *rgba)
             return 1;
     return 0;
 }
-static Cell clearCell(int k) { return (Cell){GRID_ROWS - 1 - 2 * (k / 16), k % 16}; }
+static Cell clearCell(int k) { return (Cell){gridHeight - 1 - 2 * (k / gridWidth), k % gridWidth}; }
 /* The first row the clear pictures keep for themselves, with `count` of them. */
-static int clearFrom(int count) { return count ? GRID_ROWS - 2 - 2 * ((count - 1) / 16) : GRID_ROWS; }
+static int clearFrom(int count) { return count ? gridHeight - 2 - 2 * ((count - 1) / gridWidth) : gridHeight; }
 
+#define NAME_BUCKETS 8192
+#define PAGE_WORDS 2048
+typedef struct NamePage {
+    struct NamePage *previous;
+    int used, fromGame;
+    uint16_t words[PAGE_WORDS];
+} NamePage;
+static NamePage *names;
+/* 1-based links keep the empty hash table in zero-initialised storage. */
+static uint16_t nameHeads[NAME_BUCKETS];
 typedef struct {
-    uint16_t name[NAME_LEN];
+    const uint16_t *name;
     const uint8_t *rgba;
+    const uint8_t *palette;   /* optional. rgba then holds 256 indices */
     uint8_t *owned;   /* legacy API copies, released with the ZeroM heap */
-    int type;   /* 0 blocks, 1 items */
+    uint16_t next;
+    uint8_t type;   /* 0 blocks, 1 items */
     Cell cell;
 } ModIcon;
 
@@ -104,9 +124,68 @@ static int sameName(const uint16_t *a, const uint16_t *b)
     return k < NAME_LEN && a[k] == b[k];
 }
 
+/* The caller's UTF-16 buffer may live on the stack. Copy just the used
+ * words. A full sheet of short identifiers uses only a few 4 KiB pages. */
+static int prepareName(int words)
+{
+    if (names && PAGE_WORDS - names->used >= words) return 1;
+    NamePage *p = (NamePage *)game_malloc(sizeof(NamePage));
+    int fromGame = p != NULL;
+    if (!p) p = (NamePage *)malloc(sizeof(NamePage));
+    if (!p) return 0;
+    p->fromGame = fromGame;
+    p->used = 0;
+    p->previous = names;
+    names = p;
+    return 1;
+}
+static void releaseNames(void)
+{
+    while (names) {
+        NamePage *p = names;
+        names = p->previous;
+        if (p->fromGame) game_free(p);
+        else free(p);
+    }
+}
+
+/* Each transparent row gets an empty neighbour. Check both sheets with
+ * their real reservations before choosing the smallest shared layout. */
+static int fitsGrid(int cols, int rows)
+{
+    const int opaque = rows - 34 - 2 * ((clearCells + cols - 1) / cols);
+    return opaque >= 0 && usedCells[0] <= 2 + opaque * cols &&
+           usedCells[1] <= 6 + (rows - 17) * cols;
+}
+
+/* Called once after registration, before any UVs exist. Reassign by type
+ * in insertion order, keeping the vanilla gaps and plant guards. */
+static int fitGrid(void)
+{
+    if (!expanded || gridWidth != MAX_COLS || gridHeight != FULL_ROWS) return 0;
+    static const struct { int cols, rows; } choices[] = {
+        {16, SMALL_ROWS}, {16, FULL_ROWS}, {32, FULL_ROWS}
+    };
+    const int from = clearFrom(clearCells);
+    for (unsigned j = 0; j < sizeof choices / sizeof choices[0]; ++j) {
+        if (!fitsGrid(choices[j].cols, choices[j].rows)) continue;
+        gridWidth = choices[j].cols;
+        gridHeight = choices[j].rows;
+        int next[2] = {0, 0}, clear = 0;
+        for (int i = 0; i < iconCount; ++i) {
+            ModIcon *icon = &icons[i];
+            int t = icon->type;
+            if (!t && icon->cell.row >= from) icon->cell = clearCell(clear++);
+            else icon->cell = freeCell(t, next[t]++);
+        }
+        return 1;
+    }
+    return 0;
+}
+
 /* The loader removes the atlas hooks before unloading the mods. Static art
  * can stay in the module. API v4/v5 still copy their callers' buffers. */
-static int setPixels(ModIcon *icon, const uint8_t *rgba, int borrow)
+static int setPixels(ModIcon *icon, const uint8_t *rgba, int borrow, const uint8_t *palette)
 {
     if (borrow) {
         icon->rgba = rgba;
@@ -116,20 +195,47 @@ static int setPixels(ModIcon *icon, const uint8_t *rgba, int borrow)
         memcpy(icon->owned, rgba, ICON_BYTES);
         icon->rgba = icon->owned;
     }
+    icon->palette = palette;
     return 1;
 }
 
-static int registerIcon(const uint16_t *name, const uint8_t *rgba, int atlasType, int borrow)
+static const uint8_t *pixelAt(const ModIcon *icon, int n)
+{
+    return icon->palette ? &icon->palette[4*icon->rgba[n]] : &icon->rgba[4*n];
+}
+
+int contentIconRoom(int type)
+{
+    if (type == -1) return MAX_ICONS - iconCount;
+    if ((unsigned)type > 1) return 0;
+    int left = freeCount(type) - usedCells[type];
+    if (!type && expanded) left -= gridWidth * (gridHeight - clearFrom(clearCells));
+    const int room = MAX_ICONS - iconCount;
+    return left < 0 ? 0 : (room < left ? room : left);
+}
+
+static int registerIcon(const uint16_t *name, const uint8_t *rgba, int atlasType, int borrow,
+                        const uint8_t *palette)
 {
     if (!name || !rgba || (atlasType != 0 && atlasType != 1))
         return -1;
-    for (int i = 0; i < iconCount; i++)   /* same name again: update the pixels */
+    uint32_t hash = 2166136261u;
+    int words = 0;
+    while (words < NAME_LEN && name[words])
+        hash = (hash ^ name[words++]) * 16777619u;
+    if (!words || words == NAME_LEN) return -1;
+    ++words;  /* include terminator */
+    unsigned bucket = hash & (NAME_BUCKETS - 1);
+    for (unsigned link = nameHeads[bucket]; link; link = icons[link - 1].next) {
+        int i = (int)link - 1;
         if (sameName(icons[i].name, name))
-            return setPixels(&icons[i], rgba, borrow) ? i : -1;
-    const int clear = atlasType == 0 && expanded && clearTop(rgba);
+            return setPixels(&icons[i], rgba, borrow, palette) ? i : -1;
+    }
+    const int clear = atlasType == 0 && expanded && !palette && clearTop(rgba);
     int room = usedCells[atlasType] < freeCount(atlasType);
     if (clear)
-        room = !usedCells[0] || clearFrom(clearCells + 1) > freeCell(0, usedCells[0] - 1).row;
+        room = clearFrom(clearCells + 1) >= 34 &&
+               (!usedCells[0] || clearFrom(clearCells + 1) > freeCell(0, usedCells[0] - 1).row);
     else if (atlasType == 0 && room)
         room = freeCell(0, usedCells[0]).row < clearFrom(clearCells);
     if (iconCount >= MAX_ICONS || !room) {
@@ -137,28 +243,37 @@ static int registerIcon(const uint16_t *name, const uint8_t *rgba, int atlasType
         return -1;
     }
     ModIcon *ic = &icons[iconCount];
-    int n = 0;
-    while (n < NAME_LEN - 1 && name[n]) {
-        ic->name[n] = name[n];
-        n++;
-    }
-    ic->name[n] = 0;
-    if (!setPixels(ic, rgba, borrow)) return -1;
+    if (!prepareName(words) || !setPixels(ic, rgba, borrow, palette)) return -1;
+    ic->name = &names->words[names->used];
+    memcpy(&names->words[names->used], name, words * sizeof(uint16_t));
+    names->used += words;
+    ic->next = nameHeads[bucket];
+    nameHeads[bucket] = (uint16_t)(iconCount + 1);
     ic->type = atlasType;
     ic->cell = clear ? clearCell(clearCells++) : freeCell(atlasType, usedCells[atlasType]++);
-    logInfo("item icon %d registered: %s atlas row %d col %d", iconCount, atlasType ? "items" : "blocks",
-            ic->cell.row, ic->cell.col);
+    // At this point coordinates are provisional. Report final atlas totals
+    // once when stitched, instead of logging thousands of stale positions.
     return iconCount++;
+}
+
+/* Indices already live in the resident pack. Avoid 1 KiB of extra loader
+ * heap per icon. Only texture stitch and resource pack changes read them. */
+int contentIndexedIcon(const uint16_t *name, const uint8_t *pixels, const uint8_t *colours, int type)
+{
+    if (!pixels || !colours || (unsigned)type > 1) return -1;
+    for (int k = 0; k < 256; ++k)
+        if (pixels[k] >= 16 || (!type && colours[4*pixels[k]+3] != 255)) return -1;
+    return registerIcon(name, pixels, type, 1, colours);
 }
 
 int registerStaticIcon(const uint16_t *name, const uint8_t *rgba, int atlasType)
 {
-    return registerIcon(name, rgba, atlasType, 1);
+    return registerIcon(name, rgba, atlasType, 1, NULL);
 }
 
 int registerItemIconEx(const uint16_t *name, const uint8_t *rgba, int atlasType)
 {
-    return registerIcon(name, rgba, atlasType, 0);
+    return registerIcon(name, rgba, atlasType, 0, NULL);
 }
 
 int registerItemIcon(const uint16_t *name, const uint8_t *rgba) { return registerItemIconEx(name, rgba, 1); }
@@ -174,6 +289,7 @@ static void *spritesAddedTo[4];
 tai_hook_ref_t *loaduvs_ref;
 void loaduvs_hook(void *atlas)
 {
+    itemicons_seal(0);
     TAI_NEXT(loaduvs_hook, *loaduvs_ref, atlas);
     int t = atlasType(atlas);
     if (t < 0 || !iconCount || !atlasAddIcon || !wstrCtor)
@@ -205,6 +321,7 @@ static void *volatile stitchingAtlas = NULL;
 tai_hook_ref_t *stitch_ref;
 void stitch_hook(void *atlas)
 {
+    itemicons_seal(0);
     void *prev = stitchingAtlas;
     stitchingAtlas = atlasType(atlas) >= 0 ? atlas : NULL;
     TAI_NEXT(stitch_hook, *stitch_ref, atlas);
@@ -225,11 +342,11 @@ void transfer_hook(void *tex, void *image)
     int w = FIELD(int, tex, 0x0C), h = FIELD(int, tex, 0x10), bgra = FIELD(int, tex, 0x18) == 1;
     void *bb = FIELD(void *, tex, 0x58);
     uint8_t *px = bb ? FIELD(uint8_t *, bb, 0x18) : NULL;
-    if (t < 0 || !px || w < 16 || h < gridRows(t))
+    if (t < 0 || !px || w < 16 || w > 4096 || w % gridCols() || h != (w / gridCols()) * gridRows(t))
         return;
     int copied = workshopCaptureAtlas(t, px, w, h, gridRows(t), bgra);
     logInfo("Workshop: sampled %d %s for recipes", copied, t ? "items" : "blocks");
-    int cw = w / 16, ch = h / gridRows(t);   /* 16 px cells in the default pack; bigger in HD packs */
+    int cw = w / gridCols(), ch = h / gridRows(t);   /* 16 px cells in the default pack; bigger in HD packs */
     int written = 0;
     for (int i = 0; i < iconCount; i++) {
         if (icons[i].type != t)
@@ -237,7 +354,7 @@ void transfer_hook(void *tex, void *image)
         int x0 = icons[i].cell.col * cw, y0 = icons[i].cell.row * ch;
         for (int y = 0; y < ch; y++)
             for (int x = 0; x < cw; x++) {
-                const uint8_t *s = &icons[i].rgba[((y * 16 / ch) * 16 + (x * 16 / cw)) * 4];
+                const uint8_t *s = pixelAt(&icons[i], (y * 16 / ch) * 16 + (x * 16 / cw));
                 uint8_t *d = &px[((y0 + y) * w + x0 + x) * 4];
                 d[0] = bgra ? s[2] : s[0];
                 d[1] = s[1];
@@ -259,31 +376,43 @@ static void (*gameFree)(void *) = NULL;
 void *game_malloc(unsigned size) { return expanded && gameMalloc && gameFree ? gameMalloc(size) : NULL; }
 void game_free(void *p) { gameFree(p); }
 
-/* atlas image (w x 17 cells items, w x 34 cells blocks) -> w x 68 cells, new rows transparent */
+/* atlas image (w x 17 cells items, w x 34 cells blocks) -> selected grid, new rows transparent */
 static void expandImage(void *img, int t)
 {
     int w = FIELD(int, img, 0x28), h = FIELD(int, img, 0x2C);
     int rows = t == 0 ? 34 : 17;
-    if (w < 16 || h * 16 != w * rows)   /* not this atlas in its vanilla size */
+    if (w < 16 || w > 4096 || w % 16 || h != (w / 16) * rows)   /* not this atlas in its vanilla size */
         return;
-    int f = GRID_ROWS / rows;
+    /* Scale once, before reducing each mip. Neither grid is a multiple of 17. */
+    const unsigned int width = (unsigned int)(w / 16) * gridWidth;
+    if (width > 4096 || (unsigned int)(w / 16) * gridHeight > 4096) return;
+    const unsigned int height = (unsigned int)(w / 16) * gridHeight;
     int **data = (int **)img;
+    int *next[10] = {0};
     for (int lvl = 0; lvl < 10; lvl++) {
-        if (!data[lvl])
-            continue;
-        unsigned int lw = (unsigned int)(w >> lvl), oldH = (unsigned int)(h >> lvl), newH = (unsigned int)((f * h) >> lvl);
-        int *n = gameMalloc(lw * newH * 4);
+        if (!data[lvl]) continue;
+        unsigned int lw = (unsigned int)(w >> lvl), oldH = (unsigned int)(h >> lvl), newH = height >> lvl;
+        const unsigned int stride = width >> lvl;
+        if (!lw || !oldH || !stride || !newH) continue;
+        int *n = (int *)gameMalloc(stride * newH * 4);
         if (!n) {
             logInfo("atlas expansion: out of memory (level %d)", lvl);
-            return;   /* the levels done so far still match the old height: */
+            for (int i = 0; i < lvl; ++i) if (next[i]) gameFree(next[i]);
+            return;
         }
-        memcpy(n, data[lvl], lw * oldH * 4);
-        memset(n + lw * oldH, 0, lw * (newH - oldH) * 4);
-        gameFree(data[lvl]);
-        data[lvl] = n;
+        memset(n,0,stride * newH * 4);
+        for (unsigned row = 0; row < oldH; ++row)
+            memcpy(n + row * stride, data[lvl] + row * lw, lw * 4);
+        next[lvl] = n;
     }
-    FIELD(int, img, 0x2C) = f * h;
-    logInfo("%s atlas image %dx%d -> %dx%d", t ? "items" : "blocks", w, h, w, f * h);
+    for (int lvl = 0; lvl < 10; ++lvl) {
+        if (!next[lvl]) continue;
+        gameFree(data[lvl]);
+        data[lvl] = next[lvl];
+    }
+    FIELD(int, img, 0x28) = (int)width;
+    FIELD(int, img, 0x2C) = (int)height;
+    logInfo("%s atlas image %dx%d -> %dx%d", t ? "items" : "blocks", w, h, (int)width, (int)height);
 }
 
 /* The atlas image can come with ready-made mipmap levels ("...MipMapLevelN" files, BufferedImage
@@ -293,12 +422,12 @@ static void expandImage(void *img, int t)
 static void writeIconsToImage(void *img, int t)
 {
     int w = FIELD(int, img, 0x28), h = FIELD(int, img, 0x2C);
-    if (w < 16 || h * 16 != w * gridRows(t))   /* not this atlas (square cells) */
+    if (w < gridCols() || w % gridCols() || h * gridCols() != w * gridRows(t))   /* not this atlas (square cells) */
         return;
     int **data = (int **)img;
     int levels = 0;
     for (int lvl = 0; lvl < 10; lvl++) {
-        int lw = w >> lvl, cs = lw / 16;   /* cell size at this level */
+        int lw = w >> lvl, cs = lw / gridCols();   /* cell size at this level */
         if (!data[lvl] || cs < 1)
             continue;
         for (int i = 0; i < iconCount; i++) {
@@ -314,7 +443,7 @@ static void writeIconsToImage(void *img, int t)
                     unsigned r = 0, g = 0, b = 0, a = 0, n = 0;
                     for (int sy = sy0; sy < sy1; sy++)
                         for (int sx = sx0; sx < sx1; sx++) {
-                            const uint8_t *p = &icons[i].rgba[(sy * 16 + sx) * 4];
+                            const uint8_t *p = pixelAt(&icons[i], sy * 16 + sx);
                             r += p[0] * p[3];
                             g += p[1] * p[3];
                             b += p[2] * p[3];
@@ -364,81 +493,127 @@ void *dlcgetimage_hook(void *pack, void *name, int a, int b, void *drive, void *
     return img;
 }
 
-/* The sprite constructor divides 1/16 by this constant for its V edge inset (+0x78).
- * Doubling it to 1088 halves the guard and lets the previous row show through the
- * transparent tops of torches and flowers. Verify movt r0,#0x4408 (544.0f) without
- * writing to it. The renderer's display lists below still need the real 1088 height. */
+/* V endpoints use a 544 sprite inset denominator (0.235 texel).
+ * Display-list heights must still match the whole image. */
 #define V_INSET_MOVT {0xC4, 0xF2, 0x08, 0x40}
-#define KEEP_V_INSET(at) {(at), 4, V_INSET_MOVT, V_INSET_MOVT}
-static const struct { uint32_t off; uint8_t len, expect[4], with[4]; } gridPatches[] = {
+#define SPRITE_V_INSET(at) {(at), 4, 0, V_INSET_MOVT, V_INSET_MOVT, V_INSET_MOVT}
+/* T32 MOVW/MOVT r0, #immediate encoded in little-endian halfwords. */
+#define IMM(op,x) { (op) | (((x) >> 12) & 15), 0xF2 | (((x) >> 9) & 4), (x) & 255, ((x) >> 4) & 0x70 }
+/* Halve height and double reciprocal measurements. These normal positive
+ * binary32 constants have an unchanged mantissa, including the low word. */
+#define SMALL_HI(y) ((y) == 0x4500 ? (y) - 0x80 : (y) + 0x80)
+#define HIGH(at,x,y) { (at), 4, 0, IMM(0xC0,x), IMM(0xC0,y), IMM(0xC0,SMALL_HI(y)) }
+#define PAIR(at,d,x,y) { (at)-(d), 4, 0, IMM(0x40,x), IMM(0x40,y), IMM(0x40,y) }, HIGH(at,(x)>>16,(y)>>16)
+#define LIST(off) (OFF_ITEMRENDERER_BUILDLISTS + (off))
+/* The column pitch is 1/16, 1/32 or 1/64. Keep the 1/16 *geometry* step of the extruded
+ * item lists. Only the sampling step and the two texel centres change. */
+#define UPATCH(at,old,mid,wide,rd) { (at), 4, 1, {0x5f,0xf0,old,rd}, {0x5f,0xf0,wide,rd}, {0x5f,0xf0,mid,rd} }
+#define UCELL(at,rd) UPATCH(at,0x76,0x74,0x72,rd)
+#define UWIDE(at) UPATCH(at,0x87,0x88,0x89,0x40)
+#define UTEXEL(at,rd) UPATCH(at,0x6e,0x6c,0x6a,rd)
+#define UHALF(at) UPATCH(at,0x6c,0x6a,0x68,0x50)
+#define U15(at) { (at), 4, 1, IMM(0xC0,0x3d70), IMM(0xC0,0x3c70), IMM(0xC0,0x3cf0) }
+static const struct { uint32_t off; uint8_t len, horizontal, expect[4], with[4], small[4]; } gridPatches[] = {
+    UCELL(OFF_TEXTUREATLAS_ADDICON + 0x68,0x50),
+    UWIDE(OFF_TEXTUREATLAS_ADDICON + 0x80),
+    UCELL(OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x6C,0x50),
+    UWIDE(OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x84),
+    UCELL(OFF_TEXTUREATLAS_ADDICONSIZE + 0x72,0x50),
+    UWIDE(OFF_TEXTUREATLAS_ADDICONSIZE + 0x86),
+    UTEXEL(LIST(0x1D2),0x50), UHALF(LIST(0x1DE)),
+    UTEXEL(LIST(0xAB6),0x50), UHALF(LIST(0xAC2)),
+    UCELL(LIST(0x990),0x50), UCELL(LIST(0xA02),0x51),
+    UCELL(LIST(0xE3C),0x51), UCELL(LIST(0xE86),0x50),
+    UCELL(LIST(0xEB6),0x50), UCELL(LIST(0xF28),0x51),
+    UCELL(LIST(0xF60),0x51), UCELL(LIST(0xF86),0x51),
+    U15(LIST(0xF9E)), U15(LIST(0xFBE)),
+    UTEXEL(LIST(0x1032),0x51), UTEXEL(LIST(0x1058),0x51),
+    UCELL(LIST(0x10B2),0x51), UCELL(LIST(0x10D8),0x51),
+    UCELL(LIST(0x114C),0x51), UCELL(LIST(0x1172),0x51),
     /* the 'cbz single' in each addIcon variant -> NOP: all icons use the blocks grid constants */
-    {OFF_TEXTUREATLAS_ADDICON + 0x2A, 2, {0x51, 0xB1}, {0x00, 0xBF}},
-    {OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x30, 2, {0x50, 0xB1}, {0x00, 0xBF}},
-    {OFF_TEXTUREATLAS_ADDICONSIZE + 0x34, 2, {0x50, 0xB1}, {0x00, 0xBF}},
-    /* row constants -> 68-row grid (generated from the eboot; addIcon*: blocks branch; buildItemDisplayLists:
-     * +0x190.. items 3D lists, +0x9D4 items GUI quad, +0xA74.. blocks 3D lists, +0xE30.. block cube v) */
-    {OFF_TEXTUREATLAS_ADDICON + 0x30, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    KEEP_V_INSET(OFF_TEXTUREATLAS_ADDICON + 0x3A),
-    {OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x36, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    KEEP_V_INSET(OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x40),
-    {OFF_TEXTUREATLAS_ADDICONSIZE + 0x3A, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    KEEP_V_INSET(OFF_TEXTUREATLAS_ADDICONSIZE + 0x44),
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x190, 4, {0xC4, 0xF2, 0x88, 0x30}, {0xC4, 0xF2, 0x88, 0x40}},   /* movt r0,#0x4388 -> #0x4488 (1088) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x1A4, 4, {0xC3, 0xF6, 0xF0, 0x20}, {0xC3, 0xF6, 0xF0, 0x10}},   /* movt r0,#0x3AF0 -> #0x39F0 (0.0004595588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x9D4, 4, {0xC3, 0xF6, 0x70, 0x50}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3D70 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x9F6, 4, {0xC3, 0xF6, 0x70, 0x50}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3D70 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0xA74, 4, {0xC4, 0xF2, 0x08, 0x40}, {0xC4, 0xF2, 0x88, 0x40}},   /* movt r0,#0x4408 -> #0x4488 (1088) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0xA88, 4, {0xC3, 0xF6, 0x70, 0x20}, {0xC3, 0xF6, 0xF0, 0x10}},   /* movt r0,#0x3A70 -> #0x39F0 (0.0004595588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0xE30, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0xE56, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0xEFA, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0xF1C, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0xF54, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0xF7A, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x1026, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x104C, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x10A6, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x10CC, 4, {0xC3, 0xF6, 0xF0, 0x40}, {0xC3, 0xF6, 0x70, 0x40}},   /* movt r0,#0x3CF0 -> #0x3C70 (0.01470588) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x1084, 4, {0xC3, 0xF6, 0xE1, 0x40}, {0xC3, 0xF6, 0x61, 0x40}},   /* movt r0,#0x3CE1 -> #0x3C61 (0.01378676) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x10F2, 4, {0xC3, 0xF6, 0xE1, 0x40}, {0xC3, 0xF6, 0x61, 0x40}},   /* movt r0,#0x3CE1 -> #0x3C61 (0.01378676) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x1140, 4, {0xC3, 0xF6, 0xF0, 0x20}, {0xC3, 0xF6, 0x70, 0x20}},   /* movt r0,#0x3AF0 -> #0x3A70 (0.0009191176) */
-    {OFF_ITEMRENDERER_BUILDLISTS + 0x1166, 4, {0xC3, 0xF6, 0xF0, 0x20}, {0xC3, 0xF6, 0x70, 0x20}},   /* movt r0,#0x3AF0 -> #0x3A70 (0.0009191176) */
+    {OFF_TEXTUREATLAS_ADDICON + 0x2A, 2, 0, {0x51, 0xB1}, {0x00, 0xBF}, {0x00, 0xBF}},
+    {OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x30, 2, 0, {0x50, 0xB1}, {0x00, 0xBF}, {0x00, 0xBF}},
+    {OFF_TEXTUREATLAS_ADDICONSIZE + 0x34, 2, 0, {0x50, 0xB1}, {0x00, 0xBF}, {0x00, 0xBF}},
+    /* Exact binary32 constants. Only change the two instructions which
+     * load r0. On the GUI path unrelated code separates them by 8 bytes.
+     * +190 items, +9D4 inventory quad, +A74 blocks, +E30 block cube. */
+    PAIR(OFF_TEXTUREATLAS_ADDICON + 0x30, 4, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    SPRITE_V_INSET(OFF_TEXTUREATLAS_ADDICON + 0x3A),
+    PAIR(OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x36, 4, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    SPRITE_V_INSET(OFF_TEXTUREATLAS_ADDICONWITHNAME + 0x40),
+    PAIR(OFF_TEXTUREATLAS_ADDICONSIZE + 0x3A, 4, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    SPRITE_V_INSET(OFF_TEXTUREATLAS_ADDICONSIZE + 0x44),
+    HIGH(LIST(0x190), 0x4388, 0x4500),   /* height = 2048 */
+    PAIR(LIST(0x1A4), 4, 0x3AF0F0F1u, 0x39800000u),  /* half texel */
+    PAIR(LIST(0x9D4), 12, 0x3D70F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0x9F6), 12, 0x3D70F0F1u, 0x3C000000u),  /* cell */
+    HIGH(LIST(0xA74), 0x4408, 0x4500),   /* height = 2048 */
+    PAIR(LIST(0xA88), 4, 0x3A70F0F1u, 0x39800000u),  /* half texel */
+    PAIR(LIST(0xE30), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0xE56), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0xEFA), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0xF1C), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0xF54), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0xF7A), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0x1026), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0x104C), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0x10A6), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0x10CC), 12, 0x3CF0F0F1u, 0x3C000000u),  /* cell */
+    PAIR(LIST(0x1084), 12, 0x3CE1E1E2u, 0x3BF00000u),  /* 15 texels */
+    PAIR(LIST(0x10F2), 12, 0x3CE1E1E2u, 0x3BF00000u),  /* 15 texels */
+    PAIR(LIST(0x1140), 12, 0x3AF0F0F1u, 0x3A000000u),  /* texel */
+    PAIR(LIST(0x1166), 12, 0x3AF0F0F1u, 0x3A000000u),  /* texel */
 };
-#undef KEEP_V_INSET
+#undef U15
+#undef UHALF
+#undef UTEXEL
+#undef UWIDE
+#undef UCELL
+#undef UPATCH
+#undef SPRITE_V_INSET
 #undef V_INSET_MOVT
+#undef LIST
+#undef PAIR
+#undef HIGH
+#undef SMALL_HI
+#undef IMM
 #define NPATCH (sizeof(gridPatches) / sizeof(gridPatches[0]))
+
+static const uint8_t *gridBytes(unsigned i)
+{
+    if (gridPatches[i].horizontal) {
+        if (gridWidth == 16) return gridPatches[i].expect;
+        return gridWidth == 32 ? gridPatches[i].small : gridPatches[i].with;
+    }
+    return gridHeight == SMALL_ROWS ? gridPatches[i].small : gridPatches[i].with;
+}
 static SceUID patchUids[NPATCH];
 
-static void expandAtlas(void)
+static int gridPending;
+
+static int supportsGrid(void)
 {
-    uint8_t *code[NPATCH];
-    for (unsigned i = 0; i < NPATCH; i++)
-        patchUids[i] = -1;
     for (unsigned i = 0; i < NPATCH; i++) {
-        if (module_get_offset(info.modid, 0, gridPatches[i].off, &code[i]) < 0 ||
-            memcmp(code[i], gridPatches[i].expect, gridPatches[i].len) != 0) {
+        uint8_t *code;
+        if (module_get_offset(info.modid, 0, gridPatches[i].off, &code) < 0 ||
+            memcmp(code, gridPatches[i].expect, gridPatches[i].len) != 0) {
             logInfo("atlas expansion: unexpected code at %06X, not patching", (unsigned)gridPatches[i].off);
-            return;
+            return 0;
         }
     }
-    for (unsigned i = 0; i < NPATCH; i++) {
-        if (memcmp(gridPatches[i].expect, gridPatches[i].with, gridPatches[i].len) == 0)
-            continue;  /* signature check only, no taiHEN slot to release */
-        patchUids[i] = taiInjectData(info.modid, 0, gridPatches[i].off, gridPatches[i].with, gridPatches[i].len);
-        if (patchUids[i] < 0) {
-            logInfo("atlas expansion: inject failed %08X", (unsigned)patchUids[i]);
-            itemicons_unhook();
-            return;
-        }
-    }
-    module_get_offset(info.modid, 0, GAME_MALLOC_STUB, &gameMalloc);
-    module_get_offset(info.modid, 0, GAME_FREE_STUB, &gameFree);
-    expanded = 1;
-    logInfo("atlas expansion active (16 x %d grid): %d free item cells, %d free blocks cells", GRID_ROWS,
-            freeCount(1), freeCount(0));
+    return 1;
 }
 
-void itemicons_unhook(void)
+static void prepareAtlas(void)
+{
+    for (unsigned i = 0; i < NPATCH; i++) patchUids[i] = -1;
+    if (!supportsGrid() ||
+        module_get_offset(info.modid, 0, GAME_MALLOC_STUB, &gameMalloc) < 0 ||
+        module_get_offset(info.modid, 0, GAME_FREE_STUB, &gameFree) < 0) return;
+    expanded = gridPending = 1;
+}
+
+static void restoreGrid(void)
 {
     for (unsigned i = 0; i < NPATCH; i++)
         if (patchUids[i] >= 0) {
@@ -447,9 +622,45 @@ void itemicons_unhook(void)
         }
 }
 
+/* Game startup and the first stitch both run on the main thread. A
+ * stitch before the final item callback conservatively takes both full
+ * sheets. Recheck all sites now that other mods have installed hooks. */
+void itemicons_seal(int registered)
+{
+    if (!gridPending) return;
+    gridPending = 0;
+    if (!supportsGrid()) goto failed;
+    if (registered) fitGrid();
+    for (unsigned i = 0; i < NPATCH; i++) {
+        const uint8_t *bytes = gridBytes(i);
+        if (!memcmp(gridPatches[i].expect, bytes, gridPatches[i].len)) continue;
+        patchUids[i] = taiInjectData(info.modid, 0, gridPatches[i].off, bytes, gridPatches[i].len);
+        if (patchUids[i] < 0) {
+            logInfo("atlas expansion: inject failed %08X", (unsigned)patchUids[i]);
+            goto failed;
+        }
+    }
+    logInfo("atlas expansion active (%d x %d grid): %d free item cells, %d free blocks cells",
+            gridWidth, gridHeight, contentIconRoom(1), contentIconRoom(0));
+    return;
+failed:
+    restoreGrid();
+    expanded = 0;
+    /* Never write expanded coordinates into vanilla image buffers. */
+    iconCount = usedCells[0] = usedCells[1] = clearCells = 0;
+    memset(nameHeads, 0, sizeof nameHeads);
+    logInfo("atlas expansion cancelled, restored original dimensions");
+}
+
+void itemicons_unhook(void)
+{
+    restoreGrid();
+    releaseNames();
+}
+
 void itemicons_hooks(void)
 {
-    expandAtlas();
+    prepareAtlas();
     /* (also serve mods' images, modtextures.c) */
     getimage_ref = add_taiHookFunctionOffset(OFF_TEXTUREPACK_GETIMAGE, getimage_hook);
     dlcgetimage_ref = add_taiHookFunctionOffset(OFF_DLCTEXTUREPACK_GETIMAGE, dlcgetimage_hook);

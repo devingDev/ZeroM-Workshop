@@ -25,6 +25,9 @@ def loader_tables():
         section(strings, '#define MAX_STRINGS', '/* mod API v6:'),
         section(icons, '#define NAME_LEN', 'typedef struct { uint32_t raw'),
         section(icons, 'static int sameName(', 'static int atlasType('),
+        # Use native pointer widths for the fixture's image, leaving the algorithm intact.
+        section(icons, 'static void expandImage(', '/* The atlas image can come')
+            .replace('img, 0x28', 'img, width').replace('img, 0x2C', 'img, height'),
         section(icons, '#define V_INSET_MOVT', 'static SceUID patchUids'),
         section(images, '#define MAX_IMAGES', '/* Game image allocation'),
         section(images, 'int registerImage(', '/* called by the getImageResource'),

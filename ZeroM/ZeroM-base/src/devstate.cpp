@@ -21,7 +21,7 @@ extern "C" {
 #include <string.h>
 #include <stdarg.h>
 #include "devstate.h"
-extern SceClibMspace mspace;             /* mem.c, independent of the game heap */
+extern SceClibMspace mspace;             /* mem.c, private loader arena */
 }
 #include "devprofile.h"
 #include "devtarget.h"
@@ -229,8 +229,13 @@ extern "C" int devstate_container(void)
     return devstate_in_world() ? layers.container(nowUs()) : 0;
 }
 // One copy of the name tables serves the HUD and mod panels on all threads.
+extern "C" const char *packBlockLabel(int code);
 extern "C" const char *zerom_block_name(int code)
 {
+    if (code >= 261 * 16) {
+        const char *custom = packBlockLabel(code);
+        if (custom) return custom;
+    }
     return blockLabel(code);
 }
 
@@ -250,7 +255,7 @@ extern "C" void devstate_on_boss_bars(int count)
 
 extern "C" const char *target_label(void)
 {
-    return blockLabel(devtarget::labelCode(__atomic_load_n(&target, __ATOMIC_RELAXED)));
+    return zerom_block_name(devtarget::labelCode(__atomic_load_n(&target, __ATOMIC_RELAXED)));
 }
 
 // Server tick. Ask once for a new block, then twice a second. Looking at
@@ -440,7 +445,7 @@ extern "C" int devstate_snapshot(const char **text, int rawLayers)
         if (bars) len = appendf(buf, len, cap, "boss bars: %d\n", bars);
         int pick = __atomic_load_n(&target, __ATOMIC_RELAXED);
         int code = pick & 0xffff;
-        const char *label = blockLabel(devtarget::labelCode(pick));
+        const char *label = zerom_block_name(devtarget::labelCode(pick));
         if (code > 0)
             len = appendf(buf, len, cap, "target: %d:%d %s\n", code >> 4, code & 15, label ? label : "(unlabelled)");
         else

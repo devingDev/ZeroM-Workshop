@@ -257,7 +257,7 @@ static void reset(int recipe, int times = 1)
         void *type = itemById(item.id);
         if (maxStackOf(type) == 1) {
             for (int n=0; n<times*list.count[row]; ++n)
-                inventory.items[35-row-n*RECIPE_KINDS] = sharedStack(type,1,workshopAux(&item));
+                inventory.items[35-row-n*list.size] = sharedStack(type,1,workshopAux(&item));
         } else inventory.items[35-row] = sharedStack(type,times*list.count[row],workshopAux(&item));
     }
     allocations = writes = 0;

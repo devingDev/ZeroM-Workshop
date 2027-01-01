@@ -6,14 +6,14 @@
 #include <vector>
 #include <cstring>
 
-static void checkItems(const std::vector<uint8_t> &bytes, int w, int bgra)
+static void checkItems(const std::vector<uint8_t> &bytes, int w, int bgra, int cols=16)
 {
     for (const auto &c : workshopCells) {
         if (c.top) continue;
         const uint32_t *pixels = workshopSprite(c.id);
         assert(pixels);
         for (int i = 0; i < 256; ++i) {
-            int scale = w / 256;
+            int scale = w / (16 * cols);
             int y = ((c.front / 16) * 16 + i / 16) * scale + scale / 2;
             int x = ((c.front % 16) * 16 + i % 16) * scale + scale / 2;
             const uint8_t *p = bytes.data() + (y * w + x) * 4;
@@ -104,7 +104,22 @@ int main(int argc, char **argv)
         assert(!workshopReadAtlas(0, bytes.data(), w, h, 3, bgra));
         assert(version == workshopAtlasRevision());
     }
+    for (int cols : {16,32,64}) for (int rows : {64,128}) for (int bgra : {0,1}) {
+        const int w=cols*16, h=rows*16;
+        std::vector<uint8_t> bytes(w*h*4);
+        for (size_t i=0;i<bytes.size();++i) bytes[i]=uint8_t(i*97+i/71);
+        assert(workshopReadAtlas(1,bytes.data(),w,h,rows,bgra)==42);
+        checkItems(bytes,w,bgra,cols);
+        assert(workshopReadAtlas(0,bytes.data(),w,h,rows,bgra)==17);
+        assert(!workshopReadAtlas(0,bytes.data(),w+1,h,rows,bgra));
+        assert(!workshopReadAtlas(0,bytes.data(),w,h-1,rows,bgra));
+        assert(!workshopReadAtlas(0,bytes.data(),w,0,rows,bgra));
+        assert(!workshopReadAtlas(0,bytes.data(),w,h,0,bgra));
+        assert(!workshopReadAtlas(0,bytes.data(),24*16,h,rows,bgra));
+        assert(!workshopReadAtlas(0,bytes.data(),w,1,rows,bgra));
+        assert(!workshopReadAtlas(0,bytes.data(),512,34*16,34,bgra));
+    }
     if (argc == 3) { live(argv[1],1); live(argv[2],0); }
-    std::printf("PASS  %u atlas uploads, 42 items and 15 blocks, RGBA/BGRA, 1x/2x/4x, %zu bytes\n",
+    std::printf("PASS  %u atlas uploads, 42 items and 17 blocks, RGBA/BGRA, 1x/2x/4x, %zu bytes\n",
                 workshopAtlasRevision(), sizeof workshopSprites);
 }

@@ -30,6 +30,7 @@
 #include "gamemod.h"
 #include "static_icons.h"
 #include "zerom_items.h"
+#include "zerom_workshop_keys.h"
 #include "container_slots.h"
 #include "pipez_api.h"
 #include "screen_machine.h"   // generated from ui/machine.json by dev.cmd (tools/fui_screen.py)
@@ -3382,6 +3383,7 @@ static void startFunction(ZeroMData *z)
     for (const ItemDef &d : ITEMS)
         addStaticIcon((const uint16_t *)d.reg, d.icon, 1);
     z->onUnload(entityUninstall, nullptr);   // before ZeroM releases the dynamic_cast hook
+    workshop_keys::mekanism(z);
     z->onItemsReady(onItemsReady, nullptr);
     z->onItemsReady(hooksTask, nullptr);
     z->onCreativeReady(onCreativeReady, nullptr);

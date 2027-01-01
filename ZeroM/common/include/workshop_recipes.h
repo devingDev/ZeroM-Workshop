@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "workshop_marks.h"
 
-#define WORKSHOP_RECIPES_SERVICE "workshop.recipes.v12"
+#define WORKSHOP_RECIPES_SERVICE "workshop.recipes.v13"
 
 // Optional service, owned by MekanismMod. One immutable
 // catalogue for the journal. Our own cards and items come first and fit in a
@@ -104,7 +104,7 @@ static inline int processCost(const WorkshopSupply *s, int batches)
     return s->batches ? (batches + s->batches - 1) / s->batches * s->amount : s->amount;
 }
 
-enum { RECIPE_KINDS = 5 };
+enum { RECIPE_KINDS = 9 };
 typedef struct RecipeList {
     int size;
     uint16_t item[RECIPE_KINDS];
@@ -129,15 +129,15 @@ static inline RecipeList recipeList(const WorkshopRecipe *card)
 }
 
 // Only input can request a craft. The display sees a single published
-// word: card + 1 (12 bits), an outcome (4) and two nine-cell supply masks.
-// List mode uses the top 48 bits for crafts available on that page.
+// word: card + 1 (14 bits), an outcome (4) and two nine-cell supply masks.
+// List mode uses the top 46 bits for crafts available on that page.
 enum BenchStatus {
     BENCH_NONE, BENCH_CHECK, BENCH_READY, BENCH_STORAGE, BENCH_MISSING, BENCH_MISSING_STORAGE,
     BENCH_FULL, BENCH_MADE, BENCH_PROTECTED, BENCH_GAME, BENCH_MENU, BENCH_RETRY, BENCH_ERROR,
     BENCH_LISTED, BENCH_LIST_STORAGE, BENCH_MADE_STORAGE
 };
 enum BenchAction { BENCH_PREVIEW, BENCH_CRAFT, BENCH_CLEAR, BENCH_INACTIVE, BENCH_LIST };
-enum { BENCH_GROUP_SLOTS = 48, BENCH_SUPPLY = 16 };
+enum { BENCH_GROUP_SLOTS = 46, BENCH_SUPPLY = 18 };
 typedef uint64_t BenchWord;
 typedef struct WorkshopBench {
     void (*request)(int recipe, enum BenchAction action);
@@ -188,11 +188,11 @@ static inline int loadCount(uint32_t w, int side) { return (w >> (side ? 25 : 10
 
 static inline BenchWord benchResult(int recipe, enum BenchStatus state)
 {
-    return (unsigned)(recipe + 1) | ((unsigned)state << 12);
+    return (unsigned)(recipe + 1) | ((unsigned)state << 14);
 }
 static inline enum BenchStatus benchStatus(BenchWord word, int recipe)
 {
-    return (word & 4095) == (unsigned)(recipe + 1) ? (enum BenchStatus)((word >> 12) & 15) : BENCH_NONE;
+    return (word & 16383) == (unsigned)(recipe + 1) ? (enum BenchStatus)((word >> 14) & 15) : BENCH_NONE;
 }
 static inline int benchReady(enum BenchStatus state)
 {

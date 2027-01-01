@@ -99,7 +99,9 @@ static void recipeCatalogue(const WorkshopRecipes *data, BookCursor cursor, int 
         bookCenter(239,6,offers ? WB_GREEN : WB_DIM,text);
     } else if (status == BENCH_MENU || status == BENCH_GAME || status == BENCH_RETRY)
         bookCenter(239,6,WB_GOLD,recipeStatusText(&data->recipes[index],status));
-    sceClibSnprintf(text,sizeof text,"%d of %d",index-range.first+1,groupCount);
+    // Keep the right edge of the storage status clear at four digits.
+    sceClibSnprintf(text,sizeof text,groupCount >= 100 ? "%d/%d" : "%d of %d",
+                    index-range.first+1,groupCount);
     bookText(349-bookWidth(text),6,WB_MIST,text);
 
     int card = things ? bookEntryCount(data) : 0;
@@ -405,10 +407,20 @@ static void recipeGrid(const WorkshopRecipes *data, const WorkshopRecipe *card, 
 static void recipeMaterials(const WorkshopRecipes *data, const RecipeList *list,
                             const int *sources, int selected, BenchWord supply)
 {
-    int top = 67 + (RECIPE_KINDS - list->size) * 8;
+    // Follow the selection on longer recipes. Keep full-size names and
+    // stock counts, and keep the letters aligned with the entire 3x3 grid.
+    const int rows = list->size > 5 ? 5 : list->size;
+    int first = selected > 2 ? selected - 2 : 0;
+    if (first + rows > list->size) first = list->size - rows;
+    const int top = 67 + (5 - rows) * 8;
     bookFill(94, 69, 1, 76, WB_LINE);
-    for (int i = 0; i < list->size; ++i) {
-        int y = top + i * 16;
+    if (rows < list->size) {
+        const int height = 76 * rows / list->size;
+        bookFill(353, 69, 2, 76, WB_LINE);
+        bookFill(353, 69 + first * (76 - height) / (list->size - rows), 2, height, WB_TEAL);
+    }
+    for (int i = first; i < first + rows; ++i) {
+        int y = top + (i - first) * 16;
         int active = i == selected;
         bookFill(103, y, 248, 15, active ? WB_LIP : WB_PAPER);
         if (active) bookFill(103, y, 2, 15, WB_GOLD);

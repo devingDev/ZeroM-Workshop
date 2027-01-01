@@ -460,7 +460,9 @@ static void bookMap(const WorkshopBook *book, const WorkshopRecipes *recipes, in
     bookParagraph(10, 144, 340, bookNeeds(recipes, book, selected, marks, 167) ? 2 : 3, WB_MIST, summary);
 }
 
-static const uint8_t recipeColors[RECIPE_KINDS] = {WB_ICE, WB_GOLD, WB_GREEN, WB_LILAC, WB_ROSE};
+static const uint8_t recipeColors[RECIPE_KINDS] = {
+    WB_ICE, WB_GOLD, WB_GREEN, WB_LILAC, WB_ROSE, WB_TEAL, WB_ORANGE, WB_WHITE, WB_AMBER
+};
 
 // The guide and the full card use the same grid, art and key colours.
 // A short legend leaves room for nine native 16 x 16 icons.

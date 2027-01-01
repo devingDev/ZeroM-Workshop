@@ -2,6 +2,8 @@
 #define GAMEMODLOADER_H
 #include "player.h"
 void loadGameMods();
+void gameModsLoaded(void);
+void gameBeforeItems(void);
 void unloadGameMods();
 void runUnloadTasks(void);   /* mod API v8 onUnload tasks: before unhook() */
 void setPlayer(Player* player);

@@ -57,7 +57,22 @@ static void draw(const WorkshopRecipes &d)
         if (i == sheet.first) show(recipeCursor(circle | RECIPE_BROWSE,i,RECIPE_LIST,0,-1) | RECIPE_GROUPS);
         controller::bench.reply = benchResult(i,BENCH_MISSING);
         const RecipeList list = recipeList(&d.recipes[i]);
-        for (int row = 0; row < list.size; ++row) show(recipeCursor(circle | RECIPE_BROWSE,i,row,0,-1));
+        RecipeTrail trail{};
+        BookCursor position = recipeCursor(circle | RECIPE_BROWSE,i,0,0,-1);
+        for (int row = 0; row < list.size; ++row) {
+            assert(recipeRow(position) == row && !recipeBrowsing(position));
+            const auto next = workshopMove(&workshopBook,&d,0,position,BOOK_DOWN,&trail);
+            assert(workshopMove(&workshopBook,&d,0,next,BOOK_UP,&trail) == position);
+            if (row == 8) {
+                const auto find = workshopMove(&workshopBook,&d,0,position,BOOK_FIND,&trail);
+                assert(recipeFinding(find) && finderFilter(find) == list.item[row]);
+                assert(finderItem(find) == d.index->uses[d.index->offsets[list.item[row]]]);
+                assert(workshopMove(&workshopBook,&d,0,find,BOOK_BACK,&trail) == position);
+            }
+            show(position);
+            position = next;
+        }
+        assert(recipeRow(position) == 0);
     }
     for (int i = bookEntryCount(&d); i < bookTotal(&d); ++i) {
         const BookCursor c = recipeCursor((i & 1 ? BOOK_CIRCLE_OK : 0) | RECIPE_BROWSE,i,RECIPE_LIST,0,-1);

@@ -1,0 +1,50 @@
+YOUR FIRST WORKSHOP ADD-ON     |     Workshop 93 Beta 5 + ModKit 1.4
+
+Building furniture? Start here. No compiler or ID list is needed.
+
+1  Install Workshop once
+   https://psvita.xyz/projects/psvita/workshop/#install
+   Use EU Minecraft 1.84, ioPlus and the complete Beta 5 set.
+   Its eight files in ux0:zerom/ include the shared Studio reader.
+   If Workshop already works, update the loader and all eight files.
+   Back up your worlds and mods with Minecraft closed. Use a new
+   local world for this version. Check the Mods page before playing.
+
+2  Make a block or item
+   https://psvita.xyz/projects/psvita/workshop/modkit/Blocks.html
+   Start from Icebox. Choose New block key and use a unique permanent
+   key such as fern_fridge. Leave assignment on Auto. Change the name,
+   texture and recipe. Choose Container and try nine slots.
+   For a tool, open Item Studio instead and try River Pick.
+   https://psvita.xyz/projects/psvita/workshop/modkit/Start.html
+
+3  Try it
+   Choose Download mod ZIP. Extract it on your computer. Close
+   Minecraft and use VitaShell to copy the folder inside ux0/zerom/packs/
+   to ux0:zerom/packs/. Create packs if needed. For example
+   ux0:zerom/packs/fern_fridge/blocks/fern_fridge.zmb
+   Leave config.txt alone when adding projects.
+   Restart Minecraft. Hold Select, tap L, release both and tap R.
+   Open ModKit Studio. Check for zero missing and zero skipped.
+   In a fresh Creative world, press Square and choose Items, then
+   Building. Place the fridge with L. Empty your hand and tap L to open it.
+
+4  Share a collection
+   Make each design with a different key. Use @fern_fridge in another
+   recipe, or @mekanism_steel_ingot for Workshop steel. In either editor
+   choose Check my pack. Select your saved .zmb and .zmi files together.
+   Download checked pack gives you individual projects in one ZIP.
+   Combine into one file gives you a ZIP with one small .zmp inside.
+   Copy that .zmp to ux0:zerom/packs/. Keep one copy of each design.
+   To edit the contents again, check the .zmp and Download checked pack.
+
+Keep the SAME key when you update a design. Back up the whole
+ux0:zerom/ folder, including blockkeys.a and blockkeys.b, with your saves.
+Keep those two files private. They remember assignments across restarts.
+
+Writing C++? Keep native .suprx files directly in ux0:zerom/. Use
+kit::pack::submit during start or ship project files with your plugin.
+Resolve the key without @ in onCreativeReady or later. Keep both the
+item number and variant. The 5,008 saved slots are shared across add-ons.
+Help, commands and examples
+https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#packs

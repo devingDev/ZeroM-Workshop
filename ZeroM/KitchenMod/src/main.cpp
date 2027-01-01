@@ -6,6 +6,7 @@
 #include <stdlib.h>   // menuitems.h uses malloc/realloc
 #include "gamemod.h"
 #include "zerom_items.h"
+#include "zerom_workshop_keys.h"
 #include "static_icons.h"
 
 extern "C" void *memset(void *d, int c, size_t n) { return sceClibMemset(d,c,n); }
@@ -36,6 +37,7 @@ static void startFunction(ZeroMData *data)
     stations::install();
     forge::install();
     grove::install();
+    workshop_keys::kitchen(data);
     data->onItemsReady(onItemsReady,nullptr);
     data->onCreativeReady(onCreativeReady,nullptr);
 }

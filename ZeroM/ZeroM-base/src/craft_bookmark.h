@@ -55,28 +55,48 @@ static BookCursor previousCraftPage(BookCursor old)
         int item = finderItem(old), filter = finderFilter(old);
         return finderCursor(old,item + (item >= 186),filter + (filter >= 186),recipeDepth(old));
     }
-    if (recipeParent(old) >= 11) old += UINT64_C(1) << 44;
+    if (recipeParent(old) >= 11) old += UINT64_C(1) << 46;
     return old;
+}
+
+// Always tag the wide format. A stored v92/v93 cursor packs two 12-bit
+// indices in the upper word and the high byte of a Find item at bit 56.
+enum { CRAFT_LAYOUT = ZEROM_BUILD_NUMBER | 0x8000u };
+static BookCursor widenCraftPage(BookCursor old)
+{
+    const unsigned active = (old >> 32) & 4095;
+    const unsigned parent = (old >> 44) & 4095;
+    BookCursor wide = (uint32_t)old | ((BookCursor)active << 32) | ((BookCursor)parent << 46);
+    if (recipeFinding(old)) {
+        if (old >> 62) return 0;
+        wide = (wide & ~(UINT64_C(63) << 24)) | ((old >> 56) << 24);
+    }
+    return wide;
 }
 
 static void adoptCraftPreference(CraftBookmark *mark, const CraftBookmark *stored)
 {
     if (stored->choice < CRAFT_VANILLA || stored->choice > CRAFT_ITEMS) return;
     unsigned version = stored->version & 0xffff, count = stored->version >> 16;
-    if (version == ZEROM_BUILD_NUMBER) {
+    if (version == CRAFT_LAYOUT) {
         *mark = *stored;
-    } else if (ZEROM_BUILD_NUMBER == 93 && version == 92) {
-        mark->choice = stored->choice;
-        if (count < 119 || count >= BOOK_ENTRIES) return;
-        mark->version = ZEROM_BUILD_NUMBER | ((count + 1) << 16);
-        mark->cursor = previousCraftPage(stored->cursor);
-        for (int i = 0; i < recipeDepth(stored->cursor); ++i)
-            mark->trail.back[i] = previousCraftPage(stored->trail.back[i]);
+        return;
+    }
+    int addWand = ZEROM_BUILD_NUMBER == 93 && version == 92;
+    if (version != ZEROM_BUILD_NUMBER && !addWand) return;
+    mark->choice = stored->choice;
+    if (count < (addWand ? 119u : 1u) || count >= 4000) return;
+    mark->version = CRAFT_LAYOUT | ((count + addWand) << 16);
+    mark->cursor = widenCraftPage(stored->cursor);
+    if (addWand) mark->cursor = previousCraftPage(mark->cursor);
+    for (int i = 0; i < recipeDepth(mark->cursor); ++i) {
+        BookCursor back = widenCraftPage(stored->trail.back[i]);
+        mark->trail.back[i] = addWand ? previousCraftPage(back) : back;
     }
 }
 
 // Only validated pages can become a preview or a navigation target.
-static uint32_t bookmarkVersion(const WorkshopRecipes *data) { return ZEROM_BUILD_NUMBER | (uint32_t)data->recipeCount << 16; }
+static uint32_t bookmarkVersion(const WorkshopRecipes *data) { return CRAFT_LAYOUT | (uint32_t)data->recipeCount << 16; }
 static int validCraftBookmark(const CraftBookmark *mark, const WorkshopRecipes *data)
 {
     if (!recipeReady(data) || mark->version != bookmarkVersion(data)) return 0;
