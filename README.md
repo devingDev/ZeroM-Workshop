@@ -187,6 +187,8 @@ Trailer music by [Scott Buckley](https://www.scottbuckley.com.au/) · “Born of
 
 ## Credits
 
+Thanks to **calicokat** for testing Workshop, suggesting features and sharing feedback.
+
 Special thanks to [TeamFAPS](https://github.com/TeamFAPS/PSVita-RE-tools/tree/master/ioPlus) and [dots_tb](https://github.com/dots-tb) for ioPlus. The 0.1 source also credits SonicMastrYT. [Source and build files](https://psvita.xyz/projects/psvita/workshop/downloads/ioPlus-0.1-source.zip) · [GPLv3](https://psvita.xyz/projects/psvita/workshop/downloads/LICENSE-ioPlus.txt).
 
 ZeroM was started by devingDev. Thanks from the original project to くりあ, Hibiscus, isage, Princess-of-Sleeping and CreepNT, and to m9kvita for the cheat menu and frame counter sources. The font renderer is by Rinnegatamante. `ZeroM/vita-rss-libdl` has its own license.
