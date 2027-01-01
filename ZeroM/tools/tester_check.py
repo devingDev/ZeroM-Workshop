@@ -22,7 +22,8 @@ def check(data, name):
     if not loads:
         raise ValueError(name + ' has no loadable segments')
     for marker in (b'zeromdev', b'zerom_cmd', b'kload ', b'pluginreload.suprx',
-                   b'build pipe test next to me', b'build reaction test', b'build full storage test'):
+                   b'build pipe test next to me', b'build reaction test', b'build full storage test',
+                   b'use a nether portal', b'find ancient debris nearby', b'travelling through a nether portal'):
         if any(marker in part.lower() for part in loads):
             raise ValueError(f'{name} contains development marker {marker!r}')
 

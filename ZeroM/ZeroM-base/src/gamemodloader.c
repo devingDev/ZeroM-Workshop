@@ -15,13 +15,6 @@
 #include <stdio.h>
 #include <string.h>
 
-
-static int workshopPlugin(const char *name) {
-    return !strcmp(name, "mekanismmod.suprx") || !strcmp(name, "pipezmod.suprx") ||
-           !strcmp(name, "extrasmod.suprx") || !strcmp(name, "kitchenmod.suprx") ||
-           !strcmp(name, "beyondmod.suprx");
-}
-
 ZeroMData zeroMData;
 
 void setPlayer(Player* player){
@@ -373,7 +366,7 @@ void initModApi(uint32_t gameTextBase, uint32_t gameDataBase){
 
 typedef struct {
     void* handle;
-    GameMod* (*getGameMod)(void);
+    GameMod *mod;
 } LoadedGameMod;
 
 LoadedGameMod* loadedGameMods;
@@ -383,10 +376,12 @@ int countGameMods = 0;
 // header in that segment says where the table is. A mod's module has the name of its file.
 static void *emulatedGetGameMod(const char *path)
 {
-    const char *file = path, *dot;
+    const char *file = path;
     char name[28] = {0};
     for (const char *p = path; *p; ++p) if (*p == '/') file = p + 1;
-    for (dot = file; *dot && *dot != '.'; ++dot) if (dot - file < 26) name[dot - file] = *dot;
+    size_t stem = strlen(file) - (sizeof(".suprx") - 1);
+    if (!stem || stem > 26) return NULL;
+    memcpy(name, file, stem);
     tai_module_info_t info;
     info.size = sizeof info;
     if (taiGetModuleInfo(name, &info) < 0) return NULL;
@@ -404,66 +399,48 @@ static void *emulatedGetGameMod(const char *path)
     return NULL;
 }
 
-void try_load_gamemod(const char* path){
-    logInfo("Trying to open lib %s", path);
-    void* gameModHandle = dlopen(path, 0);
-	logInfo("loaded lib: 0x%08x", gameModHandle);
-	if(gameModHandle == NULL){
-		return;
-	}
-    
-	GameMod* (*getGameMod)(void) = game_module() ? emulatedGetGameMod(path) : dlsym(gameModHandle, "getGameMod");
-	logInfo("got getGameMod function: 0x%08x\n", getGameMod);
-	if(getGameMod == NULL){
-        dlclose(gameModHandle);
-		return;
-	}
-    loadedGameMods = realloc((void*)loadedGameMods, sizeof(LoadedGameMod)* (countGameMods+1));
-
-    loadedGameMods[countGameMods].handle = gameModHandle;
-    loadedGameMods[countGameMods].getGameMod = getGameMod;
-    countGameMods++;
-
-	GameMod* loadedMod = getGameMod();
-	logInfo("called getGameMod: 0x%08x\n", loadedMod);
-	loadedMod->startFunction(&zeroMData);
-	logInfo("called start function: 0x%08x\n", getGameMod()->startFunction);
-    add_mod_entry(loadedMod);
-}
-
-void loadGameMods(){
-    countGameMods = 0;
-    loadedGameMods = NULL;
-    SceUID dir;
-    SceIoDirent dir_entry;
-    char full_path[256];
-    memset(&dir_entry, 0, sizeof(SceIoDirent));
-    const char* path = "ux0:/zerom";
-    dir = sceIoDopen(path);
-    if (dir < 0) {
-        logInfo("Error opening directory %s", path);
+static void try_load_gamemod(const char *path)
+{
+    void *handle = dlopen(path, 0);
+    if (!handle) {
+        logInfo("Cannot open %s", path);
         return;
     }
-    while (sceIoDread(dir, &dir_entry) > 0) {
-        logInfo("%s", dir_entry.d_name);
-        if (workshopPlugin(dir_entry.d_name)){
-            logInfo("Found gamemod: %s", dir_entry.d_name);
-            sceClibSnprintf(full_path, sizeof(full_path), "%s/%s", path, dir_entry.d_name);
-            try_load_gamemod(full_path);
+    GameMod *(*getGameMod)(void) = game_module() ? emulatedGetGameMod(path) : dlsym(handle, "getGameMod");
+    GameMod *mod = getGameMod ? getGameMod() : NULL;
+    if (!mod || !mod->startFunction) {
+        logInfo("Skipping %s: missing getGameMod, descriptor or start function", path);
+        dlclose(handle);
+        return;
+    }
+    for (int i = 0; i < countGameMods; ++i) {
+        if (loadedGameMods[i].mod == mod) {
+            logInfo("Skipping %s: already started", path);
+            dlclose(handle);
+            return;
         }
-        memset(&dir_entry, 0, sizeof(SceIoDirent));
     }
-    sceIoDclose(dir);
-    logInfo("hooks: %d of %d used, %d refused", currentHooks, TOTAL_HOOKS, refusedHooks);
-
-
-	
+    LoadedGameMod *next = realloc(loadedGameMods, sizeof(*next) * (countGameMods + 1));
+    if (!next) {
+        logInfo("Cannot track %s: out of memory", path);
+        dlclose(handle);
+        return;
+    }
+    loadedGameMods = next;
+    loadedGameMods[countGameMods++] = (LoadedGameMod){handle, mod};
+    mod->startFunction(&zeroMData);
+    logInfo("called start function: 0x%08x for %s", (unsigned)(uintptr_t)mod->startFunction, path);
+    add_mod_entry(mod);
 }
-void unloadGameMods(){
-    memset(&services,0,sizeof services);   /* the mods' pointers die with them */
-    for(int i = 0; i < countGameMods; i++){
-        dlclose(loadedGameMods[i].handle);
-    }
+
+#include "mod_discovery.inc"
+
+void unloadGameMods(void)
+{
+    memset(&services, 0, sizeof services);
+    /* Add-ons can use Workshop services. Stop dependants before their providers. */
+    while (countGameMods > 0) dlclose(loadedGameMods[--countGameMods].handle);
     clearModStrings();
-    free((void*)loadedGameMods);
+    free(loadedGameMods);
+    loadedGameMods = NULL;
 }

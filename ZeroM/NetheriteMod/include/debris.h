@@ -8,4 +8,3 @@ void debrisRecipes(void *scrap);    // once per game start: smelting debris -> s
 void debrisHooks(ZeroMData *z);     // every load: nether generation + pickaxe harvest level
 void *debrisBlock();
 void *debrisItemPtr();
-void debrisScan(void *player);  // dev: count debris around a player (server thread)

@@ -283,26 +283,3 @@ void debrisHooks(ZeroMData *z)
 }
 
 void *debrisItemPtr() { return debrisItem; }
-
-// dev helper (server thread): count ancient debris around the player, y 8..119, +-32 blocks
-void debrisScan(void *player)
-{
-    void *db = debrisBlock();
-    void *level = player ? field<void *>(player, 0xFC) : nullptr;   // Entity::level
-    if (!db || !level)
-        return;
-    void *want = field<void *>(db, BLOCK_DEFAULT_STATE);
-    auto getState = gameFn<void *(*)(void *, void *)>(FN_LEVEL_GET_BLOCK_STATE);
-    auto mkPos = gameFn<void *(*)(void *, int, int, int)>(FN_BLOCKPOS_CTOR);
-    int px = (int)field<double>(player, 0x118), pz = (int)field<double>(player, 0x128);
-    int found = 0;
-    uint32_t pos[3];
-    for (int x = px - 32; x <= px + 32; x++)
-        for (int z = pz - 32; z <= pz + 32; z++)
-            for (int y = 8; y <= 119; y++) {
-                mkPos(pos, x, y, z);
-                if (getState(level, pos) == want && ++found <= 5)
-                    LOG("ancient debris at %d %d %d", x, y, z);
-            }
-    LOG("ancient debris near %d %d (y 8..119, +-32): %d block(s)", px, pz, found);
-}

@@ -31,8 +31,7 @@ def generate(folder):
     count = 0
     if folder.name == 'NetheriteMod':
         import netherite_art
-        if netherite_art.placeholders():
-            print('Netherite pictures are placeholders. See tools/netherite_art.py for the real ones.')
+        return netherite_art.generate(folder)
     for kind, glob, prefix, generate_one in (
             ('assets', '*.png', 'icon_', png2c.convert),
             ('ui', '*.json', 'screen_', fui_screen.main)):
@@ -201,7 +200,7 @@ def test_cpp(mode='normal', sync_guide=False, frame_report=None):
                        'ZeroM-base/tests/devrequest.cpp', 'ZeroM-base/tests/workshop_hud.cpp',
                        'ZeroM-base/tests/devtarget.cpp', 'ZeroM-base/tests/devui.cpp',
                        'ZeroM-base/tests/devlook.cpp', 'ZeroM-base/tests/minimap.cpp', 'ZeroM-base/tests/shadow_tiles.cpp', 'ZeroM-base/tests/land_sort.cpp', 'ZeroM-base/tests/view_planes.cpp', 'ZeroM-base/tests/anvil_limit.cpp', 'ZeroM-base/tests/sight.cpp', 'ZeroM-base/tests/number_text.cpp', 'ZeroM-base/tests/slot_name.cpp', 'ZeroM-base/tests/unseen_mobs.cpp', 'ZeroM-base/tests/terrain.cpp', 'ZeroM-base/tests/atlas_tiles.cpp',
-                       'ZeroM-base/tests/registries.cpp',
+                       'ZeroM-base/tests/registries.cpp', 'ZeroM-base/tests/mod_discovery.cpp',
                        'ZeroM-base/tests/workshop_services.cpp',
                        'ZeroM-base/tests/workshop_atlas.cpp',
                        'PipezMod/tests/workshop_recipes.cpp', 'PipezMod/tests/storage.cpp', 'PipezMod/tests/waystones.cpp', 'PipezMod/tests/backpack.cpp', 'PipezMod/tests/wand.cpp',
@@ -322,9 +321,9 @@ def test_ids():
     print("PASS  stable block reservations, pool exhaustion and colliding IDs")
 
 
-# Distribution is limited to the five Workshop game plugins and public guides.
+# The original five run first. The two bundled extensions use normal add-on discovery.
 # The existing setup may have additional save-dependent mods. Leave them alone.
-WORKSHOP = ('zerom', 'mekanism', 'pipez', 'extras', 'kitchen', 'beyond')
+WORKSHOP = ('zerom', 'mekanism', 'pipez', 'extras', 'kitchen', 'beyond', 'gamemode', 'netherite')
 WORKSHOP_OUT = ROOT.parent / 'ZeroM-RE' / 'out' / 'zerom'
 WORKSHOP_ARCHIVE = ROOT / 'Workshop-93-Tester.zip'
 
@@ -334,8 +333,13 @@ def release_inputs():
     from hashlib import sha256
     result = {}
     targets = projects(WORKSHOP)
+    import netherite_art
+    netherite_art.generate(targets['netherite'][0], check=True)
+    result['tools/netherite_art.py'] = sha256((TOOLS / 'netherite_art.py').read_bytes()).hexdigest()
     for folder in [Path('common'), Path('GameMod')] + [t[0] for t in targets.values()]:
         for path in folder.rglob('*'):
+            if folder.name == 'NetheriteMod' and path.suffix == '.png':
+                continue  # No local images enter the public build.
             if path.is_file() and 'tests' not in path.parts and path.suffix in (
                     '.cpp', '.c', '.h', '.hpp', '.inc', '.S', '.png', '.yml', '.json', '.txt'):
                 result[path.as_posix()] = sha256(path.read_bytes()).hexdigest()
@@ -357,7 +361,7 @@ def release_payload():
     import json
     from hashlib import sha256
     stamp = WORKSHOP_OUT / 'Workshop-build.json'
-    rebuild = 'Run dev build zerom mekanism pipez extras kitchen beyond first.'
+    rebuild = 'Run Build-Tester.cmd from the repository root first.'
     if not stamp.is_file():
         raise SystemExit(rebuild)
     expected = json.loads(stamp.read_text(encoding='utf8'))

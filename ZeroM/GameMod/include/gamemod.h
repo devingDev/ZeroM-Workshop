@@ -90,8 +90,8 @@ typedef struct {
      * Register up to 32 services at startup. Registering a name again replaces its pointer.
      * ZeroM clears the table on unload. Returns 0, or -1 for an invalid name or a full table. */
     int (*registerService)(const char* name, void* api);
-    /* The pointer published under `name`, or NULL. Mods load in file-name order, so ask when you
-     * need it (e.g. in a tick), not in your start function. */
+    /* The pointer published under `name`, or NULL. Workshop gets first pass, then other mods.
+     * Order within each pass depends on the filesystem. Look services up when you need them. */
     void* (*getService)(const char* name);
 } ZeroMData;
 

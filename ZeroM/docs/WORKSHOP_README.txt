@@ -1,27 +1,59 @@
-WORKSHOP 93 BETA 3  |  Minecraft PS Vita EU 1.84  |  PCSB00560
+WORKSHOP 93 BETA 4  |  Minecraft PS Vita EU 1.84  |  PCSB00560
 
-UPDATING FROM WORKSHOP 93 BETA 1 OR 2
+UPDATING WORKSHOP 93
 
-Big Torch now counts regular torches. The Space Drill also accepts
-pistons in the crafting table menu. The Beta 2 graphics fix is included.
+Close Minecraft completely. Back up your saves and plugins. Check
+ux0:zerom/ first. Beta 4 now tries extra .suprx files that older
+versions ignored. Move obsolete copies and unrelated plugins out.
 
-1. Close Minecraft completely. Back up your saves and plugins.
-2. Extract the ZIP. In VitaShell, replace these three files.
+From Beta 3
+  1. Replace ZeroM.suprx where you installed it, usually ur0:tai/.
+     If PluginReload already loads it, update that same copy.
+  2. Copy gamemodemod.suprx and netheritemod.suprx into ux0:zerom/.
+     Keep the original five mods. Install only one copy of each mod.
+  3. Leave ioPlus and config.txt alone. Restart Minecraft.
 
-   ZeroM.suprx         -> its current location, usually ur0:tai/
-   mekanismmod.suprx   -> ux0:zerom/
-   beyondmod.suprx     -> ux0:zerom/
+From Beta 1 or 2, or unsure
+  Use the full Beta 4 ZIP or Workshop-93-Tester.zip. Replace ZeroM.suprx
+  as above and copy all seven files from ux0/zerom/ to ux0:zerom/.
+  Keep your working ioPlus and config.txt. Restart Minecraft.
 
-3. Keep your other three mods, ioPlus and config.txt. If you use
-   PluginReload, replace the loader it already uses. Start Minecraft
-   again and continue your Workshop 93 world.
+WHAT'S NEW
 
-Try it in Quick Craft under Beyond. Bring 4 regular torches, 1 Coal Coke
-and 2 Steel Ingots. The Big Torch card should show 4/4. Press Square.
+Hold Select and tap L, then tap R for Mods. A clean install shows seven.
+The original five load first. Game Mode Switcher and Netherite use the
+same loading method as other add-ons. Check the names before you play.
+
+Netherite
+  Mine Ancient Debris with a diamond pickaxe in newly generated Nether
+  terrain. Try Y 8 to 23. Smelt it into Scrap. You can also surround
+  one diamond with eight Nether Quartz at a crafting table for one Scrap.
+  Four Scrap and four gold ingots make one Netherite Ingot. Combine one
+  ingot with a plain diamond tool, sword or armor piece at the table.
+  Cycle through Tools and Weapons or Armor with Up and Down. See the
+  Netherite page in Mods for a reminder. Keep this mod with your save.
+
+Game Mode Switcher
+  In a local world, open Mods > Game Mode Switcher. Choose Survival,
+  Creative, Adventure or Spectator. Try a spare world first. Land on
+  solid ground before returning to Survival.
+
+ADDING ANOTHER MOD
+
+1. Close Minecraft. Copy a trusted ZeroM mod's .suprx file directly into
+   ux0:zerom/ beside the seven files. Keep its name. Cancel if it would
+   replace a bundled mod. No extra line in config.txt is required.
+2. Restart Minecraft. Check Mods for the new name. Test the combination
+   in a fresh local world. Return to modded saves with the same mods.
+3. If a mod causes trouble, close Minecraft and move it out of that
+   folder before retrying with a clean test world.
+
+Use native mods made for ZeroM and this game version. A .suprx file
+can run code on launch. Only install files you trust.
 
 FIRST INSTALL
 
-ioPlus 0.1 is REQUIRED. The full Workshop-93-with-ioPlus.zip includes it.
+ioPlus is REQUIRED. Workshop-93-with-ioPlus.zip includes ioPlus 0.1.
 For Workshop-93-Tester.zip, get ioPlus here.
 https://psvita.xyz/projects/psvita/workshop/downloads/ioplus.skprx
 You need your own game, taiHEN and VitaShell. Play locally.
@@ -37,9 +69,9 @@ Close Minecraft. Back up your saves, plugins and config.txt.
 
    ioplus.skprx       -> ur0:tai/
    ZeroM.suprx        -> ur0:tai/
-   Five mod files     -> ux0:zerom/
+   Seven mod files    -> ux0:zerom/
 
-   The five mods are inside ux0/zerom/ in the ZIP. Move older ZeroM mods
+   The seven mods are inside ux0/zerom/ in the ZIP. Move older ZeroM mods
    into your backup first. Create ux0:zerom/ if it is missing.
    ioPlus gives apps wider file access on your Vita.
 
@@ -65,7 +97,7 @@ ur0:tai/ZeroM.suprx
    Workshop Journal.
 
    Seeing 0 mods? Check the ioPlus line under *KERNEL and the file at
-   that path. The five .suprx mods belong directly inside ux0:zerom/.
+   that path. The seven .suprx mods belong directly inside ux0:zerom/.
    Restart after any change. Never downgrade a Workshop save.
 
 Special thanks to TeamFAPS and dots_tb for ioPlus.
@@ -266,7 +298,6 @@ get a warning before a good tool or armour breaks.
 Extras has a switch for each of these.
 Under the minimap are your coordinates, the time and the biome.
 An anvil never says "Too Expensive". No job costs more than 39 levels.
-Dev entries are for disposable test worlds.
 
 Reading machines
 
