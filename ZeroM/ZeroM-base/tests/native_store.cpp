@@ -78,5 +78,8 @@ int main()
     checkStudio(studio("ZBK3\nP312=2550\nB5007=8:stone\nI3072=00:rose\n"),true,true);
     checkStudio(studio("ZBK3\nI3072=00:rose\n")+"!",false,false);
     checkStudio("ZBK3\n#12345678\n",false,false);
-    puts("Native persistence: mirrored writes, interruption, divergent histories, no-op, ZBK1/2/3 passed");
+    checkStudio(studio("ZBK4\nC4992=0:cherry\nI3072=00:petal\n"),true,true);
+    checkStudio(studio("ZBK4\nC4992=0:fern\nI3072=00:petal\n"),true,false);
+    checkStudio(studio("ZBK5\nC4992=0:fern\n"),false,false);
+    puts("Native persistence: mirrored writes, interruption, divergent histories, no-op, ZBK1/2/3/4 passed");
 }

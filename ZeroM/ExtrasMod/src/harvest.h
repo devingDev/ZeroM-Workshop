@@ -1,5 +1,5 @@
 #pragma once
-#include "../../common/include/fruit_trees.h"
+#include "../../common/include/zerom_crops.h"
 // Harvest and replant, the rules. No game calls. A key is block ID << 4 | data.
 namespace harvest {
 enum { USE_SLOT = 85, PROMPT_SLOT = 5, TABLE = 155 };      // of Block's table in EU 1.84, the longest crop table
@@ -10,17 +10,11 @@ static const Crop CROPS[] = {
     {207,3,3,435,0}, {115,3,3,372,0},                      // beetroots, nether wart
     {127,12,8,351,3},                                      // cocoa: the low bits face the log
 };
-enum { KINDS = sizeof CROPS / sizeof *CROPS, BLOCKS = KINDS + farm::BLOCKS };
-#define KITCHEN_CROP(c) {farm::FIRST_BLOCK + (c) / farm::PER_BLOCK,3,farm::RIPE,farm::plantedOf(c),0}
-#define KITCHEN_FOUR(c) KITCHEN_CROP(c), KITCHEN_CROP(c + 1), KITCHEN_CROP(c + 2), KITCHEN_CROP(c + 3)
-static const Crop KITCHEN[farm::CROPS] = {KITCHEN_FOUR(0), KITCHEN_FOUR(4), KITCHEN_FOUR(8), KITCHEN_FOUR(12)};
-#undef KITCHEN_FOUR
-#undef KITCHEN_CROP
-static int blockAt(int i) { return i < KINDS ? CROPS[i].block : farm::FIRST_BLOCK + i - KINDS; }
+enum { BLOCKS = sizeof CROPS / sizeof *CROPS };
+static int blockAt(int i) { return CROPS[i].block; }
 
 static const Crop *ripe(int key)
 {
-    if (farm::isCrop(key)) return farm::stageOf(key) >= farm::RIPE ? &KITCHEN[farm::cropOf(key)] : nullptr;
     if (key > 0) for (const Crop &c : CROPS) if (key >> 4 == c.block) return (key & c.ageMask) >= c.ripe ? &c : nullptr;
     return nullptr;
 }
@@ -36,8 +30,14 @@ template<class World, class Pos> static int take(World &world, const Pos &at, bo
         const Pos p = {at.x + AROUND[i][0],at.y,at.z + AROUND[i][1]};
         const int key = world.read(p);
         const Crop *crop = ripe(key);
-        if (!i && !crop) return 0;
-        if (crop && (!i || crop->block != 127)) {
+        if (!crop) {
+            // The shared service already accounts for the replant cost.
+            bool picked = key > 0 && world.shared(p,key);
+            if (picked) ++done;
+            if (!i && (!picked || !wide)) return done;
+            continue;
+        }
+        if (!i || crop->block != 127) {
             if (world.cut(p,*crop) && world.read(p) == 0) {
                 world.plant(p,young(key,*crop));
                 ++done;

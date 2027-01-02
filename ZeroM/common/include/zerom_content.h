@@ -11,11 +11,13 @@ typedef struct ZeroMContent {
     // The final item pass runs after ordinary onItemsReady callbacks.
     int (*afterItems)(void (*fn)(void *), void *arg);
     // -1 for the combined registration budget, 0 for opaque block cells,
-    // 1 for item cells. Remaining registrations
+    // 1 for item cells, 2 for transparent crop cells with a guard row.
+    // Remaining registrations
     // depend on both table size and atlas space. No implicit reservation.
     int (*iconRoom)(int atlas);
     // Borrow immutable bytes until unload. pixels is 256 palette indices,
-    // colours is a contiguous [16][4] RGBA palette. Block pixels are opaque.
+    // colours is a contiguous [16][4] RGBA palette. Atlas 0 must be opaque.
+    // Use atlas 2 for plant sprites when zerom.crops.v1 is present.
     int (*indexedIcon)(const uint16_t *name, const uint8_t *pixels,
                        const uint8_t *colours, int atlas);
     // Temporary data for large packs. Allocate only at startup, check for

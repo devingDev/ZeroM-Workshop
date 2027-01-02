@@ -49,6 +49,7 @@ add_executable(${PROJECT_NAME}
   src/gamemodloader.c
   src/customitem.c
   src/terrain.cpp
+  src/crops.cpp
   src/atlas_anim.cpp
   src/mob_shadows.cpp
   src/land_order.cpp

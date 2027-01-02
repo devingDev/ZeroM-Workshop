@@ -190,6 +190,7 @@ static void startFunction(ZeroMData *data)
     saveMsgRef = zm->hookGameFunction(FN_SAVEMESSAGE_GETMOVIEPATH, (const void *)saveMsgMoviePathHook);
     bool motionReady = movement::install();
     bool treeReady = tree::install();
+    if (treeReady) harvest::connect();
     if (treeReady && !vein::installDrops()) LOG("vein drops stay where the ore was");
     bool keepReady = keepInventory::install();
     bool dayReady = alwaysDay::install();

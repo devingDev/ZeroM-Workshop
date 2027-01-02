@@ -5,6 +5,7 @@
 // the disk or a plugin list, even when the reader is absent.
 static PackIndex nativePacks;
 static const ZeroMPacks *projects;
+static const ZeroMCrops *growers;
 static unsigned char fixedMissing[4096 / 8];
 static int directorySealed;
 
@@ -92,7 +93,18 @@ static void *packBlock(int id,const void *object) {
 static int packFromState(int code,ZeroMPackEntry *out) {
     if (!out || !directorySealed || code <= 0) return 0;
     const ZeroMFixed *e = *packNumberSlot(nativePacks.states,code >> 4,code & 15,1);
-    return e ? describeFixed(e,out) : projects && projects->fromState(code,out);
+    if (e) return describeFixed(e,out);
+    if (projects && projects->fromState(code,out)) return 1;
+    // Crop families have no BlockItem. Expose the seed key and the crop's
+    // title for each of its four stages, independent of provider or slot.
+    const ZeroMPlant *plant = growers ? growers->byState(code) : NULL;
+    if (!plant || !plant->plant) return 0;
+    e = packNativeItem(&nativePacks,plant->plant,0);
+    if (!e || !describeFixed(e,out)) return 0;
+    out->block = code >> 4;
+    out->name = plant->name;
+    out->flags |= ZEROM_PACK_CROP;
+    return 1;
 }
 const char *packBlockLabel(int code) {
     ZeroMPackEntry e;

@@ -8,6 +8,7 @@
 #define ZEROM_PACK_CUBE 1u       // a plain, one-item block with no state to copy
 #define ZEROM_PACK_FIXED 2u      // a native entry with an explicit engine binding
 #define ZEROM_PACK_NATIVE 4u     // assigned by the native key planner
+#define ZEROM_PACK_CROP 8u       // plant state, item identifies its planting input
 #define ZEROM_PACK_KEY_MAX 26
 typedef struct ZeroMPackEntry {
     const char *key;      // stable across installations and directory order

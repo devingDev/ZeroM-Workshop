@@ -1,10 +1,10 @@
-YOUR FIRST WORKSHOP ADD-ON     |     Workshop 93 Beta 6 + ModKit 1.5
+YOUR FIRST WORKSHOP ADD-ON     |     Workshop 93 Beta 7 + ModKit 1.6
 
-Building furniture? Start here. No compiler or ID list is needed.
+Build a fridge, make a pickaxe or grow a radish. No compiler needed.
 
 1  Install Workshop once
    https://psvita.xyz/projects/psvita/workshop/#install
-   Use EU Minecraft 1.84, ioPlus and the complete Beta 6 set.
+   Use EU Minecraft 1.84, ioPlus and the complete Beta 7 set.
    Its eight files in ux0:zerom/ include the shared Studio reader.
    If Workshop already works, update the loader and all eight files.
    Back up your worlds and mods with Minecraft closed. Use a new
@@ -18,6 +18,10 @@ Building furniture? Start here. No compiler or ID list is needed.
    For a tool, open Item Studio instead and try River Pick.
    https://psvita.xyz/projects/psvita/workshop/modkit/Start.html
 
+   For a crop, open Crop Studio. Pick Ruby Radish. Draw a stripe
+   on the ripe root. Its seeds are the radishes you harvest.
+   https://psvita.xyz/projects/psvita/workshop/modkit/Crops.html
+
 3  Try it
    Choose Download mod ZIP. Extract it on your computer. Close
    Minecraft and use VitaShell to copy the folder inside ux0/zerom/packs/
@@ -29,10 +33,15 @@ Building furniture? Start here. No compiler or ID list is needed.
    In a fresh Creative world, press Square and choose Items, then
    Building. Place the fridge with L. Empty your hand and tap L to open it.
 
+   Testing the radish? Find it in Food. Use a hoe on dirt near
+   water, then press L with the radish on the farmland. Use bone
+   meal from Materials until your stripe appears. Press L on a ripe
+   plant to leave a new sprout. Sun Berry uses seeds from Materials.
+
 4  Share a collection
    Make each design with a different key. Use @fern_fridge in another
-   recipe, or @mekanism_steel_ingot for Workshop steel. In either editor
-   choose Check my pack. Select your saved .zmb and .zmi files together.
+   recipe, or @mekanism_steel_ingot for Workshop steel. In any Studio
+   choose Check my pack. Select the .zmb, .zmi and .zmc files together.
    Download checked pack gives you individual projects in one ZIP.
    Combine into one file gives you a ZIP with one small .zmp inside.
    Copy that .zmp to ux0:zerom/packs/. Keep one copy of each design.
@@ -41,7 +50,7 @@ Building furniture? Start here. No compiler or ID list is needed.
 Keep each key when you update a design. Back up all of ux0:zerom/
 including nativekeys.a, nativekeys.b, blockkeys.a and blockkeys.b
 if present. Keep those private files with your mods and saves.
-Use a new world for Beta 6. There is no older-world converter.
+Use a new world for Beta 7. There is no older-world converter.
 
 ALREADY WRITING C++?
 Start with the full kit. Follow the setup guide, then try in PowerShell

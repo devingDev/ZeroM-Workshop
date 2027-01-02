@@ -2,6 +2,7 @@
 #include "gamemodloader.h"
 #include "service_table.h"
 #include "zerom_content.h"
+#include "zerom_crops.h"
 #include "content_ids.h"
 #include "devstate.h"
 #include "offsets_50974E2C.h"   /* OFF_ITEM_BYID */
@@ -16,6 +17,10 @@
 #include <psp2/io/fcntl.h>
 #include <stdio.h>
 #include <string.h>
+
+void *cropService(ZeroMData *api);
+void releaseCrops(void);
+void sealCrops(void);
 
 ZeroMData zeroMData;
 
@@ -210,6 +215,7 @@ void gameItemsReadyNow(void){
     runPending(itemsPending, &itemsPendingCount);
     sealPacks();
     runPending(finalItems, &finalCount);
+    sealCrops();
     itemicons_seal(1);
 }
 void gameCreativeReadyNow(void){
@@ -466,6 +472,8 @@ void initModApi(uint32_t gameTextBase, uint32_t gameDataBase){
     zeroMData.registerService = registerService;
     zeroMData.getService = getService;
     registerService(ZEROM_CONTENT_SERVICE, &content);
+    growers = (const ZeroMCrops *)cropService(&zeroMData);
+    registerService(ZEROM_CROPS_SERVICE, (void *)growers);
     wsBind(&workshopIds,NULL);
     registerService(WORKSHOP_IDS_SERVICE,&workshopIds);
     registerService(ZEROM_NATIVE_SERVICE,(void *)&nativeStatus);
@@ -619,6 +627,7 @@ void unloadGameMods(void)
     memset(&services, 0, sizeof services);
     /* Add-ons can use Workshop services. Stop dependants before their providers. */
     while (countGameMods > 0) closeGameMod(loadedGameMods[--countGameMods].id);
+    releaseCrops();
     if (nativeLive) {game_free(nativeLive);nativeLive=NULL;}
     clearModStrings();
     free(loadedGameMods);

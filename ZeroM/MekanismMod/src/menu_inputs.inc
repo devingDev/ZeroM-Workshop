@@ -14,7 +14,7 @@ static bool ingredient(int type, const Slot &s, CanSmelt canSmelt)
     case M_ENRICH: case M_CRUSH: case M_SMELT: case M_INFUSE:
         return recipeFor(base,s) >= 0 || (base == M_SMELT && canSmelt());
     case M_SEPARATOR: return s.item == itemById(WATER_BUCKET) && !s.aux;
-    case M_CLOCHE: return cropOf(s) != nullptr;
+    case M_CLOCHE: { Crop other{}; return cropOf(s,&other) != nullptr; }
     case M_FARM: return s.item == ourItem(MOB_CARD);
     case M_FLUID_TANK:
         return !s.aux && (s.item == itemById(BUCKET) || s.item == itemById(WATER_BUCKET));

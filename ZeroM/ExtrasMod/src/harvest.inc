@@ -12,6 +12,7 @@ typedef bool (*Use)(void *, void *, const Pos *, void *, void **, int, void *, f
 typedef uint32_t (*Prompt)(void *, void *);
 static struct { void *block; void **own, **game; } blocks[BLOCKS];
 static bool installed;
+static const ZeroMCrops *plants;
 
 static void *stateOf(int key) { return (*static_cast<void ***>(zitems::gameData(STATE_TABLE)))[wsids::gameState(key) + 1]; }
 static void **gameTable(void *block)
@@ -23,6 +24,12 @@ static void **gameTable(void *block)
 struct World : tree::Blocks {
     ServerPlayer *player;
     World(Level *l, ServerPlayer *p) : tree::Blocks(l), player(p) {}
+    bool shared(const Pos &p,int key)
+    {
+        if (!plants) return false;
+        int state = wsids::gameState(key);
+        return zgrow::canPick(plants->byState(state),state) && plants->pick(level,&p,player) != 0;
+    }
     bool cut(const Pos &p, const Crop &crop)
     {
         const int look = gameFn<int (*)(void *)>(STATE_ID)(state(p));
@@ -51,6 +58,20 @@ static int heldItem(ServerPlayer *player)
     return item ? zitems::itemIdOf(item) : 0;
 }
 
+static int enabled() { return featureEnabled(F_HARVEST); }
+static int group(void *level,const void *pos,void *who)
+{
+    auto *player = static_cast<ServerPlayer *>(who);
+    if (!player || !pos || player->getLevel() != level || !player->isAlive() || !enabled()) return 0;
+    World world(static_cast<Level *>(level),player);
+    return take(world,*static_cast<const Pos *>(pos),hoe(heldItem(player)));
+}
+static void connect()
+{
+    plants = static_cast<const ZeroMCrops *>(zm->getService ? zm->getService(ZEROM_CROPS_SERVICE) : nullptr);
+    if (!plants || plants->version != 1 || plants->bytes < sizeof(*plants) ||
+        plants->onHarvest(enabled,group)) plants = nullptr;
+}
 static bool use(void *self, void *level, const Pos *pos, void *state, void **who, int hand, void *side,
                 float x, float y, float z, bool soundOnly)
 {
@@ -58,9 +79,7 @@ static bool use(void *self, void *level, const Pos *pos, void *state, void **who
         return reinterpret_cast<Use>(gameTable(self)[USE_SLOT])(self,level,pos,state,who,hand,side,x,y,z,soundOnly);
     auto *player = who ? static_cast<ServerPlayer *>(*who) : nullptr;
     if (soundOnly || field<uint8_t>(level,0x170)) return true;      // the display side only swings the arm
-    if (!player || player->getLevel() != level || !player->isAlive()) return false;
-    World world(static_cast<Level *>(level),player);
-    const int n = take(world,*pos,hoe(heldItem(player)));
+    const int n = group(level,pos,player);
     LOG("harvest at %d %d %d: %d",pos->x,pos->y,pos->z,n);
     return n > 0;
 }
@@ -83,7 +102,7 @@ static void ready()
     if (zm->onUnload(uninstall,nullptr) != 0) return;
     int n = 0;
     for (int i = 0; i < BLOCKS; ++i) {
-        void *state = stateOf(blockAt(i) << 4);     // the last four are the Kitchen's, when it is installed
+        void *state = stateOf(blockAt(i) << 4);
         void *block = state ? reinterpret_cast<void *(*)(void *)>((*static_cast<void ***>(state))[0xB8/4])(state) : nullptr;
         if (!block) continue;
         void **game = *static_cast<void ***>(block);

@@ -2440,6 +2440,8 @@ int module_start(SceSize, const void *)
 
 int module_stop(SceSize, const void *)
 {
+    // A failed registry preflight can unload the descriptor before start().
+    if (!zm) return SCE_KERNEL_STOP_SUCCESS;
     // nothing of ours may stay in the game's objects: vtable slots and the item's name mappers
     driveUninstall(nullptr);   // normally already done by the onUnload task
     restoreSlots();

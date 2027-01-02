@@ -39,7 +39,8 @@ static Set example(int type, const Slot &in, const Slot &second, unsigned beat, 
     switch (base) {
     case M_OVEN: return ovenExample(step);
     case M_CLOCHE: {
-        const Crop *c = in.item ? cropOf(in) : &CROPS[beat % (sizeof CROPS / sizeof *CROPS)];
+        Crop other{};
+        const Crop *c = in.item ? cropOf(in,&other) : &CROPS[beat % (sizeof CROPS / sizeof *CROPS)];
         return c ? Set{{c->plant,0,1},{},{c->product,0,c->yield}} : Set{};
     }
     case M_FARM: return {{MOB_CARD,0,1},{BIO_FUEL,0,1},{}};

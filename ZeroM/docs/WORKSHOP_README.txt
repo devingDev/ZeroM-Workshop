@@ -1,7 +1,7 @@
-WORKSHOP 93 BETA 6  |  Minecraft PS Vita EU 1.84  |  PCSB00560
+WORKSHOP 93 BETA 7  |  Minecraft PS Vita EU 1.84  |  PCSB00560
 
 First time? Start at FIRST INSTALL below. You need ioPlus.
-Adding your own items or blocks? Read QUICK-START.txt.
+Adding your own items, blocks or crops? Read QUICK-START.txt.
 The online guide is at https://psvita.xyz/projects/psvita/workshop/
 
 UPDATING FROM AN EARLIER WORKSHOP 93
@@ -14,11 +14,11 @@ UPDATING FROM AN EARLIER WORKSHOP 93
 3. Copy all eight .suprx files from ux0/zerom/ into ux0:zerom/.
    Seven are gameplay mods. The eighth is zeromkit.suprx, one shared
    reader for every Studio collection. Move older or duplicate
-   plugins to your PC. Rebuild old compiled Studio add-ons with 1.5.
+   plugins to your PC. Rebuild old compiled Studio add-ons with 1.6.
    Keep all project folders. Keep nativekeys.a, nativekeys.b,
    blockkeys.a and blockkeys.b with the matching mods and saves
    when present. Never share these files or delete them to make room.
-   Beta 6 assigns new numbers. No older-world conversion is included.
+   Keep old saves with the matching setup. No conversion is included.
 4. Restart Minecraft. Hold Select, tap L, release both, then tap R.
    Under Mods check for ModKit Studio, Netherite and Game Mode Switcher.
    The empty reader starts with zero projects. Resolve errors before
@@ -26,12 +26,15 @@ UPDATING FROM AN EARLIER WORKSHOP 93
 
 WHAT'S NEW
 
-The bundled mods and native C++ add-ons can now get numbers by key.
-Try the C++ worktable and shelf or learn how to add your own models.
-https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#native
+Grow Ruby Radish or Sun Berry in your own garden. Crop Studio lets
+you draw four stages, choose what to plant and set what drops. One
+reader runs all your Studio designs. Kitchen uses the shared crop
+service for its sixteen plants. Try the pictures and first harvest.
+https://psvita.xyz/projects/psvita/workshop/modkit/#crop
 
-Make items and blocks in the browser without choosing numbers.
-https://psvita.xyz/projects/psvita/workshop/modkit/
+For C++ projects, Plot Watch counts ripe plants from both sources.
+https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#crop-studio
+
 Use Auto and keep the same key for updates. For example, use
 @mekanism_steel_ingot in a recipe. Keep a backup of the entire
 ux0:zerom/ directory with your saves. Never share your key files.

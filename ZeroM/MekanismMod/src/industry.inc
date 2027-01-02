@@ -243,7 +243,8 @@ static int clocheStep(const PipezStorageApi *api, void *level, void *be, void *c
     u.source = (u.channels & PIPE_WATER_SOURCE) || (visible && touchesSource(level,be,u));
     const Slot seed = readSlot(c,SLOT_IN);
     if (!seed.item) return NEED_SEED;
-    const Crop *crop = cropOf(seed);
+    Crop other{};
+    const Crop *crop = cropOf(seed,&other);
     if (!crop || seed.count != 1) return BAD_INPUT;
     void *product = itemById(crop->product);
     const Slot out = readSlot(c,SLOT_OUT);

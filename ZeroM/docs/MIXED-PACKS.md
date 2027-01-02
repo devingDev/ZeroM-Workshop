@@ -1,14 +1,22 @@
 # Mixed packs on PCSB00560 1.84
 
-**Workshop 93 Beta 6 and ModKit 1.5** · First time here? Open `QUICK-START.txt` or follow the [illustrated tutorial](https://psvita.xyz/projects/psvita/workshop/modkit/).
+**Workshop 93 Beta 7 and ModKit 1.6** · First time here? Open `QUICK-START.txt` or follow the [illustrated tutorial](https://psvita.xyz/projects/psvita/workshop/modkit/).
 
 ## Give someone your mod
 
 1. Give every design its own permanent key, for example `fern_fridge`. Leave the number on **Auto**. Recipes can refer to `@fern_fridge` or `@mekanism_steel_ingot`. Replacing a texture keeps the same key.
-2. Choose **Check my pack** in either Studio. Select all the saved `.zmb` and `.zmi` projects you want to share. Resolve conflicts and check the required ingredients.
+2. Choose **Check my pack** in any Studio. Select all the saved `.zmb`, `.zmi` and `.zmc` projects you want to share. Resolve conflicts and check the required ingredients.
 3. **Download checked pack** keeps projects separate. **Combine into one file** produces one compact `.zmp` in the ZIP. Check a `.zmp` here and choose **Download checked pack** to get the editable files again.
 4. Close Minecraft and extract the ZIP. Copy only the included folder or `.zmp` to `ux0:zerom/packs/`. Use one copy of each project. Keep executable `.suprx` files directly in `ux0:zerom/`. Install native plugins only from authors you trust.
 5. Restart. Hold Select, tap L, release both, tap R and open **ModKit Studio**. Check for missing and skipped projects. Try a new solo world first.
+
+## Add a crop
+
+[Crop Studio](https://psvita.xyz/projects/psvita/workshop/modkit/Crops.html) makes one `.zmc` with four pictures for growth and the icons for any new items. For the first harvest, try Ruby Radish. Use `@ruby_radish` in a recipe. The separate key `ruby_radish_crop` identifies the plant in the world. For Sun Berry, plant `@sun_berry_seed` and eat `@sun_berry`. Keep each original key for updates. A linked project must be installed too.
+
+For an individual file, check `ux0:zerom/packs/ruby_radish_crop/crops/ruby_radish_crop.zmc`. For a compact pack, use **Combine into one file**. Do not install the same project twice. When checking a used setup include copies of both `blockkeys` files, where present. Keep those maps private. [Check drops, food value and Cloche support](https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#crop-studio).
+
+The loader exposes [zerom.crops.v1](https://psvita.xyz/projects/psvita/workshop/modkit/source/sdk/common/include/zerom_crops.h.txt). Kitchen registers sixteen crops. The Studio reader registers your projects even on a clean setup without Kitchen. Do not remove Kitchen or any other owner from a used world. The [Plot Watch example](https://psvita.xyz/projects/psvita/workshop/modkit/samples/plotwatch.zip) counts both kinds at the player's request.
 
 ## Build a collection from a script
 
@@ -40,12 +48,12 @@ Replace the inputs with your own project folder. The binary format keeps the pro
 
 ## Test boundaries
 
-The loader checks the EU build and the registry before expanding it. There are 313 groups of 16 designs. Up to 5,008 saved projects can be blocks, items or a mixture. A block's inventory item is included. Missing projects keep their places. The 365 Workshop entries and 15 family declarations use a separate automatic native pool. That leaves 388 native records and 42 whole families on a fresh installation. Keys must be unique across both systems. Native plugins that submit designs through `kit::pack::submit` use the same automatic allocation as file-based projects.
+The loader checks the EU build and the registry before expanding it. There are 313 groups of 16 designs. Studio has 5,008 saved slots. A block or an item uses one. A crop reserves four consecutive stages and one slot for each new item. Every group of up to four plants needs its own family. Texture space and alignment can limit the mix before all slots are filled. A block's inventory item is included. Missing projects keep their places. The 365 Workshop entries and 15 family declarations use a separate automatic native pool. That leaves 388 native records and 42 whole families on a fresh installation. Keys must be unique across both systems. Native plugins that submit designs through `kit::pack::submit` use the same automatic allocation as file-based projects.
 
-A physical Vita loaded 5,008 small item designs and 5,008 small block designs in separate runs. A mixed run loaded 2,500 of each. A single C++ plugin submitted 5,008 projects on Vita3K. Additional mods, complex art and memory pressure affect practical capacity. [Test details](https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#verify).
+In earlier separate load tests a physical Vita loaded 5,008 small item designs and 5,008 small block designs in separate runs. A mixed run loaded 2,500 of each. A single C++ plugin submitted 5,008 projects on Vita3K. Additional mods, complex art and memory pressure affect practical capacity. [Test details](https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#verify).
 
 Use the matching ModKit checkout to build the seven modules with `Build.cmd workshop ../ZeroM-Workshop`. See the kit's `docs/BUILD.md` and `docs/PACKS.md` for examples, validation and recovery. Keep projects, code and checksums together. Never distribute the key maps or a player's settings.
 
 ## Before updating
 
-Use a fresh world for Beta 6. No world conversion is included. Preserve both native files as well as any Studio maps, the matching plugins and worlds. Keep the entire `ux0:zerom/` folder in a private backup. Never hand out your installation's assignment files.
+Use a fresh world for Beta 7. No world conversion is included. Preserve both native files as well as any Studio maps, the matching plugins and worlds. Keep the entire `ux0:zerom/` folder in a private backup. Never hand out your installation's assignment files.

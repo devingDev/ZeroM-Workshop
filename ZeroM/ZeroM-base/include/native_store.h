@@ -50,7 +50,7 @@ static inline int nativeCommit(NativeFiles *f, const NativeBook *book, NativeRea
 }
 
 /* Read existing Studio key names before committing new native claims.
- * ZBK1..3 assign the part after ':' to one exact project. Check both
+ * ZBK1..4 assign the part after ':' to one exact project. Check both
  * mirrored files without bringing a second copy of a large pack into RAM. */
 typedef struct NativeStudioCheck {
     uint32_t checksum;
@@ -68,7 +68,8 @@ static inline void nativeScanStudio(NativePlan *p, NativeStudioCheck *s, const c
         if (ch != '\n') continue;
         s->line[s->used] = 0;
         if (!s->lines) {
-            if (strcmp(s->line,"ZBK1\n") && strcmp(s->line,"ZBK2\n") && strcmp(s->line,"ZBK3\n"))
+            if (strcmp(s->line,"ZBK1\n") && strcmp(s->line,"ZBK2\n") && strcmp(s->line,"ZBK3\n") &&
+                strcmp(s->line,"ZBK4\n"))
                 s->broken = 1;
             s->checksum = 2166136261u;
         } else if (s->line[0] == '#') {

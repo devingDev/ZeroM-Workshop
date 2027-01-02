@@ -121,7 +121,8 @@ static int describe(int type, const Upgrades &u, const View &v, char *out, int s
     if (u.status != RUNNING) return say(out,size,toneOf(u.status),workText(u.status));
     switch (type) {
     case M_CLOCHE: {
-        const Crop *crop = cropOf(readSlot(v.container,SLOT_IN));
+        Crop other{};
+        const Crop *crop = cropOf(readSlot(v.container,SLOT_IN),&other);
         sceClibSnprintf(out,size,"Growing %s %d%%",crop ? crop->name : "crops",percent(u.work,CLOCHE_STEPS));
         return STATUS_GOOD;
     }

@@ -1,4 +1,5 @@
 #define ZEROM_WORKSHOP_RUNTIME 1
+#include "zerom_crops.h"
 // Workshop machines for Minecraft PS Vita 1.84. See docs/MEKANISM_UI.md
 // for the screen pipeline and docs/GAME_RE_NOTES.md for the native layouts.
 //
@@ -618,7 +619,8 @@ static volatile int openH2, openO2, openWater, openWork, openStatus, openY, open
 namespace mobCards { static void onItems(); }
 static volatile int openCard, openSteps, openNeed;   // the open Mob Farm: card data, exchanges per job, FE/t it needs
 static const mobs::Drop *volatile openAim;
-static const Crop *volatile openCrop;   // what the open Cloche grows
+static volatile int openCropYield;
+static const char *volatile openCrop;   // what the open Cloche grows
 static volatile int openRoutes, openPipeWater, openDirect, openGasCapacity, openWaterCapacity, openNetCapacity;
 static volatile int storedH2, storedO2, storedEthylene, openReserves[NUM_INF];
 static volatile bool openWireless, openRecovery, openSlow;     // openSlow: the big Coke Oven
@@ -694,8 +696,12 @@ static void snapshotOpen(void *be, int type, const Upgrades *up)
             openSteps = ovenSteps(containerOf(be),openSlow);
             openOvenLoad = ovenLoad(containerOf(be),openSlow,openOven == MAKING_STEEL);
         }
-        if (type == M_CLOCHE)
-            openCrop = cropOf(readSlot(containerOf(be),SLOT_IN));
+        if (type == M_CLOCHE) {
+            Crop other{};
+            auto c = cropOf(readSlot(containerOf(be),SLOT_IN),&other);
+            openCropYield = c ? c->yield : 0;
+            openCrop = c ? c->name : nullptr;
+        }
         if (type == M_FARM) {
             const FarmPlan p = farmPlan(readSlot(containerOf(be),SLOT_IN),up && up->extra ? readExtraSlot(up->extra,FILTER_FIRST) : Slot{});
             openCard = p.card.data();
@@ -1332,11 +1338,11 @@ static void updateMachineLabels(void *scene)
         if (type == M_OVEN)
             ovenLabels(top,buf,sizeof buf);
         else if (type == M_CLOCHE) {
-            const Crop *crop = openCrop;
+            const char *crop = openCrop;
             if (openStatus == RUNNING && crop) {
-                sceClibSnprintf(buf,sizeof buf,"Growing %s  %d%%",crop->name,100*openWork/CLOCHE_STEPS);
+                sceClibSnprintf(buf,sizeof buf,"Growing %s  %d%%",crop,100*openWork/CLOCHE_STEPS);
                 appendAscii(top,0,48,buf);
-                sceClibSnprintf(buf,sizeof buf,"%d FE/t   %d every 30 s",openRate,crop->yield);
+                sceClibSnprintf(buf,sizeof buf,"%d FE/t   %d every 30 s",openRate,openCropYield);
             } else if (openStatus == CROP_STOCKED || openStatus == BIO_STOCKED)
                 sceClibSnprintf(buf,sizeof buf,"Resumes below %d in storage",CLOCHE_STOCK);
             else if (openStatus == NEED_WATER)
@@ -3066,6 +3072,8 @@ static void startFunction(ZeroMData *z)
     }
     init(z);
     if (!wsids::numbers) { LOG("Missing Workshop ID service"); return; }
+    sharedCrops = static_cast<const ZeroMCrops *>(z->getService ? z->getService(ZEROM_CROPS_SERVICE) : nullptr);
+    if (sharedCrops && (sharedCrops->version != 1 || sharedCrops->bytes < sizeof(*sharedCrops))) sharedCrops = nullptr;
     z->registerService("zerom.pipefaces.v1",reinterpret_cast<void *>(pipeFaces));
     z->registerService("workshop.death.v1",reinterpret_cast<void *>(deathRecord));
     z->registerService(BIG_TORCH_SERVICE,reinterpret_cast<void *>(torchTable));
@@ -3407,6 +3415,8 @@ int module_start(SceSize, const void *)
 
 int module_stop(SceSize, const void *)
 {
+    // A failed registry preflight can unload the descriptor before start().
+    if (!zm) return SCE_KERNEL_STOP_SUCCESS;
     sounds::stop();
     // nothing of ours may stay in the game's objects: vtable slots, the items' name mappers, the entity flag
     entityUninstall(nullptr);   // normally already done by the onUnload task

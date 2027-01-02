@@ -203,7 +203,7 @@ def test_cpp(mode='normal', sync_guide=False, frame_report=None):
                        'ZeroM-base/tests/registries.cpp', 'ZeroM-base/tests/mod_discovery.cpp',
                        'ZeroM-base/tests/workshop_services.cpp', 'ZeroM-base/tests/pack_index.cpp',
                        'ZeroM-base/tests/native_slots.cpp', 'ZeroM-base/tests/native_store.cpp',
-                       'ZeroM-base/tests/workshop_atlas.cpp',
+                       'ZeroM-base/tests/workshop_atlas.cpp', 'ZeroM-base/tests/shared_crops.cpp',
                        'PipezMod/tests/workshop_recipes.cpp', 'PipezMod/tests/storage.cpp', 'PipezMod/tests/waystones.cpp', 'PipezMod/tests/backpack.cpp', 'PipezMod/tests/wand.cpp',
                        'ExtrasMod/tests/sorting.cpp', 'ExtrasMod/tests/magnet.cpp', 'ExtrasMod/tests/food_info.cpp', 'ExtrasMod/tests/item_text.cpp',
                        'ExtrasMod/tests/movement.cpp', 'ExtrasMod/tests/nap.cpp', 'ExtrasMod/tests/harvest.cpp', 'KitchenMod/tests/crops.cpp', 'KitchenMod/tests/dishes.cpp', 'KitchenMod/tests/metals.cpp', 'KitchenMod/tests/orchard.cpp', 'BeyondMod/tests/places.cpp', 'BeyondMod/tests/ray.cpp', 'BeyondMod/tests/torch.cpp', 'MekanismMod/tests/solar.cpp', 'MekanismMod/tests/oven.cpp', 'MekanismMod/tests/reactor.cpp', 'MekanismMod/tests/foundry.cpp', 'MekanismMod/tests/sounds.cpp', 'ExtrasMod/tests/comfort.cpp', 'ExtrasMod/tests/hands.cpp', 'ExtrasMod/tests/volumes.cpp', 'ExtrasMod/tests/tree.cpp', 'ExtrasMod/tests/keep_inventory.cpp',
@@ -216,7 +216,7 @@ def test_cpp(mode='normal', sync_guide=False, frame_report=None):
 
         def compile_test(source):
             exe = Path(tmp) / (Path(source).stem + '.exe')
-            extra = {'registries': ['-Wno-comment'], 'backpack': ['-Wno-invalid-offsetof']}.get(exe.stem, [])
+            extra = {'shared_crops': ['-Icommon/include'], 'registries': ['-Wno-comment'], 'backpack': ['-Wno-invalid-offsetof']}.get(exe.stem, [])
             # Compilers started together can pick the same scratch names on Windows.
             own = Path(tmp) / ('cc_' + exe.stem)
             own.mkdir()
@@ -335,8 +335,8 @@ def modkit():
     """The ModKit release and a source checkout use the same layout."""
     kit = Path(os.environ.get('ZEROM_MODKIT') or ROOT.parent.parent / 'ZeroM-ModKit').resolve()
     if not (kit / 'modkit.py').is_file() or not (kit / 'runtime/mod.cpp').is_file():
-        raise SystemExit('Extract ZeroM-ModKit 1.5 beside ZeroM-Workshop or set ZEROM_MODKIT to its folder.')
-    for key in ('zerom_workshop_keys.h', 'zerom_packs.h', 'zerom_content.h', 'zerom_native.h',
+        raise SystemExit('Extract ZeroM-ModKit 1.6 beside ZeroM-Workshop or set ZEROM_MODKIT to its folder.')
+    for key in ('zerom_workshop_keys.h', 'zerom_packs.h', 'zerom_content.h', 'zerom_native.h', 'zerom_crops.h',
                 'workshop_ids.h', 'workshop_recipes.h', 'pipez_api.h'):
         ours = ROOT / 'common/include' / key
         theirs = kit / 'sdk/common/include' / key

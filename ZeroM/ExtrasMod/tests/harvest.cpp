@@ -1,5 +1,6 @@
 // Harvest and replant: which plants, how far a hoe reaches, and where every seed goes.
 #include "../src/harvest.h"
+#include "../../common/include/farm_crops.h"
 #include <assert.h>
 #include <initializer_list>
 #include <map>
@@ -38,6 +39,16 @@ static const Pos *landing(Level *, const Pos *p) { return p; }
 #include "../src/vein_drops.inc"
 using namespace harvest;
 
+#define KITCHEN_CROP(c) {farm::FIRST_BLOCK + (c) / farm::PER_BLOCK,3,farm::RIPE,farm::plantedOf(c),0}
+#define KITCHEN_FOUR(c) KITCHEN_CROP(c), KITCHEN_CROP(c + 1), KITCHEN_CROP(c + 2), KITCHEN_CROP(c + 3)
+static const Crop KITCHEN[farm::CROPS] = {KITCHEN_FOUR(0), KITCHEN_FOUR(4), KITCHEN_FOUR(8), KITCHEN_FOUR(12)};
+#undef KITCHEN_FOUR
+#undef KITCHEN_CROP
+static const Crop *expected(int key)
+{
+    if (farm::isCrop(key)) return farm::stageOf(key) >= farm::RIPE ? &KITCHEN[farm::cropOf(key)] : nullptr;
+    return ripe(key);
+}
 static std::mt19937 rng(11);
 struct Field {
     std::map<std::tuple<int,int,int>,int> keys;
@@ -45,6 +56,13 @@ struct Field {
     int cuts = 0, plants = 0, dropped = 0;
     int &at(const Pos &p) { return keys[std::make_tuple(p.x,p.y,p.z)]; }
     int read(const Pos &p) { return at(p); }
+    bool shared(const Pos &p,int key)
+    {
+        const auto *c = expected(key);
+        if (!farm::isCrop(key) || !c || !cut(p,*c)) return false;
+        plant(p,young(key,*c));
+        return true;
+    }
     void drop(int id, int aux, int n)
     {
         Level level;
@@ -59,7 +77,7 @@ struct Field {
     bool cut(const Pos &p, const Crop &crop)
     {
         if (!allowed) return false;
-        assert(ripe(at(p)) == &crop);
+        assert(expected(at(p)) == &crop);
         vein::spare = {crop.seed,crop.aux,true};
         const int before = dropped;
         int lying = 0;
@@ -87,18 +105,18 @@ int main()
 {
     int plants = 0;
     for (int key = 0; key < 319 << 4; ++key) {
-        const Crop *c = ripe(key);
+        const Crop *c = expected(key);
         const int id = key >> 4, data = key & 15;
         const bool want = ((id == 59 || id == 141 || id == 142) && (data & 7) == 7) || ((id == 207 || id == 115) && (data & 3) == 3) ||
                           (id == 127 && data >> 2 >= 2) || (id >= 284 && id <= 287 && (data & 3) == 3);
         assert((c != nullptr) == want);
         if (!c) continue;
         const int fresh = young(key,*c);
-        assert(!ripe(fresh) && fresh >> 4 == id && (id != 127 || ((fresh ^ key) & 3) == 0));
+        assert(!expected(fresh) && fresh >> 4 == id && (id != 127 || ((fresh ^ key) & 3) == 0));
         if (farm::isCrop(key)) assert(farm::cropOf(fresh) == farm::cropOf(key) && !farm::stageOf(fresh) && c->seed == farm::plantedOf(farm::cropOf(key)));
         ++plants;
     }
-    assert(!ripe(-1) && hoe(290) && hoe(294) && hoe(1006) && !hoe(0) && !hoe(295));
+    assert(!expected(-1) && hoe(290) && hoe(294) && hoe(1006) && !hoe(0) && !hoe(295));
     static const int KINDS_AND_MORE[] = {0,1,2,59,60,104,105,115,127,141,142,207,83,284,286,287};
     int single = 0, wide = 0;
     for (int round = 0; round < 40000; ++round) {
@@ -108,13 +126,13 @@ int main()
             f.at({x,y,z}) = KINDS_AND_MORE[rng() % 16] << 4 | int(rng() % 2 ? 7 : rng() % 16);
         const auto before = f.keys;
         const Pos at = {0,4,0};
-        const Crop *aim = ripe(f.at(at));
+        const Crop *aim = expected(f.at(at));
         const bool big = round & 1;
         const int n = take(f,at,big);
         assert(n == f.cuts && n == f.plants && (n > 0) == (aim && f.allowed) && n <= (big ? 9 : 1));
         for (auto &k : before) {
             const int x = std::get<0>(k.first), y = std::get<1>(k.first), z = std::get<2>(k.first), now = f.keys[k.first];
-            const Crop *c = ripe(k.second);
+            const Crop *c = expected(k.second);
             const bool own = !x && !z && y == 4;
             const bool near = y == 4 && x*x <= 1 && z*z <= 1 && big && c && c->block != 127 && aim && aim->block != 127;
             const bool taken = n && (own || near);

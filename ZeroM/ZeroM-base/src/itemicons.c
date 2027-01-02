@@ -207,6 +207,13 @@ static const uint8_t *pixelAt(const ModIcon *icon, int n)
 int contentIconRoom(int type)
 {
     if (type == -1) return MAX_ICONS - iconCount;
+    if (type == 2) {
+        if (!expanded) return 0;
+        int start = 34;
+        if (usedCells[0] > 2) start = freeCell(0,usedCells[0]-1).row + 1;
+        int left = (gridHeight-start)/2 * gridWidth - clearCells;
+        return left < MAX_ICONS-iconCount ? left : MAX_ICONS-iconCount;
+    }
     if ((unsigned)type > 1) return 0;
     int left = freeCount(type) - usedCells[type];
     if (!type && expanded) left -= gridWidth * (gridHeight - clearFrom(clearCells));
@@ -217,6 +224,8 @@ int contentIconRoom(int type)
 static int registerIcon(const uint16_t *name, const uint8_t *rgba, int atlasType, int borrow,
                         const uint8_t *palette)
 {
+    const int plant = atlasType == 2 && palette && expanded;
+    if (plant) atlasType = 0;
     if (!name || !rgba || (atlasType != 0 && atlasType != 1))
         return -1;
     uint32_t hash = 2166136261u;
@@ -231,7 +240,7 @@ static int registerIcon(const uint16_t *name, const uint8_t *rgba, int atlasType
         if (sameName(icons[i].name, name))
             return setPixels(&icons[i], rgba, borrow, palette) ? i : -1;
     }
-    const int clear = atlasType == 0 && expanded && !palette && clearTop(rgba);
+    const int clear = plant || (atlasType == 0 && expanded && !palette && clearTop(rgba));
     int room = usedCells[atlasType] < freeCount(atlasType);
     if (clear)
         room = clearFrom(clearCells + 1) >= 34 &&
@@ -260,7 +269,7 @@ static int registerIcon(const uint16_t *name, const uint8_t *rgba, int atlasType
  * heap per icon. Only texture stitch and resource pack changes read them. */
 int contentIndexedIcon(const uint16_t *name, const uint8_t *pixels, const uint8_t *colours, int type)
 {
-    if (!pixels || !colours || (unsigned)type > 1) return -1;
+    if (!pixels || !colours || (unsigned)type > 2 || (type == 2 && !expanded)) return -1;
     for (int k = 0; k < 256; ++k)
         if (pixels[k] >= 16 || (!type && colours[4*pixels[k]+3] != 255)) return -1;
     return registerIcon(name, pixels, type, 1, colours);

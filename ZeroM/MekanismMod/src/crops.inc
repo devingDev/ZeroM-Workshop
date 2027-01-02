@@ -24,10 +24,27 @@ static const Crop CROPS[] = {
     KITCHEN(12, "strawberries"), KITCHEN(13, "blueberries"), KITCHEN(14, "grapes"), KITCHEN(15, "pineapples"),
 #undef KITCHEN
 };
-static const Crop *cropOf(const Slot &s)
+#ifdef ZEROM_WORKSHOP_RUNTIME
+static const ZeroMCrops *sharedCrops;
+#endif
+static const Crop *cropOf(const Slot &s,Crop *other=nullptr)
 {
     if (!s.item || s.aux || s.tagged) return nullptr;
     for (const Crop &c : CROPS)
         if (s.item == itemById(c.plant)) return &c;
+#ifdef ZEROM_WORKSHOP_RUNTIME
+    // Use a caller-owned record so status and simulation can run in parallel.
+    // No unbounded per-frame provider scan and no implicit Crusher recipes.
+    if (other && sharedCrops) {
+        auto p = sharedCrops->bySeed(wsids::gameItem(itemIdOf(s.item)));
+        if (p && (p->growth.flags & ZC_CLOCHE)) {
+            int n = p->growth.drops[ZC_RIPE].fruitMin;
+            *other = {wsids::localItem(p->plant),wsids::localItem(p->produce),n > 1 ? 2 : 1,false,p->name};
+            return other;
+        }
+    }
+#else
+    (void)other;
+#endif
     return nullptr;
 }

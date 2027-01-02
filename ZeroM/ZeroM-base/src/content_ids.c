@@ -26,6 +26,7 @@ static const Check checks[] = {
 #define COUNT(a) (sizeof(a) / sizeof((a)[0]))
 static SceUID applied[COUNT(bounds)];
 static int numApplied, limit;
+int contentFamilyLimit(void) { return limit ? limit : CONTENT_NATIVE; }
 _Static_assert(CONTENT_END <= 4096, "12-bit block IDs");
 _Static_assert(COUNT(bounds) == 273, "Unreviewed block registry manifest");
 
