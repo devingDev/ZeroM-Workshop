@@ -35,8 +35,8 @@ static void refreshPipe(void *arg)
     for (int d=0;d<6;++d) {
         int x=p.x+DX[d],y=p.y+DY[d],z=p.z+DZ[d];
         void *state=stateAt(level,x,y,z);
-        int code=state ? field<int>(state,8) : 0;
-        const char *name = blockName ? blockName(code) : nullptr;
+        int code=state ? wsids::localState(field<int>(state,8)) : 0;
+        const char *name = blockName ? blockName(wsids::gameState(code)) : nullptr;
         bool endpoint=false;
         if (code && (code>>4)!=PIPE_ID) {
             SharedPtr c=containerAtAny(level,x,y,z);

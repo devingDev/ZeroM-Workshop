@@ -100,7 +100,7 @@ struct Blocks {
             loaded |= bit;
         }
         void *block = state(p);
-        return block ? fruits::asGame(field<int>(block,8)) : -1;      // fruit trees fall like the game's
+        return block ? fruits::asGame(wsids::localState(field<int>(block,8))) : -1;      // fruit trees fall like the game's
     }
 };
 

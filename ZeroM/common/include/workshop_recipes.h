@@ -3,7 +3,9 @@
 #include <stdint.h>
 #include "workshop_marks.h"
 
+// The public view carries live engine item IDs, including native additions.
 #define WORKSHOP_RECIPES_SERVICE "workshop.recipes.v13"
+#define WORKSHOP_RECIPE_SYMBOLS "workshop.cards.symbols"
 
 // Optional service, owned by MekanismMod. One immutable
 // catalogue for the journal. Our own cards and items come first and fit in a

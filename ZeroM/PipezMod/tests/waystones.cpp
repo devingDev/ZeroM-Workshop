@@ -1,3 +1,4 @@
+#include "../../common/include/workshop_ids.h"
 // Host tests for the production Waystone rules, block halves, list and travel.
 // Only the game's world and player calls are simulated.
 #include <cassert>

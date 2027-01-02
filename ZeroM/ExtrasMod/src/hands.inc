@@ -246,7 +246,7 @@ static int intoChest(void *inventory, Slot *items, void *chest)     // only kind
 }
 static int intoStorage(ServerPlayer *player, void *inventory, Slot *items)      // all but food and torches
 {
-    auto *api = static_cast<const PipezStorageApi *>(zm->getService(PIPEZ_STORAGE_SERVICE));
+    auto *api = static_cast<const PipezStorageApi *>(zm->getService(PIPEZ_LOCAL_STORAGE));
     if (!api || api->version < 6 || !api->craftStock) return -1;
     auto down = [](double v) { const int i = int(v); return v < i ? i - 1 : i; };
     PipeCraftItem any = {TORCH,0,0};

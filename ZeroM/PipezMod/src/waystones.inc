@@ -39,7 +39,7 @@ static void *stateById(int id, int data);
 static void place(void *level, int x, int y, int z, void *state);
 static void *wayWhole(void *state)
 {
-    return state && field<int>(state,8) == ((PIPE_ID << 4) | V_WAYTOP) ? stateById(PIPE_ID,V_WAYSTONE) : state;
+    return state && wsids::localState(field<int>(state,8)) == ((PIPE_ID << 4) | V_WAYTOP) ? stateById(PIPE_ID,V_WAYSTONE) : state;
 }
 static int wayDropAux(void *self, void *state)
 {
@@ -56,7 +56,7 @@ static bool wayRaise(void *level, const BlockPos &p)
 {
     if (ourDataAt(level,p.x,p.y+1,p.z) == V_WAYTOP) return true;
     void *above = stateAt(level,p.x,p.y+1,p.z);
-    if (!above || !waystone::replaceable(field<int>(above,8))) return false;
+    if (!above || !waystone::replaceable(wsids::localState(field<int>(above,8)))) return false;
     place(level,p.x,p.y+1,p.z,stateById(PIPE_ID,V_WAYTOP));
     return true;
 }
@@ -105,7 +105,7 @@ static bool wayClear(void *level, const waystone::Stone &to, waystone::Spot &spo
 {
     return waystone::landing(to,[&](int x, int y, int z) {
         void *st = stateAt(level,x,y,z);
-        return st ? field<int>(st,8) : -1;
+        return st ? wsids::localState(field<int>(st,8)) : -1;
     },[&](int x, int y, int z) {
         void *st = stateAt(level,x,y,z);
         if (!st || blockIdAt(level,x,y,z) == 213) return false;   // magma burns

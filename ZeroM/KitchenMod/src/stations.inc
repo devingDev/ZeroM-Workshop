@@ -28,7 +28,7 @@ static void *sprites[dish::PICTURES];
 
 static const PipezStorageApi *storage()
 {
-    auto *api = static_cast<const PipezStorageApi *>(zm->getService ? zm->getService(PIPEZ_STORAGE_SERVICE) : nullptr);
+    auto *api = static_cast<const PipezStorageApi *>(zm->getService ? zm->getService(PIPEZ_LOCAL_STORAGE) : nullptr);
     return api && api->version >= 6 ? api : nullptr;
 }
 static int blockAt(void *level, int x, int y, int z)
@@ -650,7 +650,7 @@ static bool makeBlock(void *&block, int id, const char16_t *title, void *names, 
     gameFn<void *(*)(void *, float)>(SET_EXPLODEABLE)(block,3.0f);
     {
         GameString name(title);
-        gameFn<void (*)(int, GameWString *, void *)>(crops::REGISTER_BLOCK)(id,&name.s,block);
+        gameFn<void (*)(int, GameWString *, void *)>(crops::REGISTER_BLOCK)(wsids::gameBlock(id),&name.s,block);
     }
     if (!crops::registerStates(block,id)) LOG("block %d has missing variants",id);
     field<bool>(block,NEIGHBOR_LIGHT) = true;

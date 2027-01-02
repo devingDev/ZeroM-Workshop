@@ -3,7 +3,7 @@
 static int blockCode(void *level, int x, int y, int z)
 {
     void *state = stateAt(level, x,y,z);
-    return state ? field<int>(state, 8) : -1;
+    return state ? wsids::localState(field<int>(state, 8)) : -1;
 }
 
 // The reactor block at the centre of any side, one block above the floor. The two
@@ -183,7 +183,7 @@ static bool slowOven(void *level, void *be)
 {
     const BlockPos &p = field<BlockPos>(be,BE_POS);
     void *state = stateAt(level,p.x,p.y,p.z);
-    return state && coke::facing(field<int>(state,8));
+    return state && coke::facing(wsids::localState(field<int>(state,8)));
 }
 enum OvenStep { BAKE_COAL, MAKING_COKE, MOVE_COKE, ADD_COKE, ADD_IRON, MAKING_STEEL, TAKE_STEEL,
                 OVEN_BLOCKED, OVEN_WRONG };

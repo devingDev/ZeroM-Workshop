@@ -39,7 +39,7 @@ static void tick(void *be, void *level, int type)
     Say why = COVERED;
     int made = 0;
     void *state = stateAt(level,x,y,z);
-    const int tier = state && is(field<int>(state,8)) ? tierOf(field<int>(state,8) & 15) : -1;
+    const int tier = state && is(wsids::localState(field<int>(state,8))) ? tierOf(field<int>(state,8) & 15) : -1;
     if (u->working == OPEN && data && tier >= 0)
         made = output(tier,dim,x,z,int(daylight::dayTime(data) % 24000),dim == 0 && vslot<bool (*)(void *)>(data,DATA_RAINING)(data),why);
     // On the Moon and Mars it also made power while nobody was there. A drill on the same line uses it up, see drill::settle.
@@ -106,23 +106,23 @@ struct Bounds { double x0, y0, z0, x1, y1, z1; };
 static const Bounds HULL = {0,0,0,1,TOP / 16.0,1}, WHOLE = {0,0,0,1,1,1};
 static const void *shape(void *self, void *state, void *level, const BlockPos *pos)
 {
-    if (state && shaped(field<int>(state,8))) return is(field<int>(state,8)) ? &HULL : &WHOLE;
+    if (state && shaped(wsids::localState(field<int>(state,8)))) return is(wsids::localState(field<int>(state,8))) ? &HULL : &WHOLE;
     return reinterpret_cast<const void *(*)(void *, void *, void *, const BlockPos *)>(originalShape)(self,state,level,pos);
 }
 static bool solid(void *self, void *state)
 {
-    if (state && shaped(field<int>(state,8))) return false;
+    if (state && shaped(wsids::localState(field<int>(state,8)))) return false;
     return reinterpret_cast<bool (*)(void *, void *)>(originalSolid)(self,state);
 }
 static bool render(void *r, void *state, const BlockPos *pos, void *actual, void *entity)
 {
-    if (!state || !shaped(field<int>(state,8)) || !field<void *>(r,4) || field<bool>(r,0x2C)) return ZEROM_NEXT(render,renderRef,r,state,pos,actual,entity);
+    if (!state || !shaped(wsids::localState(field<int>(state,8))) || !field<void *>(r,4) || field<bool>(r,0x2C)) return ZEROM_NEXT(render,renderRef,r,state,pos,actual,entity);
     struct Box { float v[6]; };                                  // x, y, z, each from and to
     static const Box PANEL_PARTS[] = {{{.375f,.625f,0,STAND_HEIGHT / 16.0f,.375f,.625f}},{{0,1,STAND_HEIGHT / 16.0f,TOP / 16.0f,0,1}}};
     static const float LEG = 2 / 16.0f, HEAD = 9 / 16.0f;        // the drill: a head on four legs, the bit in the middle
     static const Box DRILL_PARTS[] = {{{0,1,HEAD,1,0,1}},{{0,LEG,0,HEAD,0,LEG}},{{1 - LEG,1,0,HEAD,0,LEG}},{{0,LEG,0,HEAD,1 - LEG,1}},{{1 - LEG,1,0,HEAD,1 - LEG,1}},
                                       {{.3125f,.6875f,.25f,HEAD,.3125f,.6875f}},{{.4375f,.5625f,0,.25f,.4375f,.5625f}}};
-    const bool panel = is(field<int>(state,8));
+    const bool panel = is(wsids::localState(field<int>(state,8)));
     const Box *parts = panel ? PANEL_PARTS : DRILL_PARTS;
     const int count = panel ? int(sizeof PANEL_PARTS / sizeof(Box)) : int(sizeof DRILL_PARTS / sizeof(Box));
     Box &now = field<Box>(r,0x14);

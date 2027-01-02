@@ -159,9 +159,10 @@ namespace machineLoad { static void look(void *level, const BlockPos &at, int ty
 namespace blockStatus {
 static int query(void *level, int x, int y, int z, int code, char *out, int size)
 {
+    code = wsids::localState(code);
     if (!level || !out || size < BLOCK_STATUS_SIZE || isClient(level) || !persistence::ready) return STATUS_NONE;
     void *state = stateAt(level,x,y,z);
-    if (!state || field<int>(state,8) != code) return STATUS_NONE;
+    if (!state || wsids::localState(field<int>(state,8)) != code) return STATUS_NONE;
     if (bigMachine::part(code)) {           // any block of a Coke Oven or reactor speaks for its heart
         coke::Spot m;
         if (coke::part(code) ? !cokeOven::find(level,x,y,z,m) : foundry::part(code) ? !foundryBlock::find(level,x,y,z,m) : !reactorShell::find(level,x,y,z,m)) return STATUS_NONE;

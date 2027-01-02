@@ -127,7 +127,7 @@ static bool signalOnly(void *level, const BlockPos &p)
 {
     SignalBlock &s = signals[layoutHash(p.x,p.y,p.z) & 7];
     void *state = stateAt(level,p.x,p.y,p.z);
-    int id = state ? field<int>(state,8) >> 4 : 0;
+    int id = state ? wsids::localState(field<int>(state,8)) >> 4 : 0;
     if (id == 75) id = 76;  // unlit/lit redstone torch
     bool signal = id == 55 || id == 69 || id == 76 || id == 77 || id == 143;
     bool same = signal && s.level == level && s.id == id &&
@@ -330,7 +330,7 @@ struct LayoutQuery {
             return -1;
         ++stats.reads;
         void *state = stateAt(level,x,y,z);
-        return state ? field<int>(state,8) : 0;
+        return state ? wsids::localState(field<int>(state,8)) : 0;
     }
     int variant(int x, int y, int z)
     {

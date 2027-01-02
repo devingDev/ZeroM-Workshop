@@ -230,13 +230,16 @@ extern "C" int devstate_container(void)
 }
 // One copy of the name tables serves the HUD and mod panels on all threads.
 extern "C" const char *packBlockLabel(int code);
+#include "workshop_ids.h"
+extern "C" WorkshopIds workshopIds;
+static inline int workshopState(int code) { return wsState(workshopIds.blockSymbols, code); }
 extern "C" const char *zerom_block_name(int code)
 {
-    if (code >= 261 * 16) {
+    if (code >= 253 * 16) {
         const char *custom = packBlockLabel(code);
         if (custom) return custom;
     }
-    return blockLabel(code);
+    return blockLabel(workshopState(code));
 }
 
 // The native HUD reports the actual count after culling distant bosses.
@@ -276,8 +279,9 @@ extern "C" void devstate_describe(void *server)
     devlook::Status status = {pick.id, STATUS_NONE, {}};
     WandStatusFn wand = reinterpret_cast<WandStatusFn>(getService(BLOCK_STATUS_WAND));
     if (wand) status.tone = wand(server, pick.x, pick.y, pick.z, pick.face, status.text, sizeof status.text);
-    BlockStatusFn describe = status.tone || !devlook::described(pick.code) ? nullptr :
-        reinterpret_cast<BlockStatusFn>(getService(pick.code >> 4 == ZM_BLOCK_KITCHEN || pick.code >> 4 == ZM_BLOCK_FORGE ? BLOCK_STATUS_KITCHEN : BLOCK_STATUS_MACHINES));
+    const int symbol = workshopState(pick.code);
+    BlockStatusFn describe = status.tone || !devlook::described(symbol) ? nullptr :
+        reinterpret_cast<BlockStatusFn>(getService(symbol >> 4 == ZM_BLOCK_KITCHEN || symbol >> 4 == ZM_BLOCK_FORGE ? BLOCK_STATUS_KITCHEN : BLOCK_STATUS_MACHINES));
     if (describe)
         status.tone = describe(p->getLevel(), pick.x, pick.y, pick.z, pick.code, status.text, sizeof status.text);
     status.text[sizeof status.text - 1] = 0;
@@ -288,7 +292,7 @@ extern "C" int target_details(char *out)
 {
     devlook::Pick pick;
     if (!pickBoard.read(pick) || pick.code <= 0) return STATUS_NONE;
-    int grown = devlook::growth(pick.code);
+    int grown = devlook::growth(workshopState(pick.code));
     if (grown >= 0) {
         if (grown == 100) sceClibSnprintf(out, BLOCK_STATUS_SIZE, "Fully grown");
         else sceClibSnprintf(out, BLOCK_STATUS_SIZE, "Growth %d%%", grown);

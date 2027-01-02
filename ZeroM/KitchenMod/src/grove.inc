@@ -256,7 +256,7 @@ static void create()
     field<void *>(block,SOUND_TYPE) = field<void *>(leaves,SOUND_TYPE);
     {
         GameString name(u"zerom_trees");
-        gameFn<void (*)(int, GameWString *, void *)>(crops::REGISTER_BLOCK)(fruits::BLOCK,&name.s,block);
+        gameFn<void (*)(int, GameWString *, void *)>(crops::REGISTER_BLOCK)(wsids::gameBlock(fruits::BLOCK),&name.s,block);
     }
     if (!crops::registerStates(block,fruits::BLOCK)) LOG("trees: block %d has missing stages",int(fruits::BLOCK));
     field<int>(block,LIGHT_BLOCK) = 1;

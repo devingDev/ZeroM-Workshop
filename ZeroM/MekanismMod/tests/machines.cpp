@@ -1,3 +1,4 @@
+#include "../../common/include/workshop_ids.h"
 // Host checks. Use the same machine code and shaped recipe calls as the Vita build.
 #include <algorithm>
 #include <cassert>

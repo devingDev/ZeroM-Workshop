@@ -160,8 +160,33 @@ static bool read(Source &s, void *recipe, const uint32_t *record)
     s.id = itemIdOf(field<void *>(out,II_ITEM));
     s.aux = field<int>(out,II_AUX);
     s.count = field<int>(out,II_COUNT);
-    for (int i = 0; i < 9; ++i) s.cells[i] = grid[i];
+    // The game packs damage in the high byte and a physical item number
+    // below it. Recipe matching uses the same symbols as itemIdOf above.
+    for (int i = 0; i < 9; ++i)
+        s.cells[i] = (grid[i] & 0xff000000u) | wsids::localItem(grid[i] & 0xffffffu);
     return true;
+}
+
+static const uint8_t *publicIcon(int id,int aux) { return recipeIcon(wsids::localItem(id),aux); }
+
+// Both views share recipe rows, pictures and keys. Publish immutable arrays
+// so a client already reading the starter cards can finish after world load.
+static void publish(WorkshopRecipes &source, bool complete)
+{
+    zm->registerService(WORKSHOP_RECIPE_SYMBOLS,&source);
+    static WorkshopRecipes views[2];
+    auto &dest = views[complete ? 1 : 0];
+    const size_t size = sizeof(WorkshopRecipeItem) * unsigned(source.itemCount);
+    auto *items = static_cast<WorkshopRecipeItem *>(pages(complete ? "workshop_ext" : "workshop_base", size));
+    if (!items) return;
+    for (int i = 0; i < source.itemCount; ++i) {
+        items[i] = source.items[i];
+        items[i].id = uint16_t(wsids::gameItem(items[i].id));
+    }
+    dest = source;
+    dest.items = items;
+    dest.icon = publicIcon;
+    zm->registerService(WORKSHOP_RECIPES_SERVICE,&dest);
 }
 
 static void load()
@@ -191,7 +216,7 @@ static void load()
     for (int i = full->ownItems; i < full->itemCount; ++i)
         if (!full->index->byItem[i] && !*full->items[i].hint) LOG("no way to %s, %d:%d",full->items[i].name,full->items[i].id,full->items[i].aux);
     __atomic_store_n(&recipeBookNow,full,__ATOMIC_RELEASE);
-    zm->registerService(WORKSHOP_RECIPES_SERVICE,const_cast<WorkshopRecipes *>(full));
+    publish(book->all,true);
     LOG("%d recipes of the game in %d groups, %d items, %d dropped, %d ms",full->recipeCount - full->ownCount,
         full->categoryCount - full->ownCategories,full->itemCount-1,book->dropped,int((sceKernelGetProcessTimeWide()-begin)/1000));
 }

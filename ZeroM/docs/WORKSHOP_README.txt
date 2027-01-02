@@ -1,4 +1,4 @@
-WORKSHOP 93 BETA 5  |  Minecraft PS Vita EU 1.84  |  PCSB00560
+WORKSHOP 93 BETA 6  |  Minecraft PS Vita EU 1.84  |  PCSB00560
 
 First time? Start at FIRST INSTALL below. You need ioPlus.
 Adding your own items or blocks? Read QUICK-START.txt.
@@ -14,8 +14,11 @@ UPDATING FROM AN EARLIER WORKSHOP 93
 3. Copy all eight .suprx files from ux0/zerom/ into ux0:zerom/.
    Seven are gameplay mods. The eighth is zeromkit.suprx, one shared
    reader for every Studio collection. Move older or duplicate
-   plugins to your PC. Rebuild old compiled Studio add-ons with 1.4.
-   Keep your project folders and any blockkeys.a and blockkeys.b.
+   plugins to your PC. Rebuild old compiled Studio add-ons with 1.5.
+   Keep all project folders. Keep nativekeys.a, nativekeys.b,
+   blockkeys.a and blockkeys.b with the matching mods and saves
+   when present. Never share these files or delete them to make room.
+   Beta 6 assigns new numbers. No older-world conversion is included.
 4. Restart Minecraft. Hold Select, tap L, release both, then tap R.
    Under Mods check for ModKit Studio, Netherite and Game Mode Switcher.
    The empty reader starts with zero projects. Resolve errors before
@@ -23,11 +26,15 @@ UPDATING FROM AN EARLIER WORKSHOP 93
 
 WHAT'S NEW
 
+The bundled mods and native C++ add-ons can now get numbers by key.
+Try the C++ worktable and shelf or learn how to add your own models.
+https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#native
+
 Make items and blocks in the browser without choosing numbers.
 https://psvita.xyz/projects/psvita/workshop/modkit/
 Use Auto and keep the same key for updates. For example, use
 @mekanism_steel_ingot in a recipe. Keep a backup of the entire
-ux0:zerom/ directory with your saves. Never share the two key files.
+ux0:zerom/ directory with your saves. Never share your key files.
 
 Netherite
   Mine Ancient Debris with a diamond pickaxe in newly generated Nether

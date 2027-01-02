@@ -218,7 +218,7 @@ struct CraftDebit {
                         continue;
                     for (int j = 0; j < nNeeds; ++j) {
                         Need &key = needs[j];
-                        if (key.left && key.id == line[0] && key.aux == line[1]) {
+                        if (key.left && wsids::gameItem(key.id) == line[0] && key.aux == line[1]) {
                             lines[nLines++] = {line+2,reserve(key,line[2])};
                             break;
                         }

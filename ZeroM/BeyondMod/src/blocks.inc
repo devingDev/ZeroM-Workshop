@@ -95,8 +95,9 @@ static void silk(Shared *out, void *, void *state)
 static void clone(Shared *out, void *self, void *, const Pos *, void *state) { silk(out,self,state); }
 static int dropAux(void *, void *state) { return keyOf(state) & 15; }
 
-static bool registerStates(void *b, int id)
+static bool registerStates(void *b, int symbol)
 {
+    const int id = wsids::gameBlock(symbol);
     void **table = *static_cast<void ***>(gameData(STATE_TABLE));
     void *definition = method<void *(*)(void *)>(b,DEFINITION)(b);
     void **states = definition ? field<void **>(definition,0x14) : nullptr;
@@ -130,7 +131,7 @@ static bool makeBlock(void *&b, void **&table, int id, const char16_t *title, vo
     table[TEXTURE] = reinterpret_cast<void *>(texture);
     gameFn<void *(*)(void *, float)>(SET_DESTROY_TIME)(b,hardness);
     gameFn<void *(*)(void *, float)>(SET_EXPLODEABLE)(b,3.0f);
-    { GameString name(title); gameFn<void (*)(int, GameWString *, void *)>(REGISTER_BLOCK)(id,&name.s,b); }
+    { GameString name(title); gameFn<void (*)(int, GameWString *, void *)>(REGISTER_BLOCK)(wsids::gameBlock(id),&name.s,b); }
     if (!registerStates(b,id)) LOG("block %d has missing variants",id);
     void *item = gameNew(MULTI_ITEM_SIZE);
     if (!item) return false;

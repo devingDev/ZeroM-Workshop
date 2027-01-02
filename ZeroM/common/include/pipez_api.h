@@ -6,7 +6,7 @@
  *   if (api && api->version >= 1 && api->open(level, x, y, z, ctrl) > 0) {   // a cable next to your block
  *       int n = api->count(level, 15, 0);           // iron ore in the network
  *       if (api->extract(level, 15, 0, 1) == 1) ...
- *       api->insert(level, 1102, 0, 2);             // two of item 1102 into it
+ *       api->insert(level, 265, 0, 2);              // two vanilla iron ingots
  *   }
  *
  * Server thread only (block ticks, runOnServerTick tasks). `open` walks the network once; count /
@@ -18,6 +18,13 @@
 #include <stdint.h>
 
 #define PIPEZ_STORAGE_SERVICE "pipez.storage"
+/* The public service accepts current game numbers. Only the five bundled
+ * code modules use a second view for their private recipe symbols. */
+#ifdef ZEROM_WORKSHOP_RUNTIME
+#define PIPEZ_LOCAL_STORAGE "workshop.storage.symbols"
+#else
+#define PIPEZ_LOCAL_STORAGE PIPEZ_STORAGE_SERVICE
+#endif
 
 enum PipeChannel {
     PIPE_ITEMS = 1, PIPE_RF = 2, PIPE_FLUID = 4, PIPE_GAS = 8,
@@ -48,7 +55,7 @@ enum { PIPE_CRAFT_RADIUS = 8, PIPE_CRAFT_KEYS = 112 };
 typedef struct PipezStorageApi {
     uint32_t version;   /* 7: PipePorts holds eight cubes, it held two */
     /* true when x y z holds a storage network block (Storage Controller, Cable, Grid, Importer,
-     * Exporter, Disk Drive: PipezMod's block 254, data 8..13) */
+     * Exporter, Disk Drive: named Pipez network family, variants 8..13) */
     int (*isNetworkBlock)(void *level, int x, int y, int z);
     /* walk the network that contains the network block at x y z. Returns the number of Storage
      * Controllers in it (0: no controller, the network does nothing; -1: x y z is no network block).

@@ -64,12 +64,14 @@ static bool lookOf(Look &look, int id, int aux, SharedPtr &stack)
     // item anywhere outside the vanilla range. Ask the owner before reading
     // BlockItem fields on what could be a shorter, unrelated item object.
     const bool standard = id < 256 || (id >= 1024 && id < 1087 && id != 1030);
-    void *block = standard ? field<void *>(item,BLOCKITEM_BLOCK) : packBlock ? packBlock(id,item) : nullptr;
+    void *block = standard ? field<void *>(item,BLOCKITEM_BLOCK) : packBlock ? packBlock(wsids::gameItem(id),item) : nullptr;
     if (block && !field<void *>(item,BLOCKITEM_ICON)) {
         const uint32_t tint = uint32_t(vslot<int (*)(void *)>(block,BLOCK_COLOR)(block)) & 0xFFFFFF;
-        const Model m = modelOf(id,vslot<int (*)(void *)>(block,BLOCK_SHAPE)(block));
-        void *state = m.n ? vslot<void *(*)(void *, int)>(block,BLOCK_STATE_OF)(block,aux) : nullptr;
-        if (state) {
+        // Render shape depends on state for e.g. Kitchen saplings. A
+        // one-argument call left the state register undefined.
+        void *state = vslot<void *(*)(void *, int)>(block,BLOCK_STATE_OF)(block,aux);
+        const Model m = state ? modelOf(id,vslot<int (*)(void *,void *)>(block,BLOCK_SHAPE)(block,state)) : Model{};
+        if (state && m.n) {
             void *icon[6];
             for (int d = 0; d < 6; ++d)
                 icon[d] = vslot<void *(*)(void *, void *, void *)>(block,BLOCK_ICON)(block,*static_cast<void **>(gameData(DIRECTIONS + 4*d)),state);

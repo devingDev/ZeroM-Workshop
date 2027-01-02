@@ -13,7 +13,7 @@ typedef uint32_t (*Prompt)(void *, void *);
 static struct { void *block; void **own, **game; } blocks[BLOCKS];
 static bool installed;
 
-static void *stateOf(int key) { return (*static_cast<void ***>(zitems::gameData(STATE_TABLE)))[key + 1]; }
+static void *stateOf(int key) { return (*static_cast<void ***>(zitems::gameData(STATE_TABLE)))[wsids::gameState(key) + 1]; }
 static void **gameTable(void *block)
 {
     for (auto &b : blocks) if (b.block == block) return b.game;
@@ -54,7 +54,7 @@ static int heldItem(ServerPlayer *player)
 static bool use(void *self, void *level, const Pos *pos, void *state, void **who, int hand, void *side,
                 float x, float y, float z, bool soundOnly)
 {
-    if (!featureEnabled(F_HARVEST) || !level || !pos || !state || !ripe(field<int>(state,8)))
+    if (!featureEnabled(F_HARVEST) || !level || !pos || !state || !ripe(wsids::localState(field<int>(state,8))))
         return reinterpret_cast<Use>(gameTable(self)[USE_SLOT])(self,level,pos,state,who,hand,side,x,y,z,soundOnly);
     auto *player = who ? static_cast<ServerPlayer *>(*who) : nullptr;
     if (soundOnly || field<uint8_t>(level,0x170)) return true;      // the display side only swings the arm
@@ -67,7 +67,7 @@ static bool use(void *self, void *level, const Pos *pos, void *state, void **who
 static uint32_t prompt(void *self, void *look)       // the text beside L at the bottom of the screen
 {
     void *state = look ? field<void *>(look,0x1C) : nullptr;
-    if (featureEnabled(F_HARVEST) && state && field<int>(look,0x2C) != 2 && ripe(field<int>(state,8))) return PROMPT;
+    if (featureEnabled(F_HARVEST) && state && field<int>(look,0x2C) != 2 && ripe(wsids::localState(field<int>(state,8)))) return PROMPT;
     return reinterpret_cast<Prompt>(gameTable(self)[PROMPT_SLOT])(self,look);
 }
 

@@ -1,3 +1,4 @@
+#define ZEROM_WORKSHOP_RUNTIME 1
 // Ancient Debris for NetheriteMod (Minecraft PS Vita v1.84).
 //   Block id 253 (free in v1.84), an OreBlock (drops itself, no XP) with Java's values: hardness 30,
 //   blast resistance like obsidian, needs a diamond (or netherite) pickaxe. Textures: Java's
@@ -142,7 +143,7 @@ void *debrisCreate()
     field<int>(b, 0x50) = field<int>(quartz, 0x50);
     {
         GameString name(u"ancient_debris");
-        gameFn<void (*)(int, GameWString *, void *)>(FN_REGISTER_BLOCK)(DEBRIS_ID, &name.s, b);
+        gameFn<void (*)(int, GameWString *, void *)>(FN_REGISTER_BLOCK)(wsids::gameBlock(DEBRIS_ID), &name.s, b);
     }
     registerStates(b);
     gameFn<void (*)(void *)>(FN_ITEM_REGISTER_BLOCK)(b);

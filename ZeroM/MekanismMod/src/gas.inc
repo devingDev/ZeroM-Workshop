@@ -10,7 +10,7 @@ static bool touchesSource(void *level, void *be, const Upgrades &u)
         void *st = stateAt(level, p.x + DX[d], p.y + DY[d], p.z + DZ[d]);
         if (!st)
             continue;
-        if (pipez::renewableWater(field<int>(st,8)))
+        if (pipez::renewableWater(wsids::localState(field<int>(st,8))))
             return true;
     }
     return false;

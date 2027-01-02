@@ -1,3 +1,4 @@
+#define ZEROM_WORKSHOP_RUNTIME 1
 // ExtrasMod: small quality-of-life features, each switchable in the ZeroM menu
 // Hold Select and tap L, then open Extras. The switches persist across worlds.
 // Notices, time of day, movement assists, axe and vein harvesting, sorting,
@@ -183,6 +184,8 @@ static void startFunction(ZeroMData *data)
         return;
     }
     zm = data;
+    zitems::init(data);
+    if (!wsids::numbers) { LOG("Missing Workshop ID service"); return; }
     msgBoxRef = zm->hookGameFunction(FN_REQUEST_MESSAGE_BOX, (const void *)msgBoxHook);
     saveMsgRef = zm->hookGameFunction(FN_SAVEMESSAGE_GETMOVIEPATH, (const void *)saveMsgMoviePathHook);
     bool motionReady = movement::install();

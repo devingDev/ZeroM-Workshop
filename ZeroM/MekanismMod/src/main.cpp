@@ -1,3 +1,4 @@
+#define ZEROM_WORKSHOP_RUNTIME 1
 // Workshop machines for Minecraft PS Vita 1.84. See docs/MEKANISM_UI.md
 // for the screen pipeline and docs/GAME_RE_NOTES.md for the native layouts.
 //
@@ -185,9 +186,9 @@ static void *stateAt(void *level, int x, int y, int z)
 static int blockIdAt(void *level, int x, int y, int z)
 {
     void *st = stateAt(level, x, y, z);
-    return st ? field<int>(st, 8) >> 4 : -1;   // BlockState +8: id << 4 | data
+    return st ? wsids::localState(field<int>(st, 8)) >> 4 : -1;   // BlockState +8: id << 4 | data
 }
-static void *stateById(int id, int data) { return (*static_cast<void ***>(gameData(STATE_TABLE)))[(id << 4 | data) + 1]; }
+static void *stateById(int id, int data) { return (*static_cast<void ***>(gameData(STATE_TABLE)))[(wsids::gameBlock(id) << 4 | data) + 1]; }
 static int dataOfState(void *block, void *state) { return vslot<int (*)(void *, void *)>(block, SLOT_STATE_TO_DATA)(block, state); }
 static void *blockOfState(void *state) { return state ? vslot<void *(*)(void *)>(state, SLOT_STATE_GET_BLOCK)(state) : nullptr; }
 static int typeOfState(void *state)
@@ -249,7 +250,7 @@ static const PipezStorageApi *storage()
 {
     if (zm->apiVersion < 9 || !zm->getService)
         return nullptr;
-    const PipezStorageApi *api = static_cast<const PipezStorageApi *>(zm->getService(PIPEZ_STORAGE_SERVICE));
+    const PipezStorageApi *api = static_cast<const PipezStorageApi *>(zm->getService(PIPEZ_LOCAL_STORAGE));
     if (!api || api->version < 2)
         return nullptr;
     api->excludeBlock(MACHINE_BLOCK_ID);
@@ -566,7 +567,7 @@ static bool mineBlock(void *level, int x, int y, int z, int expected)
 {
     void *state = stateAt(level, x,y,z);
     void *air = stateById(0, 0);
-    if (!air || !state || field<int>(state, 8) != expected)
+    if (!air || !state || wsids::localState(field<int>(state, 8)) != expected)
         return false;
     BlockPos p = makePos(x,y,z);
     gameFn<void (*)(void *, const BlockPos *, void *)>(FN_SET_BLOCK_AND_UPDATE)(level, &p, air);
@@ -767,7 +768,7 @@ static void machineBeTick(void *be, void *level, int type)
     if (exchange) {   // spread the machines over the ticks
         useWorld(level);
         void *own = type == M_OVEN ? stateAt(level,x,y,z) : nullptr;
-        const int face = own ? coke::facing(field<int>(own,8)) : 0;       // the big oven, see coke_oven.inc
+        const int face = own ? coke::facing(wsids::localState(field<int>(own,8))) : 0;       // the big oven, see coke_oven.inc
         if (face && !cokeOven::keep(level,x,y,z,face)) return;
         const PipezStorageApi *api = storage();
         int channels = 0;
@@ -2448,8 +2449,8 @@ static void machineOnRemove(void *self, void *level, const BlockPos *pos, void *
         persistence::forget(be.ptr);
     }
     release(be);
-    if (state && !isClient(level)) cokeOven::removed(level,pos,field<int>(state,8));
-    if (state && !isClient(level) && field<int>(state,8) == fission::CORE && blockCode(level,pos->x,pos->y,pos->z) != fission::CORE && reactorShell::loaded(level,pos->x,pos->z))
+    if (state && !isClient(level)) cokeOven::removed(level,pos,wsids::localState(field<int>(state,8)));
+    if (state && !isClient(level) && wsids::localState(field<int>(state,8)) == fission::CORE && blockCode(level,pos->x,pos->y,pos->z) != fission::CORE && reactorShell::loaded(level,pos->x,pos->z))
         reactorShell::loosen(level,pos->x,pos->y,pos->z);
     if (removedType == M_FOUNDRY && !isClient(level) && blockCode(level,pos->x,pos->y,pos->z) != foundry::HEART && reactorShell::loaded(level,pos->x,pos->z))
         foundryBlock::loosen(level,pos->x,pos->y,pos->z);
@@ -2471,7 +2472,7 @@ static void *originalSpawn, *originalDestroy;
 // A gravestone gives back what is in it (machineOnRemove), never itself.
 static void machineSpawn(void *self, void *level, const BlockPos *pos, void *state, float chance, int bonus)
 {
-    if (state && coke::facing(field<int>(state,8))) self = oreBlock, state = cokeOven::asBrick(state);
+    if (state && coke::facing(wsids::localState(field<int>(state,8)))) self = oreBlock, state = cokeOven::asBrick(state);
     if (typeOfState(state) != M_GRAVE)
         reinterpret_cast<void (*)(void *, void *, const BlockPos *, void *, float, int)>(originalSpawn)(self,level,pos,state,chance,bonus);
     else if (chance < 1.0f && !isClient(level))
@@ -2479,7 +2480,7 @@ static void machineSpawn(void *self, void *level, const BlockPos *pos, void *sta
 }
 static void machineDestroyed(void *self, void *level, void *player, const BlockPos *pos, void *state, void *be, void *tool)
 {
-    if (state && coke::facing(field<int>(state,8))) self = oreBlock, state = cokeOven::asBrick(state);
+    if (state && coke::facing(wsids::localState(field<int>(state,8)))) self = oreBlock, state = cokeOven::asBrick(state);
     if (typeOfState(state) != M_GRAVE)
         reinterpret_cast<void (*)(void *, void *, void *, const BlockPos *, void *, void *, void *)>(originalDestroy)(self,level,player,pos,state,be,tool);
 }
@@ -2491,7 +2492,7 @@ static void machinePlacedBy(void *self, void *level, const BlockPos *pos, void *
     reinterpret_cast<Placed>(originalPlacedBy)(self, level, pos, state, placer, item);
     if (!level || !pos || !placer || !*placer || !persistence::ready) return;
     int type = typeOfState(state);
-    if (type < 0 || type >= NUM_MACHINES || coke::facing(field<int>(state,8))) return;
+    if (type < 0 || type >= NUM_MACHINES || coke::facing(wsids::localState(field<int>(state,8)))) return;
 
     // Use exactly the horizontal direction the furnace uses, including at
     // diagonal boundaries. Direction+8 is the index of the opposite side.
@@ -2535,8 +2536,8 @@ static int renderDimension(void *source)
 static void *faceTexture(void *self, void *face, void *state, int front)
 {
     void **directions = static_cast<void **>(gameData(0x81DBDDC8));
-    if (self == workshop && state && face && solar::shaped(field<int>(state,8))) {   // cells on top, steel all around. The drill the other way round
-        void *steel = (face == directions[1]) != (field<int>(state,8) == drill::CODE) ? nullptr : field<void *>(workshop,0x90);
+    if (self == workshop && state && face && solar::shaped(wsids::localState(field<int>(state,8)))) {   // cells on top, steel all around. The drill the other way round
+        void *steel = (face == directions[1]) != (wsids::localState(field<int>(state,8)) == drill::CODE) ? nullptr : field<void *>(workshop,0x90);
         if (steel) return steel;
     } else if (self == workshop && state && face && (field<int>(state,8) & 15) == V_GRAVE &&
         (face == directions[0] || face == directions[1])) {     // the engraving is on the four sides
@@ -2559,16 +2560,16 @@ static void *faceTexture(void *self, void *face, void *state, int front)
 
 static void *machineTexture(void *self, void *face, void *state)
 {
-    if (void *own = self == workshop && state ? cokeOven::picture(nullptr,nullptr,face,field<int>(state,8)) : nullptr) return own;
-    if (void *own = self == workshop && state ? foundryBlock::picture(nullptr,nullptr,cokeOven::faceIndex(face),field<int>(state,8)) : nullptr) return own;
+    if (void *own = self == workshop && state ? cokeOven::picture(nullptr,nullptr,face,wsids::localState(field<int>(state,8))) : nullptr) return own;
+    if (void *own = self == workshop && state ? foundryBlock::picture(nullptr,nullptr,cokeOven::faceIndex(face),wsids::localState(field<int>(state,8))) : nullptr) return own;
     return faceTexture(self, face, state, 2);
 }
 static void *worldMachineTexture(void *self, void *source, const BlockPos *pos, void *face, void *state)
 {
     int front = 2;
-    if (void *own = self == workshop && state ? cokeOven::picture(source,pos,face,field<int>(state,8)) : nullptr) return own;
-    if (void *own = self == workshop && state ? foundryBlock::picture(source,pos,cokeOven::faceIndex(face),field<int>(state,8)) : nullptr) return own;
-    if (void *own = self == gasBlock && state ? reactorShell::picture(source,pos,cokeOven::faceIndex(face),field<int>(state,8)) : nullptr) return own;
+    if (void *own = self == workshop && state ? cokeOven::picture(source,pos,face,wsids::localState(field<int>(state,8))) : nullptr) return own;
+    if (void *own = self == workshop && state ? foundryBlock::picture(source,pos,cokeOven::faceIndex(face),wsids::localState(field<int>(state,8))) : nullptr) return own;
+    if (void *own = self == gasBlock && state ? reactorShell::picture(source,pos,cokeOven::faceIndex(face),wsids::localState(field<int>(state,8))) : nullptr) return own;
     void **directions = static_cast<void **>(gameData(0x81DBDDC8));
     if (pos && face && face != directions[0] && face != directions[1] && persistence::ready)
         front = persistence::records->fronts.face(renderDimension(source), pos->x, pos->y, pos->z);
@@ -2690,7 +2691,7 @@ static void *makeBlock(int id, const char16_t *name, const char16_t *iconName, f
     vslot<void *(*)(void *, uint32_t, uint32_t)>(b, SLOT_SET_DESCRIPTION_ID)(b, nameId, descId);
     {
         GameString n(name);
-        gameFn<void (*)(int, GameWString *, void *)>(FN_REGISTER_BLOCK)(id, &n.s, b);
+        gameFn<void (*)(int, GameWString *, void *)>(FN_REGISTER_BLOCK)(wsids::gameBlock(id), &n.s, b);
     }
     registerStates(b);
     void *item = gameNew(MULTIBLOCKITEM_SIZE);
@@ -2995,7 +2996,7 @@ static const uint8_t *recipeIcon(int id, int aux)
     if (id == ZM_BLOCK_PIPEZ || (id >= 1020 && id < 1024) || id == 1030 || id == 1016 || id == 1017 || id == 1018) {
         using Icon = const uint8_t *(*)(int, int);
         auto pipeIcon = reinterpret_cast<Icon>(zm->getService("pipez.recipeIcon.v1"));
-        if (pipeIcon) return pipeIcon(id, aux);
+        if (pipeIcon) return pipeIcon(wsids::gameItem(id), aux);
     }
     return nullptr;
 }
@@ -3064,6 +3065,7 @@ static void startFunction(ZeroMData *z)
         return;
     }
     init(z);
+    if (!wsids::numbers) { LOG("Missing Workshop ID service"); return; }
     z->registerService("zerom.pipefaces.v1",reinterpret_cast<void *>(pipeFaces));
     z->registerService("workshop.death.v1",reinterpret_cast<void *>(deathRecord));
     z->registerService(BIG_TORCH_SERVICE,reinterpret_cast<void *>(torchTable));
@@ -3076,7 +3078,7 @@ static void startFunction(ZeroMData *z)
     quickCraft::bench.load = machineLoad::press;
     ownBook = workshop_recipes::catalogue(recipeIcon,&quickCraft::bench);
     if (auto pictures = reinterpret_cast<AddPagePictures>(zm->getService ? zm->getService(PAGE_PICTURES) : nullptr)) pictures(recipeIcon);
-    z->registerService(WORKSHOP_RECIPES_SERVICE, &ownBook);
+    gameRecipes::publish(ownBook,false);
     z->registerService(WORKSHOP_NOTICE_SERVICE, &workshopNotices);
     z->registerService(WORKSHOP_STORAGE_SERVICE, reinterpret_cast<void *>(storageDiscovery));
     z->registerService(COKE_PLACEMENT_SERVICE,reinterpret_cast<void *>(static_cast<coke::FinishBrick>(cokeOven::finishBrick)));
@@ -3383,7 +3385,6 @@ static void startFunction(ZeroMData *z)
     for (const ItemDef &d : ITEMS)
         addStaticIcon((const uint16_t *)d.reg, d.icon, 1);
     z->onUnload(entityUninstall, nullptr);   // before ZeroM releases the dynamic_cast hook
-    workshop_keys::mekanism(z);
     z->onItemsReady(onItemsReady, nullptr);
     z->onItemsReady(hooksTask, nullptr);
     z->onCreativeReady(onCreativeReady, nullptr);
@@ -3398,6 +3399,7 @@ int module_start(SceSize, const void *)
     gameMod.tabs = &journalTab;
     gameMod.tab_count = 1;
     gameMod.current_shown_tab = 0;
+    workshop_keys::mekanism(&gameModInfo);
     gameMod.gameModInfo = &gameModInfo;
     gameMod.startFunction = startFunction;
     return SCE_KERNEL_START_SUCCESS;

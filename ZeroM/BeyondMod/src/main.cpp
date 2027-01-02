@@ -1,3 +1,4 @@
+#define ZEROM_WORKSHOP_RUNTIME 1
 // Beyond: a rocket to the Moon and Mars, and dreams. EU 1.84.
 #include <psp2/kernel/clib.h>
 #include <psp2/kernel/modulemgr.h>
@@ -136,6 +137,7 @@ static void startFunction(ZeroMData *data)
     using namespace beyond;
     if (data->apiVersion < 9 || !data->hookGameFunction) { LOG("needs ZeroM with mod API v9; found v%u",(unsigned)data->apiVersion); return; }
     zitems::init(data);
+    if (!wsids::numbers) { LOG("Missing Workshop ID service"); return; }
     registerAll(data,staticIconWriter(data));
     renderRef = data->hookGameFunction(RENDER,reinterpret_cast<const void *>(render));
     installWorld();
@@ -143,7 +145,6 @@ static void startFunction(ZeroMData *data)
     installTravel();
     torch::install();
     if (auto pictures = reinterpret_cast<AddPagePictures>(data->getService ? data->getService(PAGE_PICTURES) : nullptr)) pictures(pictureOf);
-    workshop_keys::beyond(data);
     data->onItemsReady(onItemsReady,nullptr);
     data->onCreativeReady(onCreativeReady,nullptr);
 }
@@ -153,6 +154,7 @@ int module_start(SceSize, const void *)
 {
     gameMod.tabs = nullptr;
     gameMod.tab_count = 0;
+    workshop_keys::beyond(&gameModInfo);
     gameMod.gameModInfo = &gameModInfo;
     gameMod.startFunction = startFunction;
     return SCE_KERNEL_START_SUCCESS;

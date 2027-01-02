@@ -54,11 +54,13 @@ static bool diskRead(void *ii, DiskData &d, DiskPayload *payload = nullptr)
     int *a = view.data;
     if (!ok || !a)
         return ok;
+    // The tag travels with the stack. Keep the live game ID on disk
+    // and translate only in the temporary server-side view.
     for (int k = 0; k < a[0]; k++) {
         int c = a[3 + 3 * k];
         if (c <= 0)
             continue;
-        d.id[d.n] = a[1 + 3 * k], d.aux[d.n] = a[2 + 3 * k], d.count[d.n] = c;
+        d.id[d.n] = wsids::localItem(a[1 + 3 * k]), d.aux[d.n] = a[2 + 3 * k], d.count[d.n] = c;
         d.total += c;
         d.n++;
     }
@@ -69,7 +71,7 @@ static void writePayload(int *a, const DiskData &d)
 {
     a[0] = d.n;
     for (int k = 0; k < d.n; k++)
-        a[1 + 3 * k] = d.id[k], a[2 + 3 * k] = d.aux[k], a[3 + 3 * k] = d.count[k];
+        a[1 + 3 * k] = wsids::gameItem(d.id[k]), a[2 + 3 * k] = d.aux[k], a[3 + 3 * k] = d.count[k];
 }
 
 static bool diskWrite(void *ii, const DiskData &d, DiskPayload payload = {})

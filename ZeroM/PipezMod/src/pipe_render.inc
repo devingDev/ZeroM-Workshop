@@ -12,9 +12,9 @@ static bool sinkTopReady;
 static void *pipeTexture(void *self, void *face, void *state)
 {
     // Both halves of a Waystone wear its own sprite.
-    if (state && field<int>(state, 8) == ((PIPE_ID << 4) | V_WAYTOP))
+    if (state && wsids::localState(field<int>(state, 8)) == ((PIPE_ID << 4) | V_WAYTOP))
         if (void *stone = field<void *>(self, 0x8C + 4 * V_WAYSTONE)) return stone;
-    if (sinkTopReady && state && field<int>(state, 8) == ((PIPE_ID << 4) | V_SINK) && face && face == direction(1)) {
+    if (sinkTopReady && state && wsids::localState(field<int>(state, 8)) == ((PIPE_ID << 4) | V_SINK) && face && face == direction(1)) {
         if (void *basin = field<void *>(self, 0x8C + 4 * SINK_BASIN_SPRITE))
             return basin;
     }
@@ -31,13 +31,13 @@ static int links(void *source,const BlockPos *p,int data)
         BlockPos q={p->x+DX[d],p->y+DY[d],p->z+DZ[d]};
         if (q.y<0 || q.y>255) continue;
         void *state=read(source,&q);
-        if (state && pipez::joins(data,field<int>(state,8))) mask |= 1<<d;
+        if (state && pipez::joins(data,wsids::localState(field<int>(state,8)))) mask |= 1<<d;
     }
     return mask;
 }
 static bool renderInWorld(void *r,void *state,const BlockPos *pos,void *actual,void *entity)
 {
-    int code=state ? field<int>(state,8) : -1;
+    int code=state ? wsids::localState(field<int>(state,8)) : -1;
     bool stone=code==(PIPE_ID<<4|V_WAYSTONE) || code==(PIPE_ID<<4|V_WAYTOP);
     if ((code>>4)!=PIPE_ID || !(stone || pipez::slim(code&15)) || !field<void *>(r,4) || field<bool>(r,0x2C))
         return ZEROM_NEXT(renderInWorld,worldRenderRef,r,state,pos,actual,entity);

@@ -1,3 +1,4 @@
+#define ZEROM_WORKSHOP_RUNTIME 1
 // Kitchen: new crops, and dishes made from them. EU 1.84.
 #include <psp2/ctrl.h>
 #include <psp2/kernel/clib.h>
@@ -33,11 +34,11 @@ static void startFunction(ZeroMData *data)
         return;
     }
     zitems::init(data);
+    if (!wsids::numbers) { LOG("Missing Workshop ID service"); return; }
     crops::start();
     stations::install();
     forge::install();
     grove::install();
-    workshop_keys::kitchen(data);
     data->onItemsReady(onItemsReady,nullptr);
     data->onCreativeReady(onCreativeReady,nullptr);
 }
@@ -48,6 +49,7 @@ int module_start(SceSize, const void *)
 {
     gameMod.tabs = nullptr;
     gameMod.tab_count = 0;
+    workshop_keys::kitchen(&gameModInfo);
     gameMod.gameModInfo = &gameModInfo;
     gameMod.startFunction = startFunction;
     return SCE_KERNEL_START_SUCCESS;

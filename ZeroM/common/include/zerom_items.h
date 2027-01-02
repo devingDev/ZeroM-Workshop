@@ -17,11 +17,19 @@
 #include <stddef.h>
 #include "gamemod.h"
 #include "item_index.h"
+#include "workshop_ids.h"
 
 namespace zitems {
 
 static ZeroMData *zm = nullptr;   // per source file (static): call init() in every .cpp that uses these helpers
-static inline void init(ZeroMData *data) { zm = data; }
+static inline void init(ZeroMData *data)
+{
+    zm = data;
+#ifdef ZEROM_WORKSHOP_RUNTIME
+    wsids::numbers = data && data->apiVersion >= 9 && data->getService ?
+        static_cast<const WorkshopIds *>(data->getService(WORKSHOP_IDS_SERVICE)) : nullptr;
+#endif
+}
 
 /* ---- game addresses (IDA, v1.84) ---- */
 static const uint32_t IDA_TEXT = 0x81000000, IDA_DATA = 0x81DA4000;
@@ -76,14 +84,14 @@ struct GameString {                        // RAII around a game wstring
 /* allocate with the game's operator new: the game keeps the object after ZeroM reloads */
 static inline void *gameNew(size_t size) { return gameFn<void *(*)(size_t)>(FN_OPERATOR_NEW, false)(size); }
 
-static inline void *itemById(int id) { return gameFn<void *(*)(int)>(FN_ITEM_BYID)(id); }
+static inline void *itemById(int id) { return gameFn<void *(*)(int)>(FN_ITEM_BYID)(wsids::gameItem(id)); }
 
 // Inverse lookup for filters, machine outputs and network storage.
 static inline int itemIdOf(void *item)
 {
     static ItemIdIndex ids = {};
     void *registry = gameData(0x81DC00B4);
-    return ids.find(item,field<void **>(registry,0x7C),field<void **>(registry,0x80));
+    return wsids::localItem(ids.find(item,field<void **>(registry,0x7C),field<void **>(registry,0x80)));
 }
 
 static inline void *newItem()
@@ -105,7 +113,7 @@ static inline bool registerItem(int id, const char16_t *name, void *item)
 {
     {
         GameString s(name);
-        gameFn<void (*)(int, GameWString *, void *)>(FN_REGISTER_ITEM)(id, &s.s, item);
+        gameFn<void (*)(int, GameWString *, void *)>(FN_REGISTER_ITEM)(wsids::gameItem(id), &s.s, item);
     }
     return itemById(id) == item;
 }

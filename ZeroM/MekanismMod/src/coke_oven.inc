@@ -5,7 +5,7 @@ static const int SLOT_LIGHT = 3, SLOT_ANIMATE = 61, SLOT_DROP_AUX = 74, SLOT_SIL
 static const uint32_t FN_CHUNK_SOURCE = 0x81279536, FN_ADD_PARTICLE = 0x8126BC10, SMOKE = 0x81DD14A0, FLAME = 0x81DD14E4;
 static void *sprites[coke::TILES], **bricks, *claySlots[SLOT_FACE_TEXTURE + 1];     // bricks: the ore block's own table
 
-static int codeOf(void *state) { return state ? field<int>(state,8) : 0; }
+static int codeOf(void *state) { return state ? wsids::localState(field<int>(state,8)) : 0; }
 static int codeAt(void *level, int x, int y, int z) { return codeOf(stateAt(level,x,y,z)); }
 static void put(void *level, int x, int y, int z, int code)
 {

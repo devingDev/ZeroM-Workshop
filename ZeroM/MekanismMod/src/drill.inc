@@ -10,7 +10,7 @@ static const int CODE = ZM_BLOCK_WORKSHOP << 4 | V_DRILL, PLAYER_BAG = 0x60C, SI
 static bool isAt(void *level, int x, int y, int z)
 {
     void *st = stateAt(level,x,y,z);
-    return st && field<int>(st,8) == CODE;
+    return st && wsids::localState(field<int>(st,8)) == CODE;
 }
 static int drillsAt(void *level, int x, int y, int z)            // around a panel
 {
@@ -24,7 +24,7 @@ static int powerAt(void *level, int x, int y, int z)             // a panel betw
     for (auto &s : SIDE) {
         const int px = x + s[0], pz = z + s[1];
         void *st = stateAt(level,px,y,pz);
-        const int code = st ? field<int>(st,8) : 0;
+        const int code = st ? wsids::localState(field<int>(st,8)) : 0;
         if (!solar::is(code) || !solar::open(level,px,y,pz)) continue;
         solar::Say why;
         const int drills = drillsAt(level,px,y,pz);

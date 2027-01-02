@@ -15,6 +15,9 @@ void *getService(const char *name);
 // One block with sixteen looks has a single map colour in the game: silver and grey for the Moon, orange and red for Mars, pink for the meadow.
 static const unsigned char BEYOND_COLORS[16] = {22, 21, 18, 17, 15, 28, 26, 4, 20, 8, 23, 18, 26, 8, 8, 24};
 #include "player.h"
+#include "workshop_ids.h"
+extern "C" WorkshopIds workshopIds;
+static inline int workshopState(int code) { return wsState(workshopIds.blockSymbols, code); }
 
 namespace {
 using namespace minimap;
@@ -66,7 +69,7 @@ struct Reader {
         ++lookups;
         void *state = vslot<void *(*)(void *, const BlockPos *)>(chunk, CHUNK_STATE)(chunk, &pos);
         if (!state) return 0;
-        const int key = field<int>(state, 8);        // id << 4 | data
+        const int key = workshopState(field<int>(state, 8));        // id << 4 | data
         if (key >> 4 == ZM_BLOCK_BEYOND) return BEYOND_COLORS[key & 15];
         void *color = vslot<void *(*)(void *, void *, const BlockPos *)>(state, STATE_MAP_COLOR)(state, level, &pos);
         return color ? field<int>(color, COLOR_ID) : 0;

@@ -1,4 +1,5 @@
 // Run the production directory scan with controlled Vita directory entries.
+#include <algorithm>
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
@@ -14,6 +15,7 @@ struct File {
 };
 struct SceIoDirent { struct { int st_mode; } d_stat; char d_name[256]; };
 using SceUID = int;
+struct GameMod;
 static std::vector<File> files;
 static std::vector<string> tried;
 static int opens, closes, failOpen, failRead, loaded, released;
@@ -57,6 +59,8 @@ static bool openGameMod(const char *path, LoadedGameMod *entry)
     ++loaded;
     return true;
 }
+static bool stopBeforeStart;
+static bool prepareGameMods() {return !stopBeforeStart;}
 static bool startGameMod(const LoadedGameMod *entry)
 {
     tried.push_back(files[entry->id-1].name);
@@ -87,11 +91,13 @@ int main()
              {"kitchenmod.suprx"}, {"broken.suprx"}, {"beyondmod.suprx"}, {"mekanismmod.suprx"},
              {"pipezmod.extra.suprx"}, {"ZeroM.suprx"}, {"subfolder.suprx", false},
              {"._copy.suprx"}, {"hidden.suprx.disabled"}, {"abc.skprx"}, {"xsuprx"}, {".suprx"}};
-    scan({"ExtraSMod.SUPRX", "pipezmod.suprx", "kitchenmod.suprx", "beyondmod.suprx",
-          "mekanismmod.suprx", "a.suprx", "bonus.mod.Suprx", "broken.suprx", "pipezmod.extra.suprx"}, 7);
+    scan({"beyondmod.suprx", "ExtraSMod.SUPRX", "kitchenmod.suprx", "mekanismmod.suprx",
+          "pipezmod.suprx", "a.suprx", "bonus.mod.Suprx", "broken.suprx", "pipezmod.extra.suprx"}, 7);
 
     files = {{"z.suprx"}, {"extrasmod.suprx"}, {"a.suprx"}};
-    scan({"extrasmod.suprx","z.suprx","a.suprx"}, 3);
+    scan({"extrasmod.suprx","a.suprx","z.suprx"}, 3);
+    std::reverse(files.begin(), files.end());
+    scan({"extrasmod.suprx","a.suprx","z.suprx"}, 3);
     scan({}, 0, 1);
     scan({}, 0, 0, 1);
     files = {{"First add-on.suprx"}, {"last.suprx"}, {"other.suprx"}, {"vanilla.suprx"}};
@@ -106,6 +112,9 @@ int main()
         all.push_back("addon" + std::to_string(i) + ".suprx");
         files.emplace_back(all.back());
     }
+    std::sort(all.begin(),all.end());
     scan(all, 50);
+    stopBeforeStart=true;
+    scan({},0);
     puts("PASS  Workshop and renamed reader first, no duplicate modules, extra mods, file filtering, path limit, absent mods and I/O errors");
 }

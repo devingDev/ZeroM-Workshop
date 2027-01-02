@@ -1,3 +1,4 @@
+#define ZEROM_WORKSHOP_RUNTIME 1
 // NetheriteMod: Netherite ingot, tools and armour for Minecraft PS Vita v1.84.
 //   Tools: the game's own classes (SwordItem, PickaxeItem, ...) on a new Item::Tier: level 4,
 //   2031 uses, enchantability 15 (Java Edition values).
@@ -327,6 +328,7 @@ static void startFunction(ZeroMData *zmData)
         return;
     }
     init(zmData);
+    if (!wsids::numbers) { LOG("Missing Workshop ID service"); return; }
     zmData->registerString(STR_INGOT, (const uint16_t *)u"Netherite Ingot");
     zmData->registerString(STR_INGOT_DESC, (const uint16_t *)u"Combine with diamond equipment to make Netherite gear.");
     zmData->registerItemIconEx((const uint16_t *)u"netherite_ingot", NETHERITE_INGOT, 1);
@@ -345,7 +347,6 @@ static void startFunction(ZeroMData *zmData)
     zmData->registerImage((const uint16_t *)u"armor/netherite_1", NETHERITE_LAYER_1, NETHERITE_LAYER_1_W, NETHERITE_LAYER_1_H);
     zmData->registerImage((const uint16_t *)u"armor/netherite_2", NETHERITE_LAYER_2, NETHERITE_LAYER_2_W, NETHERITE_LAYER_2_H);
     debrisStart(zmData);
-    workshop_keys::netherite(zmData);
     zmData->onItemsReady(onItemsReady, nullptr);
     zmData->onCreativeReady(onCreativeReady, nullptr);
     LOG("loaded (ZeroM mod API v%u)", (unsigned)zmData->apiVersion);
@@ -359,6 +360,7 @@ int module_start(SceSize, const void *)
     gameMod.tabs = tabs;
     gameMod.tab_count = 1;
     gameMod.current_shown_tab = 0;
+    workshop_keys::netherite(&gameModInfo);
     gameMod.gameModInfo = &gameModInfo;
     gameMod.startFunction = startFunction;
     return SCE_KERNEL_START_SUCCESS;

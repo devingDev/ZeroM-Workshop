@@ -96,7 +96,10 @@ static int beforeItems(ZeroMTask fn, void *arg)
 }
 static int enableFamilies(void)
 {
-    return canGrow ? contentEnableFamilies() : CONTENT_NATIVE;
+    /* Older Studio readers check for exactly 630. This service continues
+     * to expose their own bank window. Native providers have a separate API. */
+    int limit = canGrow ? contentEnableFamilies() : CONTENT_NATIVE;
+    return limit > CONTENT_STUDIO_END ? CONTENT_STUDIO_END : limit;
 }
 static int afterItems(ZeroMTask fn, void *arg)
 {
@@ -188,6 +191,14 @@ void gameModsLoaded(void)
 void gameBeforeItems(void)
 {
     while (!__atomic_load_n(&loadingDone, __ATOMIC_ACQUIRE)) sceKernelDelayThread(2000);
+    if (nativeLive && nativeLive->extra) {
+        nativeLimit=contentEnableFamilies();
+        if (nativeLimit < NATIVE_FAMILY_END) {
+            nativeError("Block registry not available",NULL);
+            earlyCount=itemsPendingCount=creativePendingCount=finalCount=0;
+            return;
+        }
+    }
     canGrow = 1;
     runPending(earlyItems, &earlyCount);
     canGrow = 0;
@@ -455,6 +466,9 @@ void initModApi(uint32_t gameTextBase, uint32_t gameDataBase){
     zeroMData.registerService = registerService;
     zeroMData.getService = getService;
     registerService(ZEROM_CONTENT_SERVICE, &content);
+    wsBind(&workshopIds,NULL);
+    registerService(WORKSHOP_IDS_SERVICE,&workshopIds);
+    registerService(ZEROM_NATIVE_SERVICE,(void *)&nativeStatus);
     registerService(ZEROM_PACKS_SERVICE, &packDirectory);
     registerService("zerom.panel.v1",panelService());
     registerService("zerom.table.v1",tableService());
@@ -547,9 +561,49 @@ static bool openGameMod(const char *path, LoadedGameMod *out)
     return true;
 }
 
+/* Inspect every descriptor once before any client sees an assignment.
+ * Unknown legacy GameModInfo.data is never interpreted as a manifest. */
+static bool prepareGameMods(void)
+{
+    NativePlan *p=(NativePlan *)contentAllocate(sizeof *p);
+    NativeFiles *f=(NativeFiles *)contentAllocate(sizeof *f);
+    const char *why="Not enough startup memory";
+    const char *which=NULL;
+    if (p && f) {
+        memset(p,0,sizeof *p);
+        memset(f,0,sizeof *f);
+        why=nativeRestore(f,p,readNativeFile);
+        for (int i=0;!why && i<countGameMods;++i) {
+            LoadedGameMod *e=loadedGameMods+i;
+            e->descriptor=gameDescriptor(e->id,e->name);
+            GameMod *m=e->descriptor;
+            if (!m || !m->startFunction) continue;
+            GameModInfo *info=m->gameModInfo;
+            if (info && info->version==ZEROM_NATIVE_INFO) {
+                why=nativeCollect(p,(const ZeroMNativeManifest *)info->data);
+            } else if (workshopModule(e->name) && !sameModName(e->name,"extrasmod") &&
+                       !sameModName(e->name,"gamemodemod") && !sameModName(e->name,"zeromkit")) {
+                why="Update all Workshop files";
+            }
+            if (why) which=e->name;
+        }
+        if (!why && (p->count || p->book.count)) why=nativePublish(p,f);
+        if (p->problem) which=p->problem;
+    }
+    if (why) {
+        nativeError(why,which);
+        memset(&nativePacks,0,sizeof nativePacks);
+        wsBind(&workshopIds,NULL);
+        if (nativeLive) {game_free(nativeLive);nativeLive=NULL;}
+    }
+    if (p) game_free(p);
+    if (f) game_free(f);
+    return !why;
+}
+
 static bool startGameMod(const LoadedGameMod *loaded)
 {
-    GameMod *mod = gameDescriptor(loaded->id,loaded->name);
+    GameMod *mod = loaded->descriptor;
     if (!mod || !mod->startFunction) {
         logInfo("Skipping %s: missing getGameMod, descriptor or start function",loaded->name);
         return false;
@@ -565,6 +619,7 @@ void unloadGameMods(void)
     memset(&services, 0, sizeof services);
     /* Add-ons can use Workshop services. Stop dependants before their providers. */
     while (countGameMods > 0) closeGameMod(loadedGameMods[--countGameMods].id);
+    if (nativeLive) {game_free(nativeLive);nativeLive=NULL;}
     clearModStrings();
     free(loadedGameMods);
     loadedGameMods = NULL;

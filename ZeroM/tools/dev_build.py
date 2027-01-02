@@ -202,6 +202,7 @@ def test_cpp(mode='normal', sync_guide=False, frame_report=None):
                        'ZeroM-base/tests/devlook.cpp', 'ZeroM-base/tests/minimap.cpp', 'ZeroM-base/tests/shadow_tiles.cpp', 'ZeroM-base/tests/land_sort.cpp', 'ZeroM-base/tests/view_planes.cpp', 'ZeroM-base/tests/anvil_limit.cpp', 'ZeroM-base/tests/sight.cpp', 'ZeroM-base/tests/number_text.cpp', 'ZeroM-base/tests/slot_name.cpp', 'ZeroM-base/tests/unseen_mobs.cpp', 'ZeroM-base/tests/terrain.cpp', 'ZeroM-base/tests/atlas_tiles.cpp',
                        'ZeroM-base/tests/registries.cpp', 'ZeroM-base/tests/mod_discovery.cpp',
                        'ZeroM-base/tests/workshop_services.cpp', 'ZeroM-base/tests/pack_index.cpp',
+                       'ZeroM-base/tests/native_slots.cpp', 'ZeroM-base/tests/native_store.cpp',
                        'ZeroM-base/tests/workshop_atlas.cpp',
                        'PipezMod/tests/workshop_recipes.cpp', 'PipezMod/tests/storage.cpp', 'PipezMod/tests/waystones.cpp', 'PipezMod/tests/backpack.cpp', 'PipezMod/tests/wand.cpp',
                        'ExtrasMod/tests/sorting.cpp', 'ExtrasMod/tests/magnet.cpp', 'ExtrasMod/tests/food_info.cpp', 'ExtrasMod/tests/item_text.cpp',
@@ -334,8 +335,9 @@ def modkit():
     """The ModKit release and a source checkout use the same layout."""
     kit = Path(os.environ.get('ZEROM_MODKIT') or ROOT.parent.parent / 'ZeroM-ModKit').resolve()
     if not (kit / 'modkit.py').is_file() or not (kit / 'runtime/mod.cpp').is_file():
-        raise SystemExit('Extract ZeroM-ModKit 1.4 beside ZeroM-Workshop or set ZEROM_MODKIT to its folder.')
-    for key in ('zerom_workshop_keys.h', 'zerom_packs.h', 'zerom_content.h'):
+        raise SystemExit('Extract ZeroM-ModKit 1.5 beside ZeroM-Workshop or set ZEROM_MODKIT to its folder.')
+    for key in ('zerom_workshop_keys.h', 'zerom_packs.h', 'zerom_content.h', 'zerom_native.h',
+                'workshop_ids.h', 'workshop_recipes.h', 'pipez_api.h'):
         ours = ROOT / 'common/include' / key
         theirs = kit / 'sdk/common/include' / key
         if not theirs.is_file() or ours.read_bytes() != theirs.read_bytes():

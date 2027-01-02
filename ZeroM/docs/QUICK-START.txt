@@ -1,10 +1,10 @@
-YOUR FIRST WORKSHOP ADD-ON     |     Workshop 93 Beta 5 + ModKit 1.4
+YOUR FIRST WORKSHOP ADD-ON     |     Workshop 93 Beta 6 + ModKit 1.5
 
 Building furniture? Start here. No compiler or ID list is needed.
 
 1  Install Workshop once
    https://psvita.xyz/projects/psvita/workshop/#install
-   Use EU Minecraft 1.84, ioPlus and the complete Beta 5 set.
+   Use EU Minecraft 1.84, ioPlus and the complete Beta 6 set.
    Its eight files in ux0:zerom/ include the shared Studio reader.
    If Workshop already works, update the loader and all eight files.
    Back up your worlds and mods with Minecraft closed. Use a new
@@ -38,13 +38,22 @@ Building furniture? Start here. No compiler or ID list is needed.
    Copy that .zmp to ux0:zerom/packs/. Keep one copy of each design.
    To edit the contents again, check the .zmp and Download checked pack.
 
-Keep the SAME key when you update a design. Back up the whole
-ux0:zerom/ folder, including blockkeys.a and blockkeys.b, with your saves.
-Keep those two files private. They remember assignments across restarts.
+Keep each key when you update a design. Back up all of ux0:zerom/
+including nativekeys.a, nativekeys.b, blockkeys.a and blockkeys.b
+if present. Keep those private files with your mods and saves.
+Use a new world for Beta 6. There is no older-world converter.
 
-Writing C++? Keep native .suprx files directly in ux0:zerom/. Use
-kit::pack::submit during start or ship project files with your plugin.
-Resolve the key without @ in onCreativeReady or later. Keep both the
-item number and variant. The 5,008 saved slots are shared across add-ons.
-Help, commands and examples
-https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#packs
+ALREADY WRITING C++?
+Start with the full kit. Follow the setup guide, then try in PowerShell
+  .\Build.cmd new fern furniture
+  .\Build.cmd build fern
+  .\Build.cmd check-pack out/fern.zip
+On Linux replace .\Build.cmd with bash build.sh in each line.
+
+Edit projects/fern/mod.cpp. Use one permanent key and one
+kit::native::Id variable per design. The loader sets the numbers before
+start. You write the model and behaviour. Install only fern.suprx from
+the ZIP in ux0:zerom/. Restart and try Creative > Items > Building.
+
+Step-by-step guide and working source
+https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#native

@@ -33,7 +33,7 @@ struct WandKind {
 // that: a double slab, a lit lamp or an infested stone gives something else.
 static bool wandCopies(void *state, WandKind &kind)
 {
-    kind = {nullptr,state ? field<int>(state,8) : 0,0,false};
+    kind = {nullptr,state ? wsids::localState(field<int>(state,8)) : 0,0,false};
     const int id = kind.code >> 4;
     if (id <= 0 || id == PIPE_ID || id == 212) return false;   // 212 melts away
     void *block = vslot<void *(*)(void *)>(state,SLOT_STATE_GET_BLOCK)(state);
@@ -42,10 +42,10 @@ static bool wandCopies(void *state, WandKind &kind)
     // Ask for this exact variant, including its assigned inventory item.
     auto names = workshop_keys::directory(zm);
     ZeroMPackEntry e{};
-    if (names && names->fromState && names->fromState(kind.code,&e) &&
-        !(e.flags & ZEROM_PACK_FIXED)) {
+    if (names && names->fromState && names->fromState(wsids::gameState(kind.code),&e) &&
+        !(e.flags & (ZEROM_PACK_FIXED | ZEROM_PACK_NATIVE))) {
         if (e.missing || !(e.flags & ZEROM_PACK_CUBE) || !names->blockFor) return false;
-        kind.item = itemById(e.item);
+        kind.item = itemById(wsids::localItem(e.item));
         if (!kind.item || names->blockFor(e.item,kind.item) != block) return false;
         kind.aux = e.variant;
         kind.whole = true;
@@ -83,7 +83,7 @@ struct WandWorld {
     {
         if (p.y < 0 || p.y > 255 || !source || !hasChunk(source,p.x >> 4,p.z >> 4)) return -1;
         void *st = stateAt(level,p.x,p.y,p.z);
-        return st ? field<int>(st,8) : -1;
+        return st ? wsids::localState(field<int>(st,8)) : -1;
     }
     bool allowed(wand::Pos p)
     {

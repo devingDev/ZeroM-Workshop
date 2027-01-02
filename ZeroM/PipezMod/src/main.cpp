@@ -1,3 +1,4 @@
+#define ZEROM_WORKSHOP_RUNTIME 1
 // PipezMod: item pipes for Minecraft PS Vita v1.84 (idea from the Pipez mod for Java Edition).
 //
 //   Item Pipe        (block 254, data 0) carries items; connects to pipes on all six sides.
@@ -236,7 +237,7 @@ static bool isNetAt(void *level, int x, int y, int z) { return pipez::storageBlo
 static int blockIdAt(void *level, int x, int y, int z)
 {
     void *st = stateAt(level, x, y, z);
-    return st ? field<int>(st, 8) >> 4 : -1;   // BlockState +8: id << 4 | data
+    return st ? wsids::localState(field<int>(st, 8)) >> 4 : -1;   // BlockState +8: id << 4 | data
 }
 static void scheduleTick(void *level, const BlockPos &pos, int delay)
 {
@@ -245,7 +246,7 @@ static void scheduleTick(void *level, const BlockPos &pos, int delay)
 static SharedPtr containerAtAny(void *level, int x, int y, int z)
 {
     SharedPtr c = {nullptr, nullptr, {0, 0}};
-    auto read = [level](int a, int b, int d) { void *st = stateAt(level, a, b, d); return st ? field<int>(st, 8) : 0; };
+    auto read = [level](int a, int b, int d) { void *st = stateAt(level, a, b, d); return st ? wsids::localState(field<int>(st, 8)) : 0; };
     bigMachine::heart(read, x, y, z);      // every block of a Coke Oven or reactor is a way in and out
     gameFn<void (*)(SharedPtr *, void *, double, double, double)>(FN_GET_CONTAINER_AT)(&c, level, x + 0.5, y + 0.5, z + 0.5);
     return c;
@@ -1313,7 +1314,7 @@ static void pipeTick(void *self, void *level, const BlockPos *pos, void *state, 
     if (ticks(data) || mask) {
         for (int d = 0; d < 6; ++d) {
             void *adjacent = stateAt(level,pos->x+DX[d],pos->y+DY[d],pos->z+DZ[d]);
-            if (adjacent && pipez::stopSignal(field<int>(adjacent,8))) {
+            if (adjacent && pipez::stopSignal(wsids::localState(field<int>(adjacent,8)))) {
                 scheduleTick(level,*pos,isIo(data) ? IO_DELAY : EXTRACT_DELAY);
                 return;
             }
@@ -1778,7 +1779,7 @@ static void onItemsReady(void *)
     createWand();
     void **table = *static_cast<void ***>(gameData(STATE_TABLE));
     if ((pipeItem = itemById(PIPE_ID)) != nullptr) {   // from before a PluginReload: find our block again
-        void *st = table[(PIPE_ID << 4) + 1];
+        void *st = table[(wsids::gameBlock(PIPE_ID) << 4) + 1];
         pipeBlock = st ? vslot<void *(*)(void *)>(st, SLOT_STATE_GET_BLOCK)(st) : nullptr;
         pipeVtable = pipeBlock ? *static_cast<void ***>(pipeBlock) : nullptr;
         if (pipeVtable) {
@@ -1820,7 +1821,7 @@ static void onItemsReady(void *)
     vslot<void *(*)(void *, uint32_t, uint32_t)>(b, SLOT_SET_DESCRIPTION_ID)(b, STR_BLOCK, STR_BLOCK_DESC);
     {
         GameString name(u"zerom_pipe");
-        gameFn<void (*)(int, GameWString *, void *)>(FN_REGISTER_BLOCK)(PIPE_ID, &name.s, b);
+        gameFn<void (*)(int, GameWString *, void *)>(FN_REGISTER_BLOCK)(wsids::gameBlock(PIPE_ID), &name.s, b);
     }
     pipeBlock = b;
     registerStates(b);
@@ -1881,7 +1882,7 @@ static void *playerLevel(int &x, int &y, int &z)
     z = ifloor(field<double>(sp, 0x128));
     return field<void *>(sp, 0xFC);   // Entity::level
 }
-static void *stateById(int id, int data) { return (*static_cast<void ***>(gameData(STATE_TABLE)))[(id << 4 | data) + 1]; }
+static void *stateById(int id, int data) { return (*static_cast<void ***>(gameData(STATE_TABLE)))[(wsids::gameBlock(id) << 4 | data) + 1]; }
 static void place(void *level, int x, int y, int z, void *state)
 {
     BlockPos p = makePos(x, y, z);
@@ -2322,6 +2323,7 @@ static GameModInfo gameModInfo = {1, (char *)"Pipez", (char *)"Bizzy", nullptr};
 static GameMod gameMod;
 
 #include "workshop_art.inc"
+#include "public_storage.inc"
 
 static void startFunction(ZeroMData *z)
 {
@@ -2330,6 +2332,7 @@ static void startFunction(ZeroMData *z)
         return;
     }
     init(z);
+    if (!wsids::numbers) { LOG("Missing Workshop ID service"); return; }
     setupMesh();
     auto addStaticIcon = staticIconWriter(z);
     z->registerString(STR_BLOCK, (const uint16_t *)u"Pipe");
@@ -2409,15 +2412,15 @@ static void startFunction(ZeroMData *z)
         LOG("no free blocks-atlas cells (ZeroM < v26?): using the terracotta textures");
     if (z->apiVersion >= 8 && z->onUnload)
         z->onUnload(driveUninstall, nullptr);   // before ZeroM releases the dynamic_cast hook
-    workshop_keys::pipez(z);
     z->onItemsReady(onItemsReady, nullptr);
     z->onCreativeReady(onCreativeReady, nullptr);
     if (z->apiVersion >= 9 && z->registerService) {
-        z->registerService(PIPEZ_STORAGE_SERVICE, &storageApi);
+        z->registerService(PIPEZ_LOCAL_STORAGE, &storageApi);
+        z->registerService(PIPEZ_STORAGE_SERVICE, &publicStorage);
         z->registerService(BLOCK_STATUS_WAND, reinterpret_cast<void *>(wandStatus));
         z->registerService("pipez.bag.v1", reinterpret_cast<void *>(bagSortable));
         z->registerService("pipez.leave.v1", reinterpret_cast<void *>(networkLeave));
-        z->registerService("pipez.recipeIcon.v1", reinterpret_cast<void *>(recipeIcon));
+        z->registerService("pipez.recipeIcon.v1", reinterpret_cast<void *>(publicIcon));
     }
     LOG("loaded (ZeroM mod API v%u)", (unsigned)z->apiVersion);
 }
@@ -2429,6 +2432,7 @@ int module_start(SceSize, const void *)
     gameMod.tabs = nullptr;
     gameMod.tab_count = 0;
     gameMod.current_shown_tab = 0;
+    workshop_keys::pipez(&gameModInfo);
     gameMod.gameModInfo = &gameModInfo;
     gameMod.startFunction = startFunction;
     return SCE_KERNEL_START_SUCCESS;

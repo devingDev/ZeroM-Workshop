@@ -16,7 +16,7 @@ Use **L / R** in Ideas to browse 15 projects. Try growing lunch, connecting two 
 
 Start a new local Survival world with the seven gameplay mods and the shared Studio reader loaded. Look for Osmium and Uranium Ore in new terrain. Areas you’ve already explored keep their old ores. Back up your saves before changing mods and keep the same set of plugins when you return.
 
-**Check your installation.** Hold **Select**, tap **L**, let go, then tap **R**. Under Mods, look for **Netherite**, **Game Mode Switcher** and **ModKit Studio**. Workshop 93 Beta 5 includes all three. Move any older duplicate plugins to your PC.
+**Check your installation.** Hold **Select**, tap **L**, let go, then tap **R**. Under Mods, look for **Netherite**, **Game Mode Switcher** and **ModKit Studio**. Workshop 93 Beta 6 includes all three. Move any older duplicate plugins to your PC.
 
 **Make your own blocks.** Open [Block Studio](https://psvita.xyz/projects/psvita/workshop/modkit/Blocks.html), pick **Garden Bench** and keep **Auto**. Choose **Download mod ZIP**. Close Minecraft and extract the ZIP. Copy `garden_bench` from `ux0/zerom/packs/` into `ux0:zerom/packs/` with VitaShell. Restart and open ModKit Studio to check the name and any errors. Try the bench in **Square → Items → Building** in a new Creative world. Place it with **L**. With an empty hand and standing up, tap **L** to sit. Press **D-pad Down** to get up. [Make your own collection](https://psvita.xyz/projects/psvita/workshop/modkit/Handbook.html#packs).
 

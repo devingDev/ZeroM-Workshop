@@ -28,8 +28,8 @@ static void *grassRef;
 static bool made;
 
 template<class F> static F method(void *object, int slot) { return reinterpret_cast<F>((*static_cast<void ***>(object))[slot]); }
-static int keyOf(void *state) { return field<int>(state,8); }
-static void *stateOf(int key) { return (*static_cast<void ***>(gameData(STATE_TABLE)))[key + 1]; }
+static int keyOf(void *state) { return wsids::localState(field<int>(state,8)); }
+static void *stateOf(int key) { return (*static_cast<void ***>(gameData(STATE_TABLE)))[wsids::gameState(key) + 1]; }
 static int roll(void *random, int n) { return gameFn<int (*)(void *, int)>(NEXT_INT)(random,n); }
 
 // ---- the block ----
@@ -131,8 +131,9 @@ static void *firstSeed(void *self)
     return itemById(WHEAT_SEEDS);
 }
 
-static bool registerStates(void *block, int id)
+static bool registerStates(void *block, int symbol)
 {
+    const int id = wsids::gameBlock(symbol);
     void **table = *static_cast<void ***>(gameData(STATE_TABLE));
     void *definition = method<void *(*)(void *)>(block,DEFINITION)(block);
     void **states = definition ? field<void **>(definition,0x14) : nullptr;
@@ -159,7 +160,7 @@ static void *makeBlock(int index, void **table)
     char16_t name[] = u"zerom_crops_a";
     name[12] = char16_t(u'a' + index);
     GameString text(name);
-    gameFn<void (*)(int, GameWString *, void *)>(REGISTER_BLOCK)(id,&text.s,b);
+    gameFn<void (*)(int, GameWString *, void *)>(REGISTER_BLOCK)(wsids::gameBlock(id),&text.s,b);
     if (!registerStates(b,id)) LOG("crops: block %d has missing stages",id);
     return b;
 }

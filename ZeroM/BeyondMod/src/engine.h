@@ -29,8 +29,8 @@ enum { NEWS_END = 2 };                    // the world a changed block belongs t
 enum { ITEM_USE_ON = 5, ITEM_CAN_USE = 7, ITEM_USE = 8 };
 
 template<class F> static F method(void *object, int slot) { return reinterpret_cast<F>((*static_cast<void ***>(object))[slot]); }
-static int keyOf(void *state) { return field<int>(state,8); }
-static void *stateOf(int key) { return (*static_cast<void ***>(gameData(STATE_TABLE)))[key + 1]; }
+static int keyOf(void *state) { return wsids::localState(field<int>(state,8)); }
+static void *stateOf(int key) { return (*static_cast<void ***>(gameData(STATE_TABLE)))[wsids::gameState(key) + 1]; }
 static int roll(void *random, int n) { return gameFn<int (*)(void *, int)>(NEXT_INT)(random,n); }
 static bool client(void *level) { return field<uint8_t>(level,LEVEL_CLIENT); }
 static int floorOf(double v) { const int i = int(v); return v < i ? i - 1 : i; }

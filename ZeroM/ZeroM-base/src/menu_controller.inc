@@ -173,7 +173,8 @@ static Tab *journalTab(void) { return (Tab *)getService("workshop.journal.v1"); 
 
 static const WorkshopRecipes *menuRecipes(void)
 {
-    return (const WorkshopRecipes *)getService(WORKSHOP_RECIPES_SERVICE);
+    const WorkshopRecipes *symbols = (const WorkshopRecipes *)getService(WORKSHOP_RECIPE_SYMBOLS);
+    return symbols ? symbols : (const WorkshopRecipes *)getService(WORKSHOP_RECIPES_SERVICE);
 }
 
 static WorkshopBook *workshopFor(Tab *tab)

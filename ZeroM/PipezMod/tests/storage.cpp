@@ -1,3 +1,4 @@
+#include "../../common/include/workshop_ids.h"
 // Host tests for the production Grid, network, import/export, API and direct pipes.
 // Only the game's objects and native calls are simulated.
 #include <array>

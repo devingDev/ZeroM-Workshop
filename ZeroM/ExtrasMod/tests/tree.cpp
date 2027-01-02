@@ -1,3 +1,4 @@
+#include "../../common/include/workshop_ids.h"
 // The game supplies world reads, player state and permission-aware harvests.
 // Exercise the actual Extras hook, survey, job ownership and tick schedule.
 #include <algorithm>
